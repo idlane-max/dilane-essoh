@@ -10,7 +10,10 @@ const router = {
         technique: 'Parcours technique'
     },
 
-    // Les deux parcours partagent provisoirement les mêmes templates (étapes 3 et 4).
+    // Le parcours RH tient sur une seule page : #rh/cv ouvre sa section [data-section="cv"].
+    rhTemplate: './templates/rh.html',
+
+    // Pages du parcours technique. Les libellés servent aux deux parcours.
     pages: {
         accueil: { label: '', template: './templates/home.html' },
         cv: { label: 'CV', template: './templates/cv.html' },
@@ -27,12 +30,23 @@ const router = {
         '#contact': '#rh/contact'
     },
 
-    // Traversée d'un portail : 350 ms ici, puis 150 ms d'apparition de la page (refonte.css).
-    traversalDuration: 350,
+    // Traversée d'un portail : 300 ms ici, puis 150 ms d'apparition de la page (refonte.css).
+    traversalDuration: 300,
     traversalTimer: null,
 
     // Numéro de la dernière navigation : une réponse arrivée en retard est ignorée.
     navigationId: 0,
+
+    // Page demandée, et template réellement présent dans #app-content.
+    route: null,
+    loadedTemplate: null,
+
+    // Section RH visible et distance de son bord au haut de l'écran.
+    anchor: null,
+    // Vrai tant que le visiteur n'a pas défilé depuis l'ouverture d'une section.
+    settled: false,
+    settledY: 0,
+    settledSize: '',
 
     init() {
         if ('scrollRestoration' in history) {
@@ -41,6 +55,12 @@ const router = {
         window.addEventListener('hashchange', () => this.navigate());
         window.addEventListener('pagehide', () => this.cancelTraversal());
         document.addEventListener('click', event => this.traverse(event));
+        document.addEventListener('click', event => this.reopenSection(event));
+        window.addEventListener('scroll', () => this.followScroll(), { passive: true });
+        // Veille chargée, langue ou largeur modifiée : la section affichée ne bouge pas.
+        const resizeObserver = new ResizeObserver(() => this.holdSection());
+        resizeObserver.observe(document.getElementById('app-content'));
+        resizeObserver.observe(document.querySelector('.rf-header'));
         this.navigate();
     },
 
@@ -59,7 +79,8 @@ const router = {
 
         const journey = match[1];
         const page = match[2] || 'accueil';
-        const { label, template } = this.pages[page];
+        const { label } = this.pages[page];
+        const template = journey === 'rh' ? this.rhTemplate : this.pages[page].template;
         const title = [label, this.journeys[journey]].filter(Boolean).join(' · ');
         return { journey, page, template, title: `${title} - Dilane ESSOH` };
     },
@@ -83,7 +104,7 @@ const router = {
 
         this.updatePageLinks(document, journey);
         document.querySelectorAll('.rf-nav a[data-page]').forEach(link => {
-            if (link.dataset.page === page) link.setAttribute('aria-current', 'page');
+            if (link.dataset.page === page) link.setAttribute('aria-current', journey === 'rh' ? 'location' : 'page');
             else link.removeAttribute('aria-current');
         });
 
@@ -126,6 +147,87 @@ const router = {
         });
     },
 
+    /* Page RH : sections --------------------------------------------------- */
+    isRhPageShown() {
+        return this.route?.journey === 'rh' && this.loadedTemplate === this.rhTemplate;
+    },
+
+    section(page) {
+        return document.querySelector(`#app-content [data-section="${page}"]`);
+    },
+
+    openSection(page) {
+        const headerHeight = document.querySelector('.rf-header').offsetHeight;
+        document.documentElement.style.setProperty('--header-height', `${headerHeight}px`);
+        if (page === 'accueil') window.scrollTo({ top: 0, behavior: 'instant' });
+        else this.section(page).scrollIntoView({ block: 'start', behavior: 'instant' });
+        this.settle(page);
+        this.settled = true;
+    },
+
+    settle(page) {
+        this.anchor = { page, top: this.section(page).getBoundingClientRect().top };
+        this.settledY = window.scrollY;
+        this.settledSize = this.contentSize();
+    },
+
+    contentSize() {
+        const { offsetWidth, offsetHeight } = document.getElementById('app-content');
+        return `${offsetWidth}x${offsetHeight}`;
+    },
+
+    visibleSection() {
+        if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) return 'contact';
+        const line = document.querySelector('.rf-header').offsetHeight + window.innerHeight * 0.3;
+        const passed = Object.keys(this.pages).filter(page => this.section(page).getBoundingClientRect().top <= line);
+        return passed.pop() || 'accueil';
+    },
+
+    // Le menu, le sélecteur et l'adresse suivent la lecture, sans nouvelle entrée d'historique.
+    followScroll() {
+        if (!this.isRhPageShown() || Math.abs(window.scrollY - this.settledY) < 2) return;
+        // Un lien vient d'être suivi : navigate() va traiter la nouvelle adresse.
+        if (window.location.hash !== this.address('rh', this.route.page)) return;
+
+        // Défilement imposé par le navigateur (page raccourcie, téléphone tourné).
+        if (this.contentSize() !== this.settledSize) {
+            this.holdSection();
+            return;
+        }
+
+        this.settled = false;
+        const page = this.visibleSection();
+        if (page !== this.route.page) {
+            this.route = this.parse(this.address('rh', page));
+            history.replaceState(history.state, '', this.address('rh', page));
+            this.updateShell(this.route);
+        }
+        this.settle(page);
+    },
+
+    holdSection() {
+        if (!this.isRhPageShown() || !this.anchor) return;
+        if (this.settled) {
+            this.openSection(this.anchor.page);
+            return;
+        }
+        const { page, top } = this.anchor;
+        const shift = this.section(page).getBoundingClientRect().top - top;
+        if (Math.abs(shift) >= 1) window.scrollBy({ top: shift, behavior: 'instant' });
+        this.settle(page);
+    },
+
+    // Un lien vers l'adresse déjà affichée ne déclenche pas hashchange.
+    reopenSection(event) {
+        const link = event.target.closest?.('a[href^="#rh"]');
+        if (!link || event.defaultPrevented || event.button !== 0) return;
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        if (!this.isRhPageShown() || link.getAttribute('href') !== window.location.hash) return;
+        event.preventDefault();
+        this.openSection(this.route.page);
+        this.focusContent(this.section(this.route.page));
+    },
+
     async navigate() {
         clearTimeout(this.traversalTimer);
         this.traversalTimer = null;
@@ -140,7 +242,14 @@ const router = {
             route = this.parse(target);
         }
 
+        this.route = route;
         this.updateShell(route);
+
+        if (this.isRhPageShown()) {
+            this.openSection(route.page);
+            this.focusContent(this.section(route.page));
+            return;
+        }
 
         try {
             const response = await fetch(route.template);
@@ -148,9 +257,11 @@ const router = {
             const html = await response.text();
             if (navigationId !== this.navigationId) return;
 
+            window.blogWatchCleanup?.();
             const doc = new DOMParser().parseFromString(html, 'text/html');
             const mainElement = doc.querySelector('main');
             contentContainer.innerHTML = (mainElement || doc.body).innerHTML;
+            this.loadedTemplate = route.template;
             this.updatePageLinks(contentContainer, route.journey);
 
             contentContainer.classList.remove('fade-in');
@@ -160,11 +271,20 @@ const router = {
             this.executeScripts(contentContainer);
             window.siteI18n?.apply(contentContainer);
 
+            if (this.isRhPageShown()) {
+                window.initRhPage(contentContainer);
+                this.openSection(route.page);
+                // Une section ouverte directement reçoit le focus, comme une ancre native.
+                if (navigationId > 1 || route.page !== 'accueil') this.focusContent(this.section(route.page));
+                return;
+            }
+
             if (route.page === 'contact') {
                 this.secureContactForm();
             }
         } catch (error) {
             if (navigationId !== this.navigationId) return;
+            this.loadedTemplate = null;
             console.error('Erreur lors du chargement de la page:', error);
             contentContainer.innerHTML = `<p>${window.siteI18n?.t('Erreur lors du chargement de la page') || 'Erreur lors du chargement de la page'}</p>`;
         }
@@ -175,7 +295,7 @@ const router = {
     },
 
     focusContent(container) {
-        const target = container.querySelector('h1') || container;
+        const target = container.querySelector('h1, h2') || container;
         target.setAttribute('tabindex', '-1');
         target.focus({ preventScroll: true });
     },

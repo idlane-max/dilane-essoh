@@ -1,0 +1,231 @@
+<!-- Parcours RH : une seule page. Le routeur associe chaque adresse #rh/... à un [data-section]. -->
+<section class="rf-profile" data-section="accueil" aria-labelledby="rh-profil">
+    <div class="rf-profile-text">
+        <p class="rf-eyebrow">01 / Profil</p>
+        <h1 id="rh-profil"><span>Bonjour, je suis</span> Dilane ESSOH</h1>
+        <p class="rf-availability">À la recherche d’une alternance ou d’un stage en cybersécurité ou en administration systèmes et réseaux</p>
+        <p class="rf-profile-bio">Étudiant en Bachelor 3 Cybersécurité à Paris Ynov Campus, je me spécialise dans la sécurisation des infrastructures, l'analyse de vulnérabilités et l'administration des environnements Linux et Windows. Je souhaite développer mes compétences en sécurité opérationnelle et en administration sécurisée au sein d'une équipe technique.</p>
+
+        <div class="rf-search">
+            <h2>Ma recherche</h2>
+            <dl>
+                <div><dt>Alternance</dt><dd>24 mois : 2 semaines en entreprise, 1 semaine à l’école</dd></div>
+                <div><dt>Stage</dt><dd>2 à 6 mois</dd></div>
+                <div><dt>Disponibilité</dt><dd>Dès que possible</dd></div>
+                <div><dt>Études</dt><dd>Bachelor 3 en cours, puis poursuite d’études en bac+5</dd></div>
+            </dl>
+        </div>
+
+        <div class="rf-actions">
+            <!-- scripts/rh.js retire les liens dont le PDF est absent de assets/. -->
+            <div class="rf-cv" data-cv>
+                <button class="rf-button" type="button" aria-expanded="false" aria-controls="rh-cv-choix">
+                    <svg class="rf-icon" aria-hidden="true"><use href="./assets/icons.svg#download"></use></svg>
+                    <span>Télécharger mon CV</span>
+                    <svg class="rf-icon rf-cv-chevron" aria-hidden="true"><use href="./assets/icons.svg#chevron-down"></use></svg>
+                </button>
+                <div class="rf-cv-menu" id="rh-cv-choix" hidden>
+                    <div data-cv-group>
+                        <p id="rh-cv-alternance">Alternance</p>
+                        <ul aria-labelledby="rh-cv-alternance">
+                            <li><a href="./assets/cv-alternance-systemes-reseaux.pdf" download aria-label="Systèmes et réseaux : CV pour une alternance, PDF">Systèmes et réseaux</a></li>
+                            <li><a href="./assets/cv-alternance-cybersecurite.pdf" download aria-label="Cybersécurité : CV pour une alternance, PDF">Cybersécurité</a></li>
+                        </ul>
+                    </div>
+                    <div data-cv-group>
+                        <p id="rh-cv-stage">Stage</p>
+                        <ul aria-labelledby="rh-cv-stage">
+                            <li><a href="./assets/cv-stage-systemes-reseaux.pdf" download aria-label="Systèmes et réseaux : CV pour un stage, PDF">Systèmes et réseaux</a></li>
+                            <li><a href="./assets/cv-stage-cybersecurite.pdf" download aria-label="Cybersécurité : CV pour un stage, PDF">Cybersécurité</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <a class="rf-button rf-button--outline" href="#rh/contact"><span>Me contacter</span> <svg class="rf-icon" aria-hidden="true"><use href="./assets/icons.svg#arrow-right"></use></svg></a>
+        </div>
+    </div>
+    <div class="rf-profile-photo">
+        <img src="./assets/img-cv.webp" width="766" height="800" alt="Portrait de Dilane ESSOH">
+    </div>
+</section>
+
+<section class="rf-section" data-section="cv" aria-labelledby="rh-parcours">
+    <p class="rf-eyebrow">02 / Parcours</p>
+    <h2 id="rh-parcours">Ma formation et mon expérience</h2>
+
+    <div class="rf-path">
+        <div class="rf-path-block">
+            <h3>Formations</h3>
+            <article>
+                <p class="rf-date">2026 – 2027</p>
+                <h4>Bachelor 3 Cybersécurité</h4>
+                <p>Paris Ynov Campus, Nanterre</p>
+            </article>
+            <article>
+                <p class="rf-date">2025 – 2026</p>
+                <h4>Bachelor 2 Informatique</h4>
+                <p>Paris Ynov Campus, Nanterre</p>
+            </article>
+        </div>
+        <div class="rf-path-block">
+            <h3>Stage</h3>
+            <article>
+                <p class="rf-date">Juin – juillet 2026</p>
+                <h4>Développeur web fullstack, UX/UI et data</h4>
+                <p>France Design Week 2026</p>
+                <ul>
+                    <li>Conception et développement, en équipe, du site web de l’événement.</li>
+                    <li>Contribution à l'interface UX/UI et au développement front-end, dont une timeline interactive.</li>
+                    <li>Participation à la mise en ligne et à la validation du site.</li>
+                </ul>
+                <a class="rf-text-button" href="https://milo-fdw-2026.fr/" target="_blank" rel="noopener noreferrer"><span>Voir le site de l’événement</span> <svg class="rf-icon" aria-hidden="true"><use href="./assets/icons.svg#arrow-up-right"></use></svg></a>
+            </article>
+        </div>
+    </div>
+
+    <div class="rf-facts">
+        <div>
+            <h3>Langues</h3>
+            <ul>
+                <li>Français : langue maternelle</li>
+                <li>Anglais : niveau B1 (intermédiaire)</li>
+            </ul>
+        </div>
+        <div>
+            <h3>Certifications</h3>
+            <ul>
+                <li>Gestion des cybermenaces (Cisco)</li>
+                <li>CCNA (Cisco) : en cours</li>
+                <li>Microsoft Excel 2016</li>
+            </ul>
+        </div>
+        <div>
+            <h3>Programmation</h3>
+            <ul>
+                <li>Python : en apprentissage</li>
+            </ul>
+        </div>
+        <div>
+            <h3>Informations pratiques</h3>
+            <ul>
+                <li>Paris, Île-de-France</li>
+                <li>Permis B</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="rf-interests">
+        <h3>Centres d’intérêt</h3>
+        <dl>
+            <div><dt>CTF (défis de sécurité informatique)</dt><dd>Résoudre des CTF et apprendre de nouvelles techniques de sécurité est mon passe-temps préféré.</dd></div>
+            <div><dt>Lecture</dt><dd>La lecture me permet d'élargir mes connaissances et de nourrir ma curiosité intellectuelle.</dd></div>
+            <div><dt>Musique</dt><dd>Vous me trouverez tout le temps en train d'écouter de la musique pour rester concentré en codant.</dd></div>
+            <div><dt>Football</dt><dd>Le football est mon sport préféré, et je joue régulièrement avec mes amis.</dd></div>
+        </dl>
+    </div>
+</section>
+
+<section class="rf-section" data-section="portfolio" aria-labelledby="rh-projets">
+    <p class="rf-eyebrow">03 / Projets</p>
+    <div class="rf-section-heading">
+        <h2 id="rh-projets">Quatre projets, en mots simples</h2>
+        <a class="rf-text-button" href="#technique/portfolio"><span>Voir le portfolio technique</span> <svg class="rf-icon" aria-hidden="true"><use href="./assets/icons.svg#arrow-right"></use></svg></a>
+    </div>
+
+    <article class="rf-project">
+        <h3>Administration et sécurisation d’un Active Directory (Nexus360)</h3>
+        <p class="rf-project-meta">Projet académique, réalisé en laboratoire · Windows Server 2025</p>
+        <dl>
+            <div><dt>Contexte</dt><dd>Un Active Directory est l’annuaire d’une entreprise : il gère les comptes et les droits de chacun. Celui-ci fonctionne dans un laboratoire de trois machines virtuelles : le serveur qui gère les comptes, un serveur de fichiers et un poste Windows 11.</dd></div>
+            <div><dt>Réalisé en binôme</dt><dd>Organisation des comptes et des groupes, attribution des droits sur les dossiers partagés, délégation de certaines tâches, automatisation par des scripts, puis renforcement de la sécurité des postes et des connexions.</dd></div>
+            <div><dt>Résultat</dt><dd>Les 24 tests d’accès aux dossiers partagés sont conformes aux droits prévus. Le script d’audit peut être relancé à tout moment, et la sécurité de l’ensemble a été analysée avec PingCastle, un outil spécialisé.</dd></div>
+        </dl>
+    </article>
+
+    <article class="rf-project">
+        <h3>Infrastructure sécurisée avec un point d’entrée unique (bastion SSH)</h3>
+        <p class="rf-project-meta">Projet individuel · Projet académique, réalisé en laboratoire</p>
+        <dl>
+            <div><dt>Contexte</dt><dd>Des serveurs sensibles ne doivent pas être joignables directement depuis l’extérieur. Ce projet les isole et fait passer les accès par un point d’entrée unique et contrôlé, appelé bastion.</dd></div>
+            <div><dt>Mon rôle</dt><dd>J’ai créé un réseau interne isolé avec sept machines virtuelles, et un bastion qui n’accepte que les connexions par clé. J’ai réglé le pare-feu pour tout bloquer par défaut, puis installé les services : adresses automatiques, noms de domaine, transfert de fichiers sécurisé et site WordPress.</dd></div>
+            <div><dt>Résultat</dt><dd>Les serveurs internes ne sont pas joignables directement depuis l’extérieur. Le site repose sur deux serveurs web : si l’un s’arrête, l’autre prend le relais automatiquement.</dd></div>
+        </dl>
+    </article>
+
+    <article class="rf-project">
+        <h3>Pare-feu et accès à distance protégé (VPN)</h3>
+        <p class="rf-project-meta">Projet individuel · Projet académique, réalisé en laboratoire</p>
+        <dl>
+            <div><dt>Contexte</dt><dd>Un pare-feu filtre les connexions d’un réseau. Un VPN crée un tunnel protégé pour s’y connecter à distance. Ce projet associe les deux pour protéger l’accès à un réseau d’entreprise.</dd></div>
+            <div><dt>Mon rôle</dt><dd>J’ai configuré un pare-feu qui bloque tout par défaut et ne laisse passer que les connexions autorisées. J’ai généré les clés du VPN, créé le tunnel entre un client et le serveur, puis réalisé des tests d’intrusion.</dd></div>
+            <div><dt>Résultat</dt><dd>L’administration à distance (SSH) n’est possible qu’en passant par le VPN.</dd></div>
+        </dl>
+    </article>
+
+    <article class="rf-project">
+        <h3>Test d’intrusion sur une machine de laboratoire</h3>
+        <p class="rf-project-meta">Projet individuel · Projet académique, réalisé en laboratoire</p>
+        <dl>
+            <div><dt>Contexte</dt><dd>Un test d’intrusion consiste à attaquer un système, avec autorisation, pour trouver ses failles. Ici, la cible est une machine virtuelle volontairement vulnérable (Metasploitable).</dd></div>
+            <div><dt>Mon rôle</dt><dd>J’ai repéré la machine sur le réseau, identifié ses services et leurs versions, puis recherché ses failles. J’ai exploité à la main une faille du service de transfert de fichiers (FTP), puis automatisé d’autres attaques avec Metasploit, un outil spécialisé.</dd></div>
+            <div><dt>Résultat</dt><dd>J’ai obtenu un accès administrateur sur la machine cible et formalisé toute la démarche, de la reconnaissance au rapport. Ce projet m’a aussi sensibilisé au cadre légal et éthique de ces tests.</dd></div>
+        </dl>
+    </article>
+</section>
+
+<section class="rf-section" data-section="veille" aria-labelledby="rh-veille">
+    <p class="rf-eyebrow">04 / Veille</p>
+    <div class="rf-section-heading">
+        <h2 id="rh-veille">L’actualité de la cybersécurité</h2>
+        <a class="rf-text-button" href="#technique/veille"><span>Voir toute la veille</span> <svg class="rf-icon" aria-hidden="true"><use href="./assets/icons.svg#arrow-right"></use></svg></a>
+    </div>
+    <!-- Rempli par scripts/rh.js. Les cartes vides réservent la place des articles. -->
+    <div data-watch>
+        <p class="rf-watch-status" role="status">Chargement des actualités…</p>
+        <ul class="rf-watch-list">
+            <li class="rf-watch-card" aria-hidden="true"></li>
+            <li class="rf-watch-card" aria-hidden="true"></li>
+            <li class="rf-watch-card" aria-hidden="true"></li>
+        </ul>
+    </div>
+</section>
+
+<section class="rf-section" data-section="contact" aria-labelledby="rh-contact">
+    <p class="rf-eyebrow">05 / Contact</p>
+    <h2 id="rh-contact">Me contacter</h2>
+    <p>Une alternance, un stage ou une question ? Écrivez-moi directement.</p>
+
+    <div class="rf-contact">
+        <ul class="rf-contact-links">
+            <li><a href="mailto:akpasamessoh@gmail.com"><svg class="rf-icon" aria-hidden="true"><use href="./assets/icons.svg#mail"></use></svg><span><span>E-mail</span> <strong>akpasamessoh@gmail.com</strong></span></a></li>
+            <li><a href="tel:+33760360779"><svg class="rf-icon" aria-hidden="true"><use href="./assets/icons.svg#phone"></use></svg><span><span>Téléphone</span> <strong>+33 7 60 36 07 79</strong></span></a></li>
+            <li><a href="https://linkedin.com/in/dilane-essoh" target="_blank" rel="noopener noreferrer"><svg class="rf-icon" aria-hidden="true"><use href="./assets/icons.svg#linkedin"></use></svg><span><span>LinkedIn</span> <strong>dilane-essoh</strong></span></a></li>
+            <li><a href="https://github.com/idlane-max" target="_blank" rel="noopener noreferrer"><svg class="rf-icon" aria-hidden="true"><use href="./assets/icons.svg#github"></use></svg><span><span>GitHub</span> <strong>idlane-max</strong></span></a></li>
+        </ul>
+
+        <div class="form-wrapper">
+            <h3 class="form-title">Envoyer un message</h3>
+            <!-- Même formulaire que templates/contact.html : garder les deux identiques. -->
+            <form id="cyber-contact-form" method="POST" action="https://formspree.io/f/xojkbvke">
+                <input type="hidden" name="_subject" value="Nouveau message depuis le portfolio">
+                <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;">
+                <div class="form-group">
+                    <label for="name">Nom complet</label>
+                    <input type="text" id="name" name="name" placeholder="Votre nom" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Adresse Email</label>
+                    <input type="email" id="email" name="email" placeholder="votre@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="5" placeholder="Bonjour, je vous contacte pour..." required></textarea>
+                </div>
+                <button type="submit" class="btn-submit">
+                    <i class="fas fa-paper-plane"></i> Envoyer
+                </button>
+                <p id="contact-status" class="contact-status" aria-live="polite"></p>
+            </form>
+        </div>
+    </div>
+</section>
