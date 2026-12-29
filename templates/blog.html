@@ -284,7 +284,7 @@
 
             if (!window.blogWatchNavigationListener) {
                 window.addEventListener('hashchange', () => {
-                    if (window.location.hash !== '#blog') {
+                    if (!window.location.hash.endsWith('/veille')) {
                         window.blogWatchCleanup?.();
                     }
                 });

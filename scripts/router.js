@@ -1,11 +1,34 @@
+/*
+ * Routeur par hash. L'adresse décide seule du parcours :
+ *   vide ou #accueil            -> les deux portails
+ *   #rh, #rh/cv...              -> parcours RH
+ *   #technique, #technique/cv.. -> parcours technique
+ */
 const router = {
-    routes: {
-        '#maison': './templates/home.html',
-        '#cv': './templates/cv.html',
-        '#portefeuille': './templates/portefeuille.html',
-        '#blog': './templates/blog.html',
-        '#contact': './templates/contact.html'
+    journeys: {
+        rh: 'Parcours RH',
+        technique: 'Parcours technique'
     },
+
+    // Les deux parcours partagent provisoirement les mêmes templates (étapes 3 et 4).
+    pages: {
+        accueil: { label: '', template: './templates/home.html' },
+        cv: { label: 'CV', template: './templates/cv.html' },
+        portfolio: { label: 'Portfolio', template: './templates/portefeuille.html' },
+        veille: { label: 'Veille', template: './templates/blog.html' },
+        contact: { label: 'Contact', template: './templates/contact.html' }
+    },
+
+    legacyRoutes: {
+        '#maison': '#accueil',
+        '#cv': '#rh/cv',
+        '#portefeuille': '#rh/portfolio',
+        '#blog': '#rh/veille',
+        '#contact': '#rh/contact'
+    },
+
+    // Numéro de la dernière navigation : une réponse arrivée en retard est ignorée.
+    navigationId: 0,
 
     init() {
         if ('scrollRestoration' in history) {
@@ -15,59 +38,108 @@ const router = {
         this.navigate();
     },
 
-    async navigate() {
-        const hash = window.location.hash || '#maison';
-        const contentContainer = document.getElementById('app-content');
-
-        document.querySelectorAll('header nav a').forEach(link => {
-            link.classList.remove('active');
-            if (link.getAttribute('href') === hash) {
-                link.classList.add('active');
-            }
-        });
-
-        const templatePath = this.routes[hash];
-        if (!templatePath) {
-            window.location.hash = '#maison';
-            return;
+    parse(hash) {
+        if (hash === '' || hash === '#accueil') {
+            return {
+                journey: 'accueil',
+                page: 'accueil',
+                template: './templates/accueil.html',
+                title: 'Dilane ESSOH - Portfolio'
+            };
         }
 
+        const match = hash.match(/^#(rh|technique)(?:\/(cv|portfolio|veille|contact))?$/);
+        if (!match) return null;
+
+        const journey = match[1];
+        const page = match[2] || 'accueil';
+        const { label, template } = this.pages[page];
+        const title = [label, this.journeys[journey]].filter(Boolean).join(' · ');
+        return { journey, page, template, title: `${title} - Dilane ESSOH` };
+    },
+
+    address(journey, page) {
+        return page === 'accueil' ? `#${journey}` : `#${journey}/${page}`;
+    },
+
+    // Les liens [data-page] restent dans le parcours en cours.
+    updatePageLinks(root, journey) {
+        const target = journey === 'accueil' ? 'rh' : journey;
+        root.querySelectorAll('a[data-page]').forEach(link => {
+            link.setAttribute('href', this.address(target, link.dataset.page));
+        });
+    },
+
+    updateShell({ journey, page, title }) {
+        document.documentElement.dataset.journey = journey;
+        document.title = title;
+        window.siteI18n?.apply(document.head);
+
+        this.updatePageLinks(document, journey);
+        document.querySelectorAll('.rf-nav a[data-page]').forEach(link => {
+            if (link.dataset.page === page) link.setAttribute('aria-current', 'page');
+            else link.removeAttribute('aria-current');
+        });
+
+        // Le sélecteur garde la page en cours : #rh/cv <-> #technique/cv.
+        document.querySelectorAll('a[data-journey-link]').forEach(link => {
+            const target = link.dataset.journeyLink;
+            link.setAttribute('href', this.address(target, page));
+            if (target === journey) link.setAttribute('aria-current', 'true');
+            else link.removeAttribute('aria-current');
+        });
+    },
+
+    async navigate() {
+        const navigationId = ++this.navigationId;
+        const contentContainer = document.getElementById('app-content');
+
+        let route = this.parse(window.location.hash);
+        if (!route) {
+            // replaceState : l'ancienne adresse ne piège pas le bouton Précédent.
+            const target = this.legacyRoutes[window.location.hash] || '#rh';
+            history.replaceState(history.state, '', target);
+            route = this.parse(target);
+        }
+
+        this.updateShell(route);
+
         try {
-            const response = await fetch(templatePath);
+            const response = await fetch(route.template);
+            if (!response.ok) throw new Error(`${route.template} : ${response.status}`);
             const html = await response.text();
+            if (navigationId !== this.navigationId) return;
 
-            let content = html;
-            const parser = new DOMParser();
-            const doc = parser.parseFromString(html, 'text/html');
-            const mainElement = doc.querySelector('main#app-content, main');
+            const doc = new DOMParser().parseFromString(html, 'text/html');
+            const mainElement = doc.querySelector('main');
+            contentContainer.innerHTML = (mainElement || doc.body).innerHTML;
+            this.updatePageLinks(contentContainer, route.journey);
 
-            if (mainElement && mainElement.innerHTML) {
-                content = mainElement.innerHTML;
-            } else if (doc.body && doc.body.innerHTML) {
-                content = doc.body.innerHTML;
-            }
-
-            contentContainer.innerHTML = content;
             contentContainer.classList.remove('fade-in');
             void contentContainer.offsetWidth;
             contentContainer.classList.add('fade-in');
 
-            window.scrollTo({ top: 0, behavior: 'instant' });
-            setTimeout(() => {
-                window.scrollTo({ top: 0, behavior: 'instant' });
-            }, 25);
-
             this.executeScripts(contentContainer);
-            window.siteI18n?.apply(document.head);
             window.siteI18n?.apply(contentContainer);
 
-            if (hash === '#contact') {
+            if (route.page === 'contact') {
                 this.secureContactForm();
             }
         } catch (error) {
+            if (navigationId !== this.navigationId) return;
             console.error('Erreur lors du chargement de la page:', error);
             contentContainer.innerHTML = `<p>${window.siteI18n?.t('Erreur lors du chargement de la page') || 'Erreur lors du chargement de la page'}</p>`;
         }
+
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        // Au premier chargement, le focus reste au début du document.
+        if (navigationId > 1) this.focusContent(contentContainer);
+    },
+
+    focusContent(container) {
+        const target = container.querySelector('h1') || container;
+        target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true });
     },
 
     executeScripts(container) {

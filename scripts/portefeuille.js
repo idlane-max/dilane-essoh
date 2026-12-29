@@ -174,6 +174,9 @@ if (!window.portefeuilleModalsInitialized) {
         }
     });
 
+    // Quitter la page (bouton Précédent) ferme la modale et rend le défilement.
+    window.addEventListener('hashchange', () => closeModal(activeModal));
+
     document.addEventListener('keydown', function(e) {
         if (!activeModal?.classList.contains('active')) return;
 

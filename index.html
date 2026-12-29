@@ -1,15 +1,17 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-journey="accueil">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dilane ESSOH - Portfolio</title>
+    <link rel="icon" href="./assets/favicon.ico">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="./styles/style.css?v=20261015-network">
+    <link rel="stylesheet" href="./styles/style.css?v=20261229">
     <link rel="stylesheet" href="./styles/cyber-enhancements.css">
+    <link rel="stylesheet" href="./styles/refonte.css?v=20261229">
 </head>
 <body>
 
@@ -17,71 +19,52 @@
         aria-hidden="true"
         style="position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0.35;display:block;"></canvas>
 
-    <header>
-        <a href="#maison" class="brand-name">Dilane <strong>ESSOH</strong></a>
-        <nav aria-label="Navigation principale">
-            <ul>
-                <li><a href="#maison" class="active">Accueil</a></li>
-                <li><a href="#cv">CV</a></li>
-                <li><a href="#portefeuille" data-link>Portfolio</a></li>
-                <li><a href="#blog">Veille</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
+    <!-- En-tête commun : le routeur met à jour les liens selon le parcours. -->
+    <header class="rf-header">
+        <a class="rf-identity" href="#accueil" aria-label="Dilane ESSOH — Accueil">
+            <span class="rf-brand" aria-hidden="true">d<span>.</span></span>
+            <span class="rf-identity-name">Dilane ESSOH<span class="rf-identity-sub">Cybersécurité &amp; Réseaux</span></span>
+        </a>
+        <nav class="rf-nav" aria-label="Navigation principale">
+            <a href="#rh" data-page="accueil">Accueil</a>
+            <a href="#rh/cv" data-page="cv">CV</a>
+            <a href="#rh/portfolio" data-page="portfolio">Portfolio</a>
+            <a href="#rh/veille" data-page="veille">Veille</a>
+            <a href="#rh/contact" data-page="contact">Contact</a>
+            <a class="rf-back-portals" href="#accueil">Les deux portails</a>
         </nav>
-        <div class="language-switch" role="group" aria-label="Choisir la langue">
+        <nav class="rf-switch" aria-label="Choisir un parcours">
+            <a href="#rh" data-journey-link="rh">RH</a>
+            <a href="#technique" data-journey-link="technique">Technique <svg class="rf-icon" aria-hidden="true"><use href="./assets/icons.svg#terminal"></use></svg></a>
+        </nav>
+        <div class="rf-language" role="group" aria-label="Choisir la langue">
             <button type="button" data-language="fr" aria-pressed="true">FR</button>
             <button type="button" data-language="en" aria-pressed="false">EN</button>
         </div>
     </header>
 
-    <div class="contact-fixe">
-        <a href="mailto:akpasamessoh@gmail.com">Email: akpasamessoh@gmail.com</a>
-        <a href="tel:+33760360779">Tél. : +33 7 60 36 07 79</a>
-    </div>
-
-    <aside class="social-fixe">
-        <div class="social-inner">
-            <span class="vertical-label">Suis-moi</span>
-            <div class="vertical-line"></div>
-            <a href="https://github.com/idlane-max" target="_blank" rel="noopener noreferrer" aria-label="GitHub de Dilane ESSOH"><i class="fab fa-github"></i></a>
-            <a href="https://linkedin.com/in/dilane-essoh" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de Dilane ESSOH"><i class="fab fa-linkedin"></i></a>
-        </div>
-    </aside>
-
-    <main id="app-content" class="page-scroll">
-        <div class="home-hero fade-in">
-            <div class="hero-visual">
-                <div class="image-cutout">
-                    <img src="./assets/img-cv.png" alt="Dilane ESSOH">
-                </div>
-            </div>
-            <div class="hero-content">
-                <p class="greeting">Bonjour, je suis</p>
-                <h1 class="hero-name">Dilane <span class="accent">ESSOH</span></h1>
-                <h2 class="hero-title">Bachelor <span class="accent">Cybersécurité</span> &amp; Réseaux</h2>
-                <p class="hero-desc">Étudiant en Bachelor 3 Cybersécurité · Paris Ynov Campus<br>Paris, France · Alternance recherchée actuellement</p>
-                <div class="home-actions">
-                    <a href="#cv" class="btn-primary">Voir mon CV</a>
-                    <a href="#portefeuille" class="btn-secondary">Voir mes projets</a>
-                </div>
-                <div class="terminal-panel" aria-label="Terminal de présentation">
-                    <div class="terminal-header" aria-hidden="true">
-                        <span class="terminal-dot terminal-dot--red"></span>
-                        <span class="terminal-dot terminal-dot--yellow"></span>
-                        <span class="terminal-dot terminal-dot--green"></span>
-                    </div>
-                    <div class="terminal-body" aria-live="polite"><span class="prompt">$</span> whoami</div>
-                </div>
-            </div>
-        </div>
+    <main id="app-content">
+        <noscript>
+            <p>Ce site a besoin de JavaScript pour afficher ses pages. Contact : <a href="mailto:akpasamessoh@gmail.com">akpasamessoh@gmail.com</a></p>
+        </noscript>
     </main>
+
+    <footer class="rf-footer">
+        <a class="rf-footer-name" href="#accueil">Dilane ESSOH<span>Cybersécurité &amp; Réseaux</span></a>
+        <div class="rf-footer-links">
+            <a href="mailto:akpasamessoh@gmail.com"><svg class="rf-icon" aria-hidden="true"><use href="./assets/icons.svg#mail"></use></svg>akpasamessoh@gmail.com</a>
+            <a href="tel:+33760360779"><svg class="rf-icon" aria-hidden="true"><use href="./assets/icons.svg#phone"></use></svg>+33 7 60 36 07 79</a>
+            <a href="https://github.com/idlane-max" target="_blank" rel="noopener noreferrer" aria-label="GitHub de Dilane ESSOH"><svg class="rf-icon" aria-hidden="true"><use href="./assets/icons.svg#github"></use></svg>GitHub</a>
+            <a href="https://linkedin.com/in/dilane-essoh" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de Dilane ESSOH"><svg class="rf-icon" aria-hidden="true"><use href="./assets/icons.svg#linkedin"></use></svg>LinkedIn</a>
+        </div>
+    </footer>
 
     <div class="cursor" aria-hidden="true"></div>
 
-    <script src="./scripts/i18n.js?v=20261015-4"></script>
-    <script src="./scripts/router.js?v=20261015"></script>
+    <script src="./scripts/i18n.js?v=20261229"></script>
+    <script src="./scripts/router.js?v=20261229"></script>
     <script src="./scripts/script.js?v=20261015"></script>
-    <script src="./scripts/portefeuille.js?v=20261015"></script>
+    <script src="./scripts/portefeuille.js?v=20261229"></script>
     <script src="./scripts/cyber-enhancements.js?v=20261015"></script>
 
     <script>

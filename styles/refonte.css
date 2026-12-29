@@ -1,0 +1,618 @@
+/*
+ * Refonte : architecture botanique, clair pour le parcours RH, sombre pour le technique.
+ * Adapté du modèle pixel-perfect-screenshot (src/styles.css).
+ * - Classes préfixées « rf- » : aucun conflit avec style.css et cyber-enhancements.css.
+ * - Textes : 12 px minimum pour les mentions, 14 px pour le texte utile, 16 px pour les paragraphes.
+ * - Les portails 3D arrivent à l'étape 2.
+ */
+
+/* 1. Thèmes --------------------------------------------------------------- */
+:root {
+    color-scheme: light;
+    --background: oklch(0.974 0.008 100);
+    --foreground: oklch(0.245 0.025 160);
+    --primary: oklch(0.35 0.066 159);
+    --primary-foreground: oklch(0.98 0.009 100);
+    --muted-foreground: oklch(0.45 0.022 160);
+    --border: oklch(0.86 0.021 137);
+    --card: oklch(0.958 0.017 110);
+    --accent: oklch(0.90 0.055 135);
+    --portal-frame: oklch(0.60 0.025 129);
+    --portal-light: oklch(0.94 0.025 130);
+    --portal-green: oklch(0.83 0.10 135);
+    --night: oklch(0.20 0.024 162);
+    --neon: oklch(0.87 0.19 137);
+    --shadow-ink: oklch(0.23 0.038 155);
+    --font-display: Georgia, 'Times New Roman', serif;
+    --font-text: Arial, sans-serif;
+}
+
+:root[data-journey="technique"] {
+    color-scheme: dark;
+    --background: oklch(0.16 0.012 160);
+    --foreground: oklch(0.95 0.01 110);
+    --primary: var(--neon);
+    --primary-foreground: var(--night);
+    --card: oklch(0.20 0.019 160);
+    --muted-foreground: oklch(0.80 0.018 150);
+    --border: oklch(0.31 0.025 155);
+    --accent: oklch(0.27 0.04 155);
+}
+
+/* 2. Base : le strict nécessaire de la remise à zéro de Tailwind ----------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
+    margin: 0;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-text);
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+}
+
+a,
+button {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 4px;
+}
+
+/* Cible du focus déplacé par le routeur, jamais atteinte avec Tab. */
+[tabindex="-1"]:focus {
+    outline: none;
+}
+
+.rf-icon {
+    width: 1em;
+    height: 1em;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+#app-content {
+    width: 100%;
+    max-width: 1190px;
+    flex: 1 0 auto;
+    margin: 0 auto;
+    padding: 56px 35px 72px;
+    z-index: auto; /* laisse les modales passer au-dessus de l'en-tête */
+}
+
+/* 3. En-tête -------------------------------------------------------------- */
+.rf-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: grid;
+    min-height: 72px;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 22px;
+    padding: 0 5%;
+    border-bottom: 1px solid var(--border);
+    background: var(--background);
+}
+
+.rf-header a,
+.rf-footer a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.rf-identity {
+    display: inline-flex;
+    align-items: center;
+    gap: 13px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.rf-brand {
+    margin-right: 5px;
+    font-size: 42px;
+    letter-spacing: -5px;
+    line-height: 1;
+    text-transform: none;
+}
+
+.rf-brand span {
+    color: var(--primary);
+}
+
+.rf-identity-sub {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+}
+
+.rf-nav {
+    display: flex;
+    height: 72px;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.rf-header .rf-nav a {
+    position: relative;
+    display: flex;
+    height: 100%;
+    align-items: center;
+    color: var(--muted-foreground);
+}
+
+.rf-header .rf-nav a:hover,
+.rf-header .rf-nav a[aria-current] {
+    color: var(--primary);
+}
+
+.rf-nav a[aria-current]::after {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 2px;
+    background: var(--primary);
+    content: '';
+}
+
+.rf-nav a:focus-visible {
+    outline-offset: -3px;
+}
+
+.rf-switch {
+    display: flex;
+    gap: 3px;
+    padding: 4px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+.rf-switch a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 3px;
+    font-size: 14px;
+}
+
+.rf-header .rf-switch a[aria-current] {
+    background: var(--primary);
+    color: var(--primary-foreground);
+}
+
+.rf-language {
+    display: flex;
+    grid-column: -2;
+    gap: 4px;
+}
+
+.rf-language button {
+    min-width: 34px;
+    min-height: 34px;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    background: none;
+    color: var(--muted-foreground);
+    cursor: pointer;
+    font: inherit;
+    font-size: 14px;
+}
+
+.rf-language button[aria-pressed="true"] {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+:root[data-journey="accueil"] :is(.rf-nav, .rf-switch) {
+    display: none;
+}
+
+/* 4. Pied de page --------------------------------------------------------- */
+.rf-footer {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    margin: 0 5%;
+    padding: 30px 0;
+    border-top: 1px solid var(--border);
+}
+
+.rf-footer-name {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.rf-footer-name span {
+    display: block;
+    margin-top: 6px;
+    color: var(--muted-foreground);
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.rf-footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    font-size: 14px;
+}
+
+.rf-footer-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.rf-footer-links a:hover {
+    color: var(--primary);
+}
+
+/* 5. Accueil (version provisoire, sans 3D) -------------------------------- */
+.rf-landing {
+    text-align: center;
+}
+
+.rf-landing h1 {
+    max-width: 800px;
+    margin: 20px auto 14px;
+    font-family: var(--font-display);
+    font-size: clamp(34px, 4.6vw, 56px);
+    font-weight: 400;
+    letter-spacing: -1px;
+    line-height: 1.1;
+}
+
+.rf-availability {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+}
+
+.rf-availability::before {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--primary);
+    content: '';
+}
+
+.rf-landing-subtitle {
+    color: var(--muted-foreground);
+    font-size: 18px;
+}
+
+.rf-doors {
+    display: grid;
+    max-width: 700px;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    margin: 40px auto 0;
+}
+
+.rf-door {
+    display: flex;
+    min-height: 220px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    padding: 24px;
+    border: 1px solid var(--portal-frame);
+    background: radial-gradient(ellipse at 50% 100%, var(--portal-green), transparent 72%), var(--portal-light);
+    color: var(--foreground);
+    text-decoration: none;
+}
+
+.rf-door--night {
+    border-color: var(--primary);
+    background: radial-gradient(ellipse at 50% 110%, color-mix(in oklch, var(--neon) 28%, var(--night)), transparent 75%), var(--night);
+    color: var(--primary-foreground);
+}
+
+.rf-door-title {
+    font-family: var(--font-display);
+    font-size: 30px;
+}
+
+.rf-door-enter {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+}
+
+.rf-door--night .rf-door-enter {
+    color: var(--neon);
+}
+
+/* 6. Composants des deux parcours (utilisés à partir de l'étape 3) --------- */
+.rf-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.rf-hero {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+    gap: 70px;
+    padding: 40px 0 80px;
+}
+
+.rf-hero h1,
+.rf-page-intro h1 {
+    margin: 24px 0;
+    font-family: var(--font-display);
+    font-size: clamp(42px, 6vw, 68px);
+    font-weight: 400;
+    letter-spacing: -2px;
+    line-height: 1.07;
+}
+
+:root[data-journey="technique"] .rf-hero h1 {
+    font-family: var(--font-text);
+    font-size: clamp(40px, 5.4vw, 60px);
+    font-weight: 600;
+}
+
+.rf-hero p,
+.rf-page-intro p,
+.rf-section p {
+    color: var(--muted-foreground);
+    font-size: 16px;
+    line-height: 1.75;
+}
+
+.rf-page-intro {
+    padding-bottom: 40px;
+}
+
+.rf-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 22px;
+    margin-top: 29px;
+}
+
+.rf-button,
+.rf-text-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.rf-button {
+    padding: 16px 21px;
+    border-radius: 3px;
+    background: var(--primary);
+    color: var(--primary-foreground);
+}
+
+.rf-button:hover {
+    filter: brightness(1.12);
+}
+
+.rf-text-button {
+    color: var(--primary);
+}
+
+.rf-section {
+    padding: 45px 0;
+    border-top: 1px solid var(--border);
+}
+
+.rf-section h2 {
+    margin: 14px 0;
+    font-family: var(--font-display);
+    font-size: 32px;
+    font-weight: 400;
+    letter-spacing: -1px;
+}
+
+.rf-section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.rf-card {
+    padding: 29px;
+    border: 1px solid var(--border);
+    background: var(--card);
+}
+
+.rf-card h3 {
+    margin: 0 0 12px;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.rf-card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.rf-timeline {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    padding: 29px;
+    border: 1px solid var(--border);
+}
+
+.rf-terminal {
+    border: 1px solid var(--border);
+    background: var(--card);
+    box-shadow: 15px 15px 0 color-mix(in oklch, var(--primary) 4%, var(--background));
+    font-family: monospace;
+    font-size: 14px;
+}
+
+.rf-terminal-bar {
+    padding: 15px;
+    border-bottom: 1px solid var(--border);
+    color: var(--muted-foreground);
+    font-size: 12px;
+}
+
+.rf-terminal-body {
+    padding: 28px;
+}
+
+/* 7. Largeurs ------------------------------------------------------------- */
+@media (max-width: 1150px) {
+    .rf-header { gap: 16px; padding: 0 3%; }
+    .rf-nav { gap: 18px; }
+    .rf-header .rf-nav .rf-back-portals { display: none; }
+}
+
+@media (max-width: 900px) {
+    .rf-header { grid-template-columns: 1fr auto auto; gap: 0 12px; padding: 10px 24px 0; }
+    .rf-nav { height: 47px; grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; gap: 30px; }
+    .rf-hero { gap: 30px; }
+    .rf-doors { gap: 20px; }
+    :root[data-journey="accueil"] .rf-header { padding-bottom: 10px; }
+}
+
+@media (max-width: 600px) {
+    .rf-identity-name { display: none; }
+    .rf-brand { font-size: 37px; }
+    .rf-switch a { padding: 7px 10px; }
+    .rf-nav { justify-content: space-between; gap: 0; }
+    :root[data-journey="accueil"] .rf-identity-name { display: block; }
+    #app-content { padding: 36px 24px 50px; }
+    .rf-footer { margin: 0 24px; }
+    .rf-hero,
+    .rf-doors,
+    .rf-card-grid { grid-template-columns: 1fr; }
+    .rf-door { min-height: 170px; }
+    .rf-section-heading { flex-direction: column; align-items: start; }
+    .rf-section { padding: 35px 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-delay: 0s !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/*
+ * 8. Pont provisoire : adapte les anciens templates aux deux thèmes.
+ *    À réduire aux étapes 3 à 5, à supprimer à l'étape 6.
+ */
+#app-content {
+    --primary-color: var(--primary);
+    --primary-bright: var(--primary);
+    --bg-color: var(--card);
+    --text-color: var(--foreground);
+    --secondary-text: var(--muted-foreground);
+}
+
+:root:not([data-journey="technique"]) #networkCanvas {
+    display: none !important; /* le canvas porte un style en ligne ; retiré à l'étape 2 */
+}
+
+:root:not([data-journey="technique"]) #app-content * {
+    text-shadow: none !important;
+}
+
+#app-content :is(.project-card, .contact-card, .form-wrapper, .experience-card, .interet-card,
+    .skill-card, .blog-card, .live-watch, .live-watch-card, .liste-expertises li, .modal-content) {
+    border-color: var(--border);
+    background: var(--card);
+}
+
+#app-content :is(.card-icon-wrapper, .contact-icon, .project-filter, .live-watch-controls select,
+    .live-watch-refresh, .modal-overview-section, .technology-tags li) {
+    border-color: var(--border);
+    background: var(--background);
+    color: var(--foreground);
+}
+
+#app-content :is(#name, #email, #message) {
+    border-color: var(--muted-foreground);
+    background: var(--background);
+}
+
+#app-content :is(#name, #email, #message)::placeholder {
+    color: var(--muted-foreground);
+}
+
+#app-content .contact-icon {
+    color: var(--primary);
+}
+
+#app-content .project-filter.active {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: var(--primary-foreground);
+}
+
+#app-content :is(.project-description, .btn-details, .btn-external) {
+    color: var(--muted-foreground);
+}
+
+#app-content :is(.btn-submit, .btn-submit:hover, .hero-button:hover, .close-btn:hover, .close-btn:focus-visible) {
+    background: var(--primary);
+    color: var(--primary-foreground);
+}
+
+:root:not([data-journey="technique"]) #app-content .contact-status.error {
+    color: #a32020;
+}
+
+#app-content :is(.section-education, .section-experiences) {
+    background: none;
+}
+
+#app-content .circle-bg {
+    stroke: var(--border);
+}
