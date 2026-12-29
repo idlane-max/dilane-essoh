@@ -702,36 +702,6 @@ h1 {
     text-transform: capitalize;
 }
 
-/* --- Custom Cursor --- */
-@keyframes cursorPulse {
-    0%, 100% { box-shadow: 0 0 4px var(--primary-glow), 0 0 10px rgba(46,204,113,0.3); }
-    50%       { box-shadow: 0 0 10px var(--primary-glow), 0 0 25px rgba(46,204,113,0.5); }
-}
-.cursor {
-    width: 16px;
-    height: 16px;
-    border: 1.5px solid var(--primary-bright);
-    background-color: rgba(57, 255, 138, 0.12);
-    border-radius: 50%;
-    position: fixed;
-    pointer-events: none;
-    z-index: 9999;
-    transform: translate(-50%, -50%);
-    transition: transform 0.08s ease, width 0.2s ease, height 0.2s ease;
-    animation: cursorPulse 2s ease-in-out infinite;
-}
-.cursor.hover {
-    width: 32px;
-    height: 32px;
-    background-color: rgba(57, 255, 138, 0.06);
-}
-
-@media (hover: none), (pointer: coarse) {
-    .cursor {
-        display: none;
-    }
-}
-
 /* --- Nouveau Design Home Hero (Cyberpunk/Minimalist) --- */
 .home-hero {
     display: flex;
@@ -1255,20 +1225,6 @@ h1 {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 1.2rem;
-}
-
-/* ==============================================
-   CANVAS RESEAU (hook CSS - le JS est dans index.html)
-   ============================================== */
-#networkCanvas {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 0;
-    pointer-events: none;
-    opacity: 0.35;
 }
 
 /* ==============================================

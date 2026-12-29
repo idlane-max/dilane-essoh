@@ -29,7 +29,7 @@ Ce projet sert de vitrine professionnelle pour :
 ├── assets/                    # Images, visuels, PDF, icônes
 ├── scripts/
 │   ├── router.js              # Routage hash-based SPA
-│   ├── script.js              # Curseur personnalisé et logique du formulaire
+│   ├── script.js              # Logique du formulaire
 │   └── portefeuille.js        # Gestion des modales des projets
 ├── styles/
 │   └── style.css              # Styles globaux et composants visuels
@@ -52,7 +52,7 @@ Le site utilise une architecture SPA légère :
 - `index.html` contient mon header, mon conteneur principal et mes éléments réutilisés.
 - `scripts/router.js` écoute les changements de hash et charge le bon template.
 - `templates/*.html` contiennent les sections renderisées dans le conteneur `#app-content`.
-- `scripts/script.js` gère mon curseur personnalisé et l’envoi du formulaire de contact.
+- `scripts/script.js` gère l’envoi du formulaire de contact.
 - `scripts/portefeuille.js` gère l’ouverture/fermeture de mes modales de détails des projets.
 
 ## Démarrage local

@@ -1,13 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
     const t = value => window.siteI18n?.t(value) || value;
-    const cursor = document.querySelector('.cursor');
-    if (cursor) {
-        document.addEventListener('mousemove', (e) => {
-            cursor.style.left = e.clientX + 'px';
-            cursor.style.top = e.clientY + 'px';
-        });
-    }
-
     const terminalBody = document.querySelector('.terminal-body');
     if (terminalBody) {
         const lines = [

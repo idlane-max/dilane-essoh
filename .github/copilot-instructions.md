@@ -43,7 +43,7 @@ For a quick smoke test of routing, confirm the main sections still render after 
 - `index.html` defines the shared shell: fixed contact bar, social sidebar, header nav, and the `#app-content` container.
 - `scripts/router.js` owns page navigation and template loading.
 - `templates/*.html` hold the page sections used by the router. The router reads the HTML, extracts the main content, and injects it into the app shell.
-- `scripts/script.js` handles the custom cursor and the contact form submission flow.
+- `scripts/script.js` handles the contact form submission flow.
 - The contact form posts to Formspree and expects a `#cyber-contact-form` element with `#contact-status` for user feedback.
 - `styles/style.css` contains the visual system and all layout styling; keep new styles consistent with the existing dark cyber aesthetic.
 

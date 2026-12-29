@@ -3,7 +3,6 @@
  * Adapté du modèle pixel-perfect-screenshot (src/styles.css).
  * - Classes préfixées « rf- » : aucun conflit avec style.css et cyber-enhancements.css.
  * - Textes : 12 px minimum pour les mentions, 14 px pour le texte utile, 16 px pour les paragraphes.
- * - Les portails 3D arrivent à l'étape 2.
  */
 
 /* 1. Thèmes --------------------------------------------------------------- */
@@ -277,26 +276,49 @@ summary:focus-visible {
     color: var(--primary);
 }
 
-/* 5. Accueil (version provisoire, sans 3D) -------------------------------- */
+/* 5. Accueil : deux portails en CSS 3D ------------------------------------ */
+:root[data-journey="accueil"] #app-content {
+    max-width: none;
+    padding: 0;
+    animation: none; /* portails lisibles et utilisables dès l'affichage */
+}
+
+/* Fin de la traversée : 350 ms de portail (router.js), puis 150 ms d'apparition. */
+#app-content.fade-in {
+    animation-duration: 0.15s;
+}
+
 .rf-landing {
+    overflow: hidden;
+    overflow: clip;
+    background: radial-gradient(ellipse at 50% 58%, var(--portal-light), transparent 61%);
+}
+
+.rf-landing-intro {
+    padding: 22px 24px 0;
     text-align: center;
 }
 
 .rf-landing h1 {
-    max-width: 800px;
-    margin: 20px auto 14px;
+    margin: 12px 0 10px;
     font-family: var(--font-display);
-    font-size: clamp(34px, 4.6vw, 56px);
+    font-size: clamp(38px, 4.2vw, 60px);
     font-weight: 400;
-    letter-spacing: -1px;
-    line-height: 1.1;
+    letter-spacing: -0.04em;
+    line-height: 1.04;
+}
+
+.rf-landing h1 em {
+    color: var(--primary);
 }
 
 .rf-availability {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
+    color: var(--primary);
     font-size: 14px;
+    font-weight: 600;
 }
 
 .rf-availability::before {
@@ -304,56 +326,388 @@ summary:focus-visible {
     height: 6px;
     border-radius: 50%;
     background: var(--primary);
+    box-shadow: 0 0 0 4px color-mix(in oklch, var(--primary) 12%, transparent);
     content: '';
 }
 
 .rf-landing-subtitle {
-    color: var(--muted-foreground);
-    font-size: 18px;
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-style: italic;
 }
 
-.rf-doors {
+.rf-landing-guide {
+    margin-top: 6px;
+    color: var(--muted-foreground);
+    font-size: 16px;
+    line-height: 1.5;
+    text-wrap: balance;
+}
+
+/* Décor de la scène */
+.rf-portal-scene {
+    position: relative;
+    margin-top: 12px;
+    padding: 0 24px 30px;
+}
+
+.rf-scene-grid {
+    position: absolute;
+    bottom: -55px;
+    left: -15%;
+    width: 130%;
+    height: 320px;
+    background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 65px 65px;
+    -webkit-mask-image: radial-gradient(ellipse at center, rgb(0 0 0 / 45%), transparent 69%);
+    mask-image: radial-gradient(ellipse at center, rgb(0 0 0 / 45%), transparent 69%);
+    pointer-events: none;
+    transform: perspective(420px) rotateX(62deg);
+}
+
+.rf-scene-cross {
+    position: absolute;
+    top: 43%;
+    left: 8%;
+    color: var(--portal-frame);
+    font: 200 23px monospace;
+}
+
+.rf-scene-cross--right {
+    right: 8%;
+    left: auto;
+}
+
+.rf-scene-coordinate {
+    position: absolute;
+    right: 5%;
+    bottom: 18px;
+    color: var(--muted-foreground);
+    font: 12px monospace;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* Portails. Les couleurs du portail de nuit ne changent que ces variables. */
+.rf-portal-pair {
+    position: relative;
     display: grid;
     max-width: 700px;
-    grid-template-columns: 1fr 1fr;
-    gap: 32px;
-    margin: 40px auto 0;
+    grid-template-columns: 1fr 64px 1fr;
+    align-items: center;
+    margin: 0 auto;
 }
 
-.rf-door {
+.rf-portal {
+    --side: 1; /* 1 : pivote vers la droite ; -1 : vers la gauche */
+    --ink: var(--foreground);
+    --ink-soft: var(--foreground);
+    --glow: var(--primary);
+    --wall: var(--portal-light);
+    --frame: var(--portal-frame);
+    --frame-start: var(--portal-light);
+    --frame-end: var(--portal-frame);
+    --depth: color-mix(in oklch, var(--portal-frame) 50%, var(--background));
+    --halo: radial-gradient(ellipse at 50% 100%, var(--portal-green), transparent 72%);
+    --edge: color-mix(in oklch, var(--primary) 20%, var(--portal-light));
+    --inset: color-mix(in oklch, var(--shadow-ink) 65%, transparent);
+    position: relative;
+    display: block;
+    color: var(--foreground);
+    perspective: 1200px;
+    text-align: center;
+    text-decoration: none;
+    transition: transform 0.35s ease-in, opacity 0.35s ease-in;
+}
+
+.rf-portal--night {
+    --side: -1;
+    --ink: var(--primary-foreground);
+    --ink-soft: color-mix(in oklch, var(--primary-foreground) 88%, var(--night));
+    --glow: var(--neon);
+    --wall: var(--night);
+    --frame: var(--primary);
+    --frame-start: var(--primary);
+    --frame-end: var(--night);
+    --depth: color-mix(in oklch, var(--primary) 55%, var(--night));
+    --halo: radial-gradient(ellipse at 50% 110%, color-mix(in oklch, var(--neon) 28%, var(--night)), transparent 75%);
+    --edge: color-mix(in oklch, var(--neon) 12%, var(--night));
+    --inset: color-mix(in oklch, var(--neon) 20%, transparent);
+}
+
+.rf-portal-id,
+.rf-portal-caption {
+    display: block;
+    color: var(--muted-foreground);
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.rf-portal-id {
+    margin: 6px 0 10px;
+    font-family: monospace;
+    letter-spacing: 1.2px;
+}
+
+.rf-portal-caption {
+    margin-top: 24px;
+}
+
+/* Cadre pivoté, avec sa tranche (::before) et son seuil (::after) */
+.rf-portal-structure {
+    position: relative;
+    display: block;
+    padding: 12px 12px 0;
+    border: 1px solid var(--frame);
+    background: linear-gradient(120deg, var(--frame-start), var(--frame-end));
+    box-shadow:
+        calc(var(--side) * -14px) 18px 0 -4px var(--depth),
+        calc(var(--side) * -24px) 34px 35px -20px color-mix(in oklch, var(--shadow-ink) 40%, transparent);
+    transform: rotateY(calc(var(--side) * 12deg)) rotateX(1deg);
+    transform-style: preserve-3d;
+    transition: transform 0.35s, box-shadow 0.35s;
+}
+
+.rf-portal-structure::before {
+    position: absolute;
+    top: 9px;
+    bottom: -11px;
+    left: -13px;
+    width: 12px;
+    border: 1px solid color-mix(in oklch, var(--frame), var(--foreground) 20%);
+    background: var(--frame);
+    content: '';
+    transform: skewY(-38deg);
+}
+
+.rf-portal-structure::after {
+    position: absolute;
+    right: 0;
+    bottom: -12px;
+    left: -11px;
+    height: 12px;
+    background: linear-gradient(var(--frame), var(--frame-start));
+    content: '';
+    transform: skewX(-42deg);
+}
+
+.rf-portal--night .rf-portal-structure::before {
+    right: -13px;
+    left: auto;
+    transform: skewY(38deg);
+}
+
+.rf-portal--night .rf-portal-structure::after {
+    right: -11px;
+    left: 0;
+    transform: skewX(42deg);
+}
+
+.rf-portal-inner {
+    position: relative;
     display: flex;
-    min-height: 220px;
+    min-height: 262px;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    gap: 22px;
-    padding: 24px;
-    border: 1px solid var(--portal-frame);
-    background: radial-gradient(ellipse at 50% 100%, var(--portal-green), transparent 72%), var(--portal-light);
-    color: var(--foreground);
-    text-decoration: none;
+    overflow: hidden;
+    padding: 18px 14px;
+    border: 1px solid color-mix(in oklch, var(--glow) 25%, transparent);
+    background:
+        linear-gradient(90deg, var(--edge), transparent 19%, transparent 81%, var(--edge)),
+        var(--halo),
+        var(--wall);
+    box-shadow:
+        inset 12px 0 20px -12px var(--inset),
+        inset -12px 0 20px -12px var(--inset),
+        inset 0 15px 22px -16px color-mix(in oklch, var(--shadow-ink) 75%, transparent),
+        inset 0 -24px 30px -20px color-mix(in oklch, var(--shadow-ink) 60%, transparent);
+    color: var(--ink);
+    isolation: isolate;
 }
 
-.rf-door--night {
-    border-color: var(--primary);
-    background: radial-gradient(ellipse at 50% 110%, color-mix(in oklch, var(--neon) 28%, var(--night)), transparent 75%), var(--night);
-    color: var(--primary-foreground);
+/* Fond du couloir et sol quadrillé, derrière les textes */
+.rf-portal-inner::before {
+    position: absolute;
+    z-index: -1;
+    inset: 8px;
+    border: 1px solid color-mix(in oklch, var(--glow) 16%, transparent);
+    box-shadow: inset 0 0 18px color-mix(in oklch, var(--glow) 12%, transparent);
+    content: '';
 }
 
-.rf-door-title {
+.rf-portal-inner::after {
+    --line: color-mix(in oklch, var(--glow) 20%, transparent);
+    position: absolute;
+    z-index: -1;
+    right: 9px;
+    bottom: 8px;
+    left: 9px;
+    height: 43%;
+    background-image:
+        linear-gradient(var(--line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 100% 22px, 32px 100%;
+    content: '';
+    -webkit-mask-image: linear-gradient(transparent, #000);
+    mask-image: linear-gradient(transparent, #000);
+    opacity: 0.55;
+    transform: perspective(150px) rotateX(58deg);
+    transform-origin: bottom;
+}
+
+.rf-portal-topline {
+    margin-bottom: 14px;
+    color: var(--glow);
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.rf-portal-icon {
+    display: grid;
+    width: 50px;
+    height: 50px;
+    margin-bottom: 10px;
+    border: 1px solid color-mix(in oklch, var(--glow) 25%, transparent);
+    border-radius: 50%;
+    color: var(--glow);
+    font-size: 30px;
+    place-items: center;
+}
+
+.rf-portal-icon .rf-icon {
+    stroke-width: 1.4;
+}
+
+.rf-portal-title {
     font-family: var(--font-display);
     font-size: 30px;
+    letter-spacing: -1px;
+    line-height: 1.15;
 }
 
-.rf-door-enter {
-    display: inline-flex;
+.rf-portal-text {
+    margin: 8px 0 12px;
+    color: var(--ink-soft);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.rf-portal-enter {
+    display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 14px;
+    margin-top: auto;
+    padding-top: 11px;
+    border-top: 1px solid color-mix(in oklch, var(--glow) 30%, transparent);
     font-size: 14px;
 }
 
-.rf-door--night .rf-door-enter {
+.rf-portal--night .rf-portal-enter {
     color: var(--neon);
+}
+
+.rf-portal-enter .rf-icon {
+    transition: transform 0.3s;
+}
+
+.rf-portal-between {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    color: var(--muted-foreground);
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.rf-portal-between::before,
+.rf-portal-between::after {
+    width: 1px;
+    height: 20px;
+    background: var(--portal-frame);
+    content: '';
+}
+
+/* Survol et clavier : le portail s'ouvre de face. Aucun texte n'en dépend. */
+@media (hover: hover) {
+    .rf-portal:hover .rf-portal-enter > span {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+    }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .rf-portal:hover .rf-portal-structure { transform: translateY(-8px); }
+    .rf-portal:hover .rf-portal-enter .rf-icon { transform: translateX(5px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .rf-portal:focus-visible .rf-portal-structure { transform: translateY(-8px); }
+    .rf-portal:focus-visible .rf-portal-enter .rf-icon { transform: translateX(5px); }
+}
+
+/* Traversée : classes posées par le routeur au clic simple */
+.rf-landing-intro,
+.rf-skip,
+.rf-landing-bottom {
+    transition: opacity 0.3s;
+}
+
+.is-traversing :is(.rf-landing-intro, .rf-skip, .rf-landing-bottom, .rf-portal, .rf-portal-between) {
+    opacity: 0;
+}
+
+.is-traversing .rf-portal.is-entering {
+    z-index: 4;
+    transform: scale(4);
+}
+
+.is-traversing .is-entering .rf-portal-structure {
+    transform: none;
+}
+
+.rf-skip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px 12px;
+    padding: 4px 24px 12px;
+    color: var(--muted-foreground);
+    font-size: 14px;
+}
+
+.rf-skip a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px solid currentColor;
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.rf-landing-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px 30px;
+    padding: 18px 24px 32px;
+    color: var(--muted-foreground);
+    font-size: 14px;
+    text-align: center;
+}
+
+.rf-landing-bottom > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
 }
 
 /* 6. Composants des deux parcours (utilisés à partir de l'étape 3) --------- */
@@ -513,7 +867,9 @@ summary:focus-visible {
     .rf-header { grid-template-columns: 1fr auto auto; gap: 0 12px; padding: 10px 24px 0; }
     .rf-nav { height: 47px; grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; gap: 30px; }
     .rf-hero { gap: 30px; }
-    .rf-doors { gap: 20px; }
+    .rf-portal-pair { max-width: 620px; grid-template-columns: 1fr 55px 1fr; }
+    .rf-scene-cross,
+    .rf-scene-coordinate { display: none; }
     :root[data-journey="accueil"] .rf-header { padding-bottom: 10px; }
 }
 
@@ -523,14 +879,31 @@ summary:focus-visible {
     .rf-switch a { padding: 7px 10px; }
     .rf-nav { justify-content: space-between; gap: 0; }
     :root[data-journey="accueil"] .rf-identity-name { display: block; }
+    :root[data-journey="accueil"] .rf-identity { gap: 8px; }
+    :root[data-journey="accueil"] .rf-identity-sub { letter-spacing: 0; }
     #app-content { padding: 36px 24px 50px; }
     .rf-footer { margin: 0 24px; }
     .rf-hero,
-    .rf-doors,
     .rf-card-grid { grid-template-columns: 1fr; }
-    .rf-door { min-height: 170px; }
+    .rf-landing-intro { padding-top: 32px; }
+    .rf-landing h1 { margin: 18px 0 14px; }
+    .rf-portal-scene { margin-top: 20px; padding: 0 42px 30px; }
+    .rf-portal-pair { display: flex; flex-direction: column; gap: 22px; }
+    .rf-portal { width: 100%; max-width: 300px; }
+    .rf-portal-inner { min-height: 290px; padding: 22px 12px; }
+    .rf-portal-between { flex-direction: row; }
+    .rf-portal-between::before,
+    .rf-portal-between::after { width: 24px; height: 1px; }
+    .rf-skip,
+    .rf-landing-bottom { flex-direction: column; }
     .rf-section-heading { flex-direction: column; align-items: start; }
     .rf-section { padding: 35px 0; }
+}
+
+/* Grands écrans : la scène respire. En dessous, tout tient dans 1440 x 900. */
+@media (min-width: 1500px) and (min-height: 1000px) {
+    .rf-landing-intro { padding-top: 70px; }
+    .rf-portal-scene { margin-top: 36px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -554,10 +927,6 @@ summary:focus-visible {
     --bg-color: var(--card);
     --text-color: var(--foreground);
     --secondary-text: var(--muted-foreground);
-}
-
-:root:not([data-journey="technique"]) #networkCanvas {
-    display: none !important; /* le canvas porte un style en ligne ; retiré à l'étape 2 */
 }
 
 :root:not([data-journey="technique"]) #app-content * {

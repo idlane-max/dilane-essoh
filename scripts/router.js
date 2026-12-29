@@ -27,6 +27,10 @@ const router = {
         '#contact': '#rh/contact'
     },
 
+    // Traversée d'un portail : 350 ms ici, puis 150 ms d'apparition de la page (refonte.css).
+    traversalDuration: 350,
+    traversalTimer: null,
+
     // Numéro de la dernière navigation : une réponse arrivée en retard est ignorée.
     navigationId: 0,
 
@@ -35,6 +39,8 @@ const router = {
             history.scrollRestoration = 'manual';
         }
         window.addEventListener('hashchange', () => this.navigate());
+        window.addEventListener('pagehide', () => this.cancelTraversal());
+        document.addEventListener('click', event => this.traverse(event));
         this.navigate();
     },
 
@@ -90,7 +96,39 @@ const router = {
         });
     },
 
+    /*
+     * Anime le clic simple sur un portail avant de suivre son lien.
+     * Tout le reste garde le comportement natif et immédiat : Ctrl+clic, clic du milieu,
+     * clavier (detail vaut 0), mouvement réduit, second clic pendant la traversée.
+     */
+    traverse(event) {
+        const portal = event.target.closest?.('a[data-portal]');
+        if (!portal || event.defaultPrevented || event.button !== 0) return;
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        const alreadyEntering = this.traversalTimer !== null;
+        this.cancelTraversal();
+        if (event.detail === 0 || alreadyEntering) return;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+        event.preventDefault();
+        portal.classList.add('is-entering');
+        portal.closest('.rf-landing').classList.add('is-traversing');
+        this.traversalTimer = setTimeout(() => {
+            window.location.hash = portal.getAttribute('href');
+        }, this.traversalDuration);
+    },
+
+    cancelTraversal() {
+        clearTimeout(this.traversalTimer);
+        this.traversalTimer = null;
+        document.querySelectorAll('.is-entering, .is-traversing').forEach(element => {
+            element.classList.remove('is-entering', 'is-traversing');
+        });
+    },
+
     async navigate() {
+        clearTimeout(this.traversalTimer);
+        this.traversalTimer = null;
         const navigationId = ++this.navigationId;
         const contentContainer = document.getElementById('app-content');
 
