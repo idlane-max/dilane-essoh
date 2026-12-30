@@ -4,13 +4,20 @@
 <section class="rf-page-intro">
     <p class="rf-eyebrow">Portfolio technique</p>
     <h1>Mes projets</h1>
-    <p>19 projets : six mis en avant, puis tous les autres, à filtrer par domaine.</p>
+    <p>19 projets, à filtrer par domaine. Les six projets mis en avant viennent en premier.</p>
+    <!-- Le nombre de projets par filtre est calculé par scripts/portefeuille.js. -->
+    <div class="rf-filters" role="group" aria-label="Filtrer les projets">
+        <button type="button" data-filter="all" aria-pressed="true">Tous</button>
+        <button type="button" data-filter="cybersecurity" aria-pressed="false">Cybersécurité</button>
+        <button type="button" data-filter="systems-network" aria-pressed="false">Admin Système Réseau</button>
+        <button type="button" data-filter="dev" aria-pressed="false">Dev</button>
+    </div>
 </section>
 
 <section class="rf-section" aria-labelledby="projets-avant">
     <h2 id="projets-avant">Projets mis en avant</h2>
     <ol class="rf-featured">
-            <li class="rf-featured-project" data-project="nexus360">
+            <li class="rf-featured-project" data-category="cybersecurity" data-project="nexus360">
                 <h3 id="titre-nexus360">Administration et sécurisation d’un Active Directory (Nexus360)</h3>
                 <p class="rf-project-meta">Projet individuel · Projet académique, réalisé en laboratoire</p>
                 <p class="rf-project-text">Administration et sécurisation d’un Active Directory dans un laboratoire VMware sous Windows Server 2025.</p>
@@ -26,7 +33,7 @@
                     <a class="rf-text-button" id="lien-nexus360" href="#technique/portfolio/nexus360" aria-labelledby="lien-nexus360 titre-nexus360"><span>Voir les détails</span> <svg class="rf-icon" aria-hidden="true"><use href="./assets/icons.svg#arrow-right"></use></svg></a>
                 </div>
             </li>
-            <li class="rf-featured-project" data-project="bastion-ssh">
+            <li class="rf-featured-project" data-category="cybersecurity" data-project="bastion-ssh">
                 <h3 id="titre-bastion-ssh">Infrastructure Bastion SSH Multi-Services</h3>
                 <p class="rf-project-meta">Projet individuel · Projet académique, réalisé en laboratoire</p>
                 <p class="rf-project-text">Déploiement d'une infrastructure sécurisée complète : bastion SSH, DHCP, DNS, FTP, load balancer et WordPress en haute disponibilité.</p>
@@ -43,7 +50,7 @@
                     <a class="rf-text-button" id="lien-bastion-ssh" href="#technique/portfolio/bastion-ssh" aria-labelledby="lien-bastion-ssh titre-bastion-ssh"><span>Voir les détails</span> <svg class="rf-icon" aria-hidden="true"><use href="./assets/icons.svg#arrow-right"></use></svg></a>
                 </div>
             </li>
-            <li class="rf-featured-project" data-project="pare-feu-vpn">
+            <li class="rf-featured-project" data-category="cybersecurity" data-project="pare-feu-vpn">
                 <h3 id="titre-pare-feu-vpn">Pare-feu et VPN</h3>
                 <p class="rf-project-meta">Projet individuel · Projet académique, réalisé en laboratoire</p>
                 <p class="rf-project-text">Mise en place d’un firewall avancé et d’un tunnel VPN sécurisé pour protéger l’accès au réseau de l'entreprise.</p>
@@ -56,7 +63,7 @@
                     <a class="rf-text-button" id="lien-pare-feu-vpn" href="#technique/portfolio/pare-feu-vpn" aria-labelledby="lien-pare-feu-vpn titre-pare-feu-vpn"><span>Voir les détails</span> <svg class="rf-icon" aria-hidden="true"><use href="./assets/icons.svg#arrow-right"></use></svg></a>
                 </div>
             </li>
-            <li class="rf-featured-project" data-project="test-intrusion">
+            <li class="rf-featured-project" data-category="cybersecurity" data-project="test-intrusion">
                 <h3 id="titre-test-intrusion">Test d'Intrusion Éthique</h3>
                 <p class="rf-project-meta">Projet individuel · Projet académique, réalisé en laboratoire</p>
                 <p class="rf-project-text">Simulation d'une attaque complète sur une VM vulnérable : reconnaissance, scan, exploitation et post-exploitation via Metasploit.</p>
@@ -70,7 +77,7 @@
                     <a class="rf-text-button" id="lien-test-intrusion" href="#technique/portfolio/test-intrusion" aria-labelledby="lien-test-intrusion titre-test-intrusion"><span>Voir les détails</span> <svg class="rf-icon" aria-hidden="true"><use href="./assets/icons.svg#arrow-right"></use></svg></a>
                 </div>
             </li>
-            <li class="rf-featured-project" data-project="windows-server">
+            <li class="rf-featured-project" data-category="systems-network" data-project="windows-server">
                 <h3 id="titre-windows-server">Administration Systèmes Windows Server</h3>
                 <p class="rf-project-text">Administration d’une infrastructure Windows Server avec déploiement d’Active Directory, structuration des utilisateurs et groupes, gestion des stratégies de groupe et services réseau.</p>
                 <ul class="rf-tags" aria-label="Technologies">
@@ -84,7 +91,7 @@
                     <a class="rf-text-button" id="lien-windows-server" href="#technique/portfolio/windows-server" aria-labelledby="lien-windows-server titre-windows-server"><span>Voir les détails</span> <svg class="rf-icon" aria-hidden="true"><use href="./assets/icons.svg#arrow-right"></use></svg></a>
                 </div>
             </li>
-            <li class="rf-featured-project" data-project="cryptographie-pki">
+            <li class="rf-featured-project" data-category="cybersecurity" data-project="cryptographie-pki">
                 <h3 id="titre-cryptographie-pki">Cryptographie et PKI : AES et certificats X.509</h3>
                 <p class="rf-project-text">Échange sécurisé de données via clé symétrique AES partagée et manipulation de certificats X509 avec création d'une AC.</p>
                 <ul class="rf-tags" aria-label="Technologies">
@@ -100,15 +107,8 @@
     </ol>
 </section>
 
-<section class="rf-section" aria-labelledby="projets-autres" data-filterable>
+<section class="rf-section" aria-labelledby="projets-autres">
     <h2 id="projets-autres">Autres projets</h2>
-    <!-- Le nombre de projets par filtre est calculé par scripts/portefeuille.js. -->
-    <div class="rf-filters" role="group" aria-label="Filtrer les projets">
-        <button type="button" data-filter="all" aria-pressed="true">Tous</button>
-        <button type="button" data-filter="cybersecurity" aria-pressed="false">Cybersécurité</button>
-        <button type="button" data-filter="systems-network" aria-pressed="false">Admin Système Réseau</button>
-        <button type="button" data-filter="dev" aria-pressed="false">Dev</button>
-    </div>
     <ul class="rf-card-grid rf-projects">
             <li class="rf-card" data-category="dev">
                 <h3>Site web — France Design Week 2026</h3>
@@ -303,10 +303,9 @@
             <ul>
                 <li>Tiering (Tier 0/1/2), comptes d’administration séparés et restrictions de connexion par tiers.</li>
                 <li>Durcissement par GPO : mots de passe et verrouillage.</li>
-                <li>AppLocker.</li>
+                <li>AppLocker déployé par GPO.</li>
                 <li>Script d’audit PowerShell rejouable : comptes privilégiés, adminCount, délégations, Kerberoasting.</li>
                 <li>Audit PingCastle.</li>
-                <li>Protected Users, AS-REP roasting.</li>
             </ul>
             <h3>Résultat</h3>
             <ul>

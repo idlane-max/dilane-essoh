@@ -1291,6 +1291,15 @@ summary:focus-visible {
     text-underline-offset: 4px;
 }
 
+/* Champ anti-robot : hors de l'écran, sans élargir la page. */
+.rf-trap {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
 /* 8. Parcours technique ---------------------------------------------------- */
 :root[data-journey="technique"] #app-content :is(h1, h2) {
     font-family: var(--font-text);

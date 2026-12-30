@@ -20,7 +20,7 @@ const portfolio = {
             });
             dialog.addEventListener('close', () => this.leave(dialog));
         });
-        this.initFilters(container.querySelector('[data-filterable]'));
+        this.initFilters(container);
     },
 
     // Résumé, technologies et liens : copiés depuis la carte du projet.
@@ -30,9 +30,12 @@ const portfolio = {
         dialog.querySelector('[data-overview]').append(...copy('.rf-project-text, .rf-tags, [data-external]'));
     },
 
-    initFilters(section) {
-        const buttons = [...section.querySelectorAll('[data-filter]')];
-        const cards = [...section.querySelectorAll('.rf-projects > li')];
+    // Les filtres portent sur les deux listes : projets mis en avant, puis autres projets.
+    initFilters(container) {
+        const buttons = [...container.querySelectorAll('[data-filter]')];
+        const cards = [...container.querySelectorAll('[data-category]')];
+        const featured = container.querySelector('.rf-featured');
+        const othersTitle = container.querySelector('#projets-autres');
         const matches = (card, filter) => filter === 'all' || card.dataset.category === filter;
 
         buttons.forEach(button => {
@@ -42,6 +45,11 @@ const portfolio = {
             button.addEventListener('click', () => {
                 buttons.forEach(other => other.setAttribute('aria-pressed', String(other === button)));
                 cards.forEach(card => { card.hidden = !matches(card, button.dataset.filter); });
+                // Sans projet mis en avant, la première section disparaît et « Autres » n'a plus de sens.
+                const noFeatured = !featured.querySelector(':scope > li:not([hidden])');
+                featured.closest('section').hidden = noFeatured;
+                othersTitle.textContent = noFeatured ? 'Projets' : 'Autres projets';
+                window.siteI18n?.apply(othersTitle);
             });
         });
     },
@@ -79,6 +87,6 @@ const portfolio = {
     focusLastProject() {
         const link = document.getElementById(`lien-${this.lastProject}`);
         link?.focus();
-        return Boolean(link);
+        return Boolean(link) && document.activeElement === link;
     }
 };
