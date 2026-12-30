@@ -42,11 +42,14 @@
 
     function renderWatch(watch, message) {
         const status = watch.querySelector('.rf-watch-status');
-        status.textContent = message;
-        window.siteI18n?.apply(status);
+        window.siteI18n.setText(status, message);
+        const retry = watch.querySelector('.rf-watch-retry');
+        const failed = articles.length === 0;
+        if (!failed && document.activeElement === retry) status.focus({ preventScroll: true });
+        retry.hidden = !failed;
         const list = watch.querySelector('.rf-watch-list');
         list.replaceChildren(...articles.map(createCard));
-        list.hidden = articles.length === 0;
+        list.hidden = failed;
     }
 
     async function loadWatch(watch) {
@@ -62,7 +65,7 @@
         } catch (error) {
             console.warn('Veille indisponible :', error);
             articles = [];
-            message = 'Les actualités ne sont pas disponibles pour le moment. Merci de réessayer plus tard.';
+            message = 'Les actualités ne sont pas disponibles pour le moment.';
         } finally {
             clearTimeout(timeout);
         }
@@ -77,6 +80,15 @@
     });
 
     window.initRhPage = container => {
-        loadWatch(container.querySelector('[data-watch]'));
+        const watch = container.querySelector('[data-watch]');
+        const retry = watch.querySelector('.rf-watch-retry');
+        retry.addEventListener('click', async () => {
+            if (retry.getAttribute('aria-disabled') === 'true') return;
+            retry.setAttribute('aria-disabled', 'true');
+            window.siteI18n.setText(watch.querySelector('.rf-watch-status'), 'Chargement des actualités…');
+            await loadWatch(watch);
+            retry.removeAttribute('aria-disabled');
+        });
+        loadWatch(watch);
     };
 })();

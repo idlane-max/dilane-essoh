@@ -13,6 +13,7 @@ const portfolio = {
         this.lastProject = null;
         container.querySelectorAll('.rf-dialog').forEach(dialog => {
             this.fillOverview(dialog, container.querySelector(`[data-project="${dialog.id.replace('projet-', '')}"]`));
+            this.addLanguageSwitch(dialog);
             dialog.querySelector('.rf-dialog-close').addEventListener('click', () => dialog.close());
             // Clic sur le fond : la cible est le <dialog> lui-même, pas son contenu.
             dialog.addEventListener('click', event => {
@@ -21,6 +22,18 @@ const portfolio = {
             dialog.addEventListener('close', () => this.leave(dialog));
         });
         this.initFilters(container);
+    },
+
+    // L'en-tête est inaccessible quand un détail est ouvert : FR / EN est repris dans la fenêtre.
+    addLanguageSwitch(dialog) {
+        const close = dialog.querySelector('.rf-dialog-close');
+        const language = document.querySelector('.rf-header .rf-language').cloneNode(true);
+        language.setAttribute('aria-label', 'Choisir la langue');
+        const bar = document.createElement('div');
+        bar.className = 'rf-dialog-bar';
+        close.before(bar);
+        close.autofocus = true;
+        bar.append(language, close);
     },
 
     // Résumé, technologies et liens : copiés depuis la carte du projet.
@@ -48,8 +61,7 @@ const portfolio = {
                 // Sans projet mis en avant, la première section disparaît et « Autres » n'a plus de sens.
                 const noFeatured = !featured.querySelector(':scope > li:not([hidden])');
                 featured.closest('section').hidden = noFeatured;
-                othersTitle.textContent = noFeatured ? 'Projets' : 'Autres projets';
-                window.siteI18n?.apply(othersTitle);
+                window.siteI18n.setText(othersTitle, noFeatured ? 'Projets' : 'Autres projets');
             });
         });
     },

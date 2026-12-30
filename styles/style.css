@@ -1052,7 +1052,7 @@ h1 {
     border: 1px solid #333333;
 }
 
-.contact-text h3 {
+.contact-text h2 {
     font-family: var(--font-title);
     font-size: 1rem;
     color: var(--secondary-text);

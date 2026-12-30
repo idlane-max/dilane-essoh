@@ -295,6 +295,8 @@ const router = {
             this.executeScripts(contentContainer);
             window.siteI18n?.apply(contentContainer);
 
+            this.secureContactForm();
+
             if (this.isRhPageShown()) {
                 window.initRhPage(contentContainer);
                 this.openSection(route.page);
@@ -302,15 +304,13 @@ const router = {
                 if (navigationId > 1 || route.page !== 'accueil') this.focusContent(this.section(route.page));
                 return;
             }
-
-            if (route.page === 'contact') {
-                this.secureContactForm();
-            }
         } catch (error) {
             if (navigationId !== this.navigationId) return;
             this.loadedTemplate = null;
             console.error('Erreur lors du chargement de la page:', error);
-            contentContainer.innerHTML = `<p>${window.siteI18n?.t('Erreur lors du chargement de la page') || 'Erreur lors du chargement de la page'}</p>`;
+            const message = document.createElement('p');
+            window.siteI18n.setText(message, 'Erreur lors du chargement de la page');
+            contentContainer.replaceChildren(message);
         }
 
         window.scrollTo({ top: 0, behavior: 'instant' });
@@ -353,30 +353,63 @@ const router = {
         });
     },
 
+    /*
+     * Contrôle de saisie du formulaire de contact, dans les deux parcours.
+     * Appelé après chaque chargement de page ; [data-secured] évite les écouteurs en double.
+     * Un envoi refusé est annulé ici (preventDefault) : script.js ne transmet que le reste.
+     */
     secureContactForm() {
-        const form = document.getElementById('contact-form');
-        if (!form) return;
+        const form = document.getElementById('cyber-contact-form');
+        if (!form || form.dataset.secured) return;
+        form.dataset.secured = 'true';
+        // Les messages s'affichent dans la page et dans sa langue, pas dans les bulles du navigateur.
+        form.noValidate = true;
 
-        const inputs = form.querySelectorAll('input, textarea');
+        const fields = [...form.querySelectorAll('[required]')];
+        const emptyMessages = {
+            name: 'Indiquez votre nom.',
+            email: 'Indiquez votre adresse e-mail.',
+            message: 'Écrivez votre message.'
+        };
 
-        inputs.forEach(input => {
-            input.addEventListener('input', (e) => {
-                if (/[<>]/.test(e.target.value)) {
-                    e.target.value = e.target.value.replace(/[<>]/g, '');
-                    const originalBorder = input.style.borderColor;
-                    input.style.borderColor = '#e74c3c';
-                    setTimeout(() => input.style.borderColor = originalBorder, 1000);
+        const findError = field => {
+            const value = field.value.trim();
+            if (!value) return emptyMessages[field.name];
+            if (/[<>]|javascript:/i.test(value)) return 'Pour des raisons de sécurité, le code et les balises HTML ne sont pas autorisés.';
+            if (field.validity.typeMismatch) return 'Cette adresse e-mail n’est pas valide. Exemple : votre@email.com';
+            return '';
+        };
+
+        const show = (field, message, invalid) => {
+            window.siteI18n.setText(document.getElementById(`${field.id}-error`), message);
+            if (invalid) field.setAttribute('aria-invalid', 'true');
+            else field.removeAttribute('aria-invalid');
+        };
+
+        fields.forEach(field => {
+            field.addEventListener('input', () => {
+                if (/[<>]/.test(field.value)) {
+                    const caret = field.selectionStart; // null pour un champ e-mail
+                    const before = caret === null ? '' : field.value.slice(0, caret).replace(/[<>]/g, '');
+                    field.value = field.value.replace(/[<>]/g, '');
+                    if (caret !== null) field.setSelectionRange(before.length, before.length);
+                    show(field, 'Les caractères < et > ne sont pas acceptés.', false);
+                } else if (field.hasAttribute('aria-invalid')) {
+                    show(field, '', false);
                 }
             });
         });
 
-        form.addEventListener('submit', (e) => {
-            inputs.forEach(input => {
-                if (/[<>]/.test(input.value) || /javascript:/i.test(input.value)) {
-                    e.preventDefault();
-                    alert(window.siteI18n?.t('Pour des raisons de sécurité, le code et les balises HTML ne sont pas autorisés.') || 'Pour des raisons de sécurité, le code et les balises HTML ne sont pas autorisés.');
-                }
+        form.addEventListener('submit', event => {
+            window.siteI18n.setText(form.querySelector('#contact-status'), '');
+            fields.forEach(field => {
+                const error = findError(field);
+                show(field, error, Boolean(error));
             });
+            const firstInvalid = fields.find(field => field.hasAttribute('aria-invalid'));
+            if (!firstInvalid) return;
+            event.preventDefault();
+            firstInvalid.focus();
         });
     }
 };

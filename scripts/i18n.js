@@ -5,12 +5,12 @@
         'Parcours RH - Dilane ESSOH': 'HR track - Dilane ESSOH',
         'CV · Parcours RH - Dilane ESSOH': 'CV · HR track - Dilane ESSOH',
         'Portfolio · Parcours RH - Dilane ESSOH': 'Portfolio · HR track - Dilane ESSOH',
-        'Veille · Parcours RH - Dilane ESSOH': 'Insights · HR track - Dilane ESSOH',
+        'Veille · Parcours RH - Dilane ESSOH': 'News · HR track - Dilane ESSOH',
         'Contact · Parcours RH - Dilane ESSOH': 'Contact · HR track - Dilane ESSOH',
         'Parcours technique - Dilane ESSOH': 'Technical track - Dilane ESSOH',
         'CV · Parcours technique - Dilane ESSOH': 'CV · Technical track - Dilane ESSOH',
         'Portfolio · Parcours technique - Dilane ESSOH': 'Portfolio · Technical track - Dilane ESSOH',
-        'Veille · Parcours technique - Dilane ESSOH': 'Insights · Technical track - Dilane ESSOH',
+        'Veille · Parcours technique - Dilane ESSOH': 'News · Technical track - Dilane ESSOH',
         'Contact · Parcours technique - Dilane ESSOH': 'Contact · Technical track - Dilane ESSOH',
         'Dilane ESSOH Cybersécurité & Réseaux, accueil': 'Dilane ESSOH Cybersecurity & Networks, home',
         'Cybersécurité & Réseaux': 'Cybersecurity & Networks',
@@ -22,7 +22,7 @@
         'Choisissez votre porte d’entrée, je vous guide.': 'Choose your way in and I’ll guide you.',
         '01 / Parcours RH': '01 / HR track',
         'Mon parcours.': 'My background.',
-        'Parcours · Motivation · Alternance': 'Profile · Motivation · Work-study',
+        'Parcours · Motivation · Alternance': 'Background · Motivation · Work-study position',
         'ou': 'or',
         '02 / Parcours technique': '02 / Technical track',
         'Sous le capot': 'Under the hood',
@@ -39,7 +39,7 @@
         'Explorer mes projets': 'Explore my projects',
         'Home': 'Home',
         'Accueil': 'Home',
-        'Veille': 'Insights',
+        'Veille': 'News',
         'Tél. : +33 7 60 36 07 79': 'Phone: +33 7 60 36 07 79',
         'Téléphone': 'Phone',
         'votre@email.com': 'you@example.com',
@@ -64,11 +64,9 @@
         'Informations': 'Information',
         'Réseaux · Systèmes · Cybersécurité': 'Networks · Systems · Cybersecurity',
         'Infrastructure & sécurité réseau': 'Network infrastructure & security',
-        'Alternance ou stage recherché actuellement': 'Currently seeking a work-study position',
+        'Alternance ou stage recherché actuellement': 'Currently seeking a work-study position or an internship',
         'Télécharger le CV': 'Download CV (French PDF)',
         'Me contacter': 'Contact me',
-        'Mon': 'My',
-        'Portefeuille': 'Portfolio',
         'Voici une sélection de mes projets récents. Chaque projet représente un défi que j\'ai relevé et une opportunité d\'apprendre.': 'Here is a selection of my recent projects. Each one represents a challenge I took on and an opportunity to learn.',
         'Filtrer les projets': 'Filter projects',
         'Choisir la langue': 'Choose language',
@@ -266,7 +264,7 @@
         'Déchiffrement RSA :': 'RSA decryption:',
         'Déchiffrement avec la clé privée de Bob et vérification de l\'intégrité du contenu.': 'Decrypting with Bob’s private key and verifying content integrity.',
         'Limites du chiffrement asymétrique :': 'Limitations of asymmetric encryption:',
-        'Démonstration de l\'impossibilité de chiffrer de grands fichiers (coût calcul).': 'Demonstrating the computational cost of encrypting large files.',
+        'Démonstration de l\'impossibilité de chiffrer de grands fichiers (coût calcul).': 'Demonstrating that large files cannot be encrypted this way (computational cost).',
         'Signature Numérique & Non-Répudiation': 'Digital Signatures & Non-Repudiation',
         'Génération d\'un hash SHA-256 sur un document, puis signature avec la clé privée d\'Alice.': 'Generating a SHA-256 hash of a document, then signing it with Alice’s private key.',
         'Vérification de la signature côté Bob via': 'Bob verifies the signature using',
@@ -376,11 +374,10 @@
         'Vous me trouverez tout le temps en train d\'écouter de la musique pour rester concentré en codant.': 'I often listen to music to stay focused while coding.',
         'Football': 'Football',
         'Le football est mon sport préféré, et je joue régulièrement avec mes amis.': 'Football is my favourite sport, and I play regularly with my friends.',
-        'Veille cybersécurité': 'Cybersecurity Watch',
+        'Veille cybersécurité': 'Cybersecurity watch',
         'Suivi des tendances, bonnes pratiques et sujets techniques qui structurent ma veille dans le domaine de la sécurité des systèmes, des réseaux et des architectures cloud.': 'Tracking trends, best practices and technical topics shaping my research into systems, network and cloud security.',
-        'Flux actualisé automatiquement': 'Automatically updated feed',
         'Dernières actualités': 'Latest News',
-        'Type de veille': 'Research topic',
+        'Type de veille': 'Topic',
         'Cybersécurité — général': 'Cybersecurity — General',
         'Réseau': 'Networking',
         'Système': 'Systems',
@@ -389,7 +386,7 @@
         'Threat intelligence': 'Threat Intelligence',
         'Actualiser': 'Refresh',
         'Chargement du flux d\'actualités…': 'Loading news feed…',
-        'Articles indexés par Hacker News via Algolia. Actualisation automatique toutes les 5 minutes. Ce flux complète la veille et ne remplace pas les sources officielles.': 'Articles indexed from Hacker News via Algolia. Automatically refreshed every 5 minutes. This feed supplements research and does not replace official sources.',
+        'Articles indexés par Hacker News via Algolia. Le flux se met à jour à l’ouverture de la page et avec le bouton « Actualiser ». Ce flux complète la veille et ne remplace pas les sources officielles.': 'Articles indexed by Hacker News via Algolia. The feed updates when the page opens and when you select “Refresh”. It supplements my research and does not replace official sources.',
         'Zero Trust et segmentation réseau': 'Zero Trust and Network Segmentation',
         'L’approche Zero Trust continue de remplacer les modèles réseau hérités. La segmentation, l’authentification forte et le contrôle des flux deviennent des leviers de sécurité incontournables.': 'Zero Trust continues to replace legacy network models. Segmentation, strong authentication and traffic control are becoming essential security measures.',
         'Micro-segmentation': 'Micro-segmentation',
@@ -406,9 +403,9 @@
         'Secrets management': 'Secrets management',
         'Contrôle des drift de config': 'Configuration drift monitoring',
         'SIEM, SOAR et détection des anomalies': 'SIEM, SOAR and Anomaly Detection',
-        'Les équipes sécurité cherchent à mieux corréler les événements, déduire les composants utiles et accélérer la réponse à incident dans un contexte de multi-sources.': 'Security teams aim to correlate events more effectively and accelerate incident response across multiple data sources.',
+        'Les équipes sécurité cherchent à mieux corréler les événements, déduire les composants utiles et accélérer la réponse à incident dans un contexte de multi-sources.': 'Security teams aim to correlate events more effectively, identify the relevant components and speed up incident response across multiple data sources.',
         'Centralisation des logs': 'Centralised logging',
-        'Correlations de signaux': 'Signal correlation',
+        'Corrélations de signaux': 'Signal correlation',
         'Automatisation de réponse': 'Automated response',
         'Éthique': 'Ethics',
         'Hacking éthique et démarche responsable': 'Ethical Hacking and Responsible Practices',
@@ -421,9 +418,7 @@
         'Phishing ciblé': 'Targeted phishing',
         'Protection des endpoints': 'Endpoint protection',
         'Campagnes de sensibilisation': 'Awareness campaigns',
-        'Me': 'Get in',
-        'Contacter': 'Touch',
-        'Une question, une opportunité d\'Alternance ou un projet ? N\'hésitez pas à me contacter directement.': 'Have a question, a work-study opportunity or a project? Feel free to get in touch directly.',
+        'Une question, une opportunité d\'Alternance ou un projet ? N\'hésitez pas à me contacter directement.': 'Have a question, a work-study position or a project in mind? Feel free to contact me directly.',
         'Localisation': 'Location',
         'Envoyer un message': 'Send a message',
         'Nouveau message depuis le portfolio': 'New message from the portfolio',
@@ -434,20 +429,15 @@
         'Message': 'Message',
         'Bonjour, je vous contacte pour...': 'Hello, I am contacting you about...',
         'Envoyer': 'Send',
-        'Configurez d abord votre endpoint Formspree dans le formulaire contact.': 'Please configure your Formspree endpoint in the contact form first.',
-        'Envoi en cours...': 'Sending…',
-        'Echec de l envoi': 'Message could not be sent',
-        'Message envoye avec succes. Merci, je vous repondrai rapidement.': 'Message sent successfully. Thank you — I will get back to you soon.',
-        'Erreur lors de l envoi. Merci de reessayer ou de me contacter par email.': 'There was an error sending your message. Please try again or contact me by email.',
+        'Envoi en cours…': 'Sending…',
+        'Message envoyé avec succès. Merci, je vous répondrai rapidement.': 'Message sent successfully. Thank you, I will get back to you soon.',
+        'Erreur lors de l’envoi. Merci de réessayer ou de me contacter par e-mail.': 'There was an error sending your message. Please try again or contact me by email.',
         'Pour des raisons de sécurité, le code et les balises HTML ne sont pas autorisés.': 'For security reasons, code and HTML tags are not allowed.',
         'Recherche des dernières actualités…': 'Searching for the latest news…',
-        'Réponse API :': 'API response:',
-        'Format de réponse API inattendu': 'Unexpected API response format',
-        'Flux mis à jour à': 'Feed updated at',
+        'Flux mis à jour le': 'Feed updated on',
         'Aucun article disponible pour ce thème pour le moment.': 'No articles are currently available for this topic.',
         'Le chargement des actualités a expiré. Les sujets de veille ci-dessous restent disponibles.': 'Loading the news timed out. The research topics below are still available.',
         'Flux temporairement indisponible. Les sujets de veille ci-dessous restent disponibles.': 'The feed is temporarily unavailable. The research topics below are still available.',
-        'Impossible de charger le flux de veille :': 'Unable to load the research feed:',
         'Lire l’article': 'Read article',
         'À la recherche d’une alternance ou d’un stage en cybersécurité ou en administration systèmes et réseaux': 'Seeking a work-study position or an internship in cybersecurity or in systems and network administration',
         'cybersécurité et réseaux': 'cybersecurity and networks',
@@ -455,7 +445,7 @@
         'Ma recherche.': 'What I’m looking for.',
         '01 / Profil': '01 / Profile',
         'Ma recherche': 'What I’m looking for',
-        'Alternance': 'Work-study',
+        'Alternance': 'Work-study position',
         '24 mois : 2 semaines en entreprise, 1 semaine à l’école': '24 months: 2 weeks at the company, 1 week at school',
         '2 à 6 mois': '2 to 6 months',
         'Disponibilité': 'Availability',
@@ -506,12 +496,12 @@
         'Un test d’intrusion consiste à attaquer un système, avec autorisation, pour trouver ses failles. Ici, la cible est une machine virtuelle volontairement vulnérable (Metasploitable).': 'A penetration test means attacking a system, with permission, to find its weaknesses. Here, the target is a deliberately vulnerable virtual machine (Metasploitable).',
         'J’ai repéré la machine sur le réseau, identifié ses services et leurs versions, puis recherché ses failles. J’ai exploité à la main une faille du service de transfert de fichiers (FTP), puis automatisé d’autres attaques avec Metasploit, un outil spécialisé.': 'I located the machine on the network, identified its services and their versions, then looked for weaknesses. I manually exploited a flaw in the file transfer service (FTP), then automated further attacks with Metasploit, a specialised tool.',
         'J’ai obtenu un accès administrateur sur la machine cible et formalisé toute la démarche, de la reconnaissance au rapport. Ce projet m’a aussi sensibilisé au cadre légal et éthique de ces tests.': 'I gained administrator access to the target machine and documented the whole process, from reconnaissance to report. This project also made me aware of the legal and ethical framework for these tests.',
-        '04 / Veille': '04 / Insights',
+        '04 / Veille': '04 / News',
         'L’actualité de la cybersécurité': 'Cybersecurity news',
-        'Voir toute la veille': 'View all insights',
+        'Voir toute la veille': 'View all news',
         'Chargement des actualités…': 'Loading the news…',
         'Articles récents en anglais, indexés par Hacker News.': 'Recent articles in English, indexed by Hacker News.',
-        'Les actualités ne sont pas disponibles pour le moment. Merci de réessayer plus tard.': 'The news is not available at the moment. Please try again later.',
+        'Les actualités ne sont pas disponibles pour le moment.': 'The news is not available at the moment.',
         'Une alternance, un stage ou une question ? Écrivez-moi directement.': 'A work-study position, an internship or a question? Write to me directly.',
         'E-mail': 'Email',
         'Un Active Directory est l’annuaire d’une entreprise : il gère les comptes et les droits de chacun. Celui-ci fonctionne sous Windows Server 2025, dans un laboratoire de trois machines virtuelles : le serveur qui gère les comptes, un serveur de fichiers et un poste Windows 11.': 'An Active Directory is a company’s directory: it manages everyone’s accounts and permissions. This one runs on Windows Server 2025, in a lab of three virtual machines: the server that manages the accounts, a file server and a Windows 11 workstation.',
@@ -577,12 +567,18 @@
         'Serveur web 2': 'Web server 2',
         'Base de données partagée': 'Shared database',
         'Depuis l’extérieur, la connexion SSH par clé arrive sur le bastion, seul point d’entrée. Le bastion filtre avec nftables et relaie la connexion (ProxyJump) vers le réseau interne isolé 192.168.10.0/24. Ce réseau contient les services DHCP, DNS et FTPS, ainsi que HAProxy, qui répartit la charge entre deux serveurs web WordPress reliés à une base de données partagée.': 'From outside, the key-based SSH connection reaches the bastion, the only entry point. The bastion filters with nftables and relays the connection (ProxyJump) to the isolated internal network 192.168.10.0/24. This network contains the DHCP, DNS and FTPS services, as well as HAProxy, which balances the load between two WordPress web servers connected to a shared database.',
+        'ls projets/': 'ls projects/',
+        'API REST': 'REST API',
+        'Réessayer': 'Try again',
+        'Vos données servent uniquement à vous répondre. Le message est transmis par le service Formspree.': 'Your details are only used to reply to you. The message is sent through the Formspree service.',
+        'Indiquez votre nom.': 'Enter your name.',
+        'Indiquez votre adresse e-mail.': 'Enter your email address.',
+        'Écrivez votre message.': 'Write your message.',
+        'Cette adresse e-mail n’est pas valide. Exemple : votre@email.com': 'This email address is not valid. Example: you@example.com',
+        'Les caractères < et > ne sont pas acceptés.': 'The characters < and > are not accepted.',
         'Erreur lors du chargement de la page': 'There was an error loading the page'
     };
 
-    const reverseTranslations = new Map(
-        Object.entries(translations).map(([source, translated]) => [translated, source])
-    );
     const originalText = new WeakMap();
     const originalAttributes = new WeakMap();
     let language = 'fr';
@@ -592,11 +588,9 @@
         console.warn('Language preference could not be loaded:', error);
     }
 
+    // Le français est le texte d'origine : il n'est jamais traduit.
     function translateValue(value) {
-        const phrase = value.trim();
-        return language === 'en'
-            ? translations[phrase] || value
-            : reverseTranslations.get(phrase) || value;
+        return language === 'en' ? translations[value.trim()] || value : value;
     }
 
     function apply(root = document.body) {
@@ -631,6 +625,12 @@
         });
     }
 
+    // Message ajouté par un script : à donner en français, il suivra les changements de langue.
+    function setText(element, french) {
+        element.textContent = french;
+        apply(element);
+    }
+
     function setLanguage(nextLanguage) {
         if (nextLanguage !== 'fr' && nextLanguage !== 'en') return;
         language = nextLanguage;
@@ -657,6 +657,7 @@
             return language;
         },
         setLanguage,
+        setText,
         t: translateValue
     };
 

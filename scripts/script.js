@@ -51,65 +51,43 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
-document.addEventListener('submit', async function(e) {
-    if (e.target && e.target.id === 'cyber-contact-form') {
-        e.preventDefault();
+// Envoi du formulaire de contact. La saisie est contrôlée avant, par secureContactForm() (router.js).
+document.addEventListener('submit', async event => {
+    const form = event.target;
+    if (form.id !== 'cyber-contact-form' || event.defaultPrevented) return;
+    event.preventDefault();
+    if (form.dataset.sending) return;
 
-        const form = e.target;
-        const status = form.querySelector('#contact-status');
-        const submitBtn = form.querySelector('.btn-submit');
-        const endpoint = form.getAttribute('action') || '';
+    const status = form.querySelector('#contact-status');
+    const submitButton = form.querySelector('.btn-submit');
+    const setText = window.siteI18n.setText;
+    const showStatus = (message, type) => {
+        setText(status, message);
+        status.classList.toggle('success', type === 'success');
+        status.classList.toggle('error', type === 'error');
+    };
 
-        if (!endpoint || endpoint.includes('REPLACE_WITH_YOUR_FORM_ID')) {
-            if (status) {
-                status.textContent = t('Configurez d abord votre endpoint Formspree dans le formulaire contact.');
-                status.classList.remove('success');
-                status.classList.add('error');
-            }
-            return;
-        }
+    // aria-disabled plutôt que disabled : le bouton garde le focus pendant l'envoi.
+    form.dataset.sending = 'true';
+    submitButton.setAttribute('aria-disabled', 'true');
+    setText(submitButton.querySelector('span'), 'Envoi en cours…');
+    showStatus('');
 
-        if (submitBtn) {
-            submitBtn.disabled = true;
-            submitBtn.textContent = window.siteI18n?.t('Envoi en cours...') || 'Envoi en cours...';
-        }
-
-        if (status) {
-            status.textContent = '';
-            status.classList.remove('success', 'error');
-        }
-
-        try {
-            const formData = new FormData(form);
-            const response = await fetch(endpoint, {
-                method: 'POST',
-                body: formData,
-                headers: {
-                    Accept: 'application/json'
-                }
-            });
-
-            if (!response.ok) {
-                throw new Error('Echec de l envoi');
-            }
-
-            form.reset();
-            if (status) {
-                status.textContent = window.siteI18n?.t('Message envoye avec succes. Merci, je vous repondrai rapidement.') || 'Message envoye avec succes. Merci, je vous repondrai rapidement.';
-                status.classList.remove('error');
-                status.classList.add('success');
-            }
-        } catch (error) {
-            if (status) {
-                status.textContent = window.siteI18n?.t('Erreur lors de l envoi. Merci de reessayer ou de me contacter par email.') || 'Erreur lors de l envoi. Merci de reessayer ou de me contacter par email.';
-                status.classList.remove('success');
-                status.classList.add('error');
-            }
-        } finally {
-            if (submitBtn) {
-                submitBtn.disabled = false;
-                submitBtn.innerHTML = `<i class="fas fa-paper-plane"></i> ${window.siteI18n?.t('Envoyer') || 'Envoyer'}`;
-            }
-        }
+    try {
+        const response = await fetch(form.action, {
+            method: 'POST',
+            body: new FormData(form),
+            headers: { Accept: 'application/json' }
+        });
+        if (!response.ok) throw new Error(`Formspree : ${response.status}`);
+        form.reset();
+        showStatus('Message envoyé avec succès. Merci, je vous répondrai rapidement.', 'success');
+    } catch (error) {
+        console.warn('Envoi impossible :', error);
+        showStatus('Erreur lors de l’envoi. Merci de réessayer ou de me contacter par e-mail.', 'error');
+    } finally {
+        delete form.dataset.sending;
+        submitButton.removeAttribute('aria-disabled');
+        setText(submitButton.querySelector('span'), 'Envoyer');
     }
 });

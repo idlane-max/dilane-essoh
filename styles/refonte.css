@@ -21,6 +21,7 @@
     --portal-green: oklch(0.83 0.10 135);
     --night: oklch(0.20 0.024 162);
     --neon: oklch(0.87 0.19 137);
+    --danger: #a32020;
     --shadow-ink: oklch(0.23 0.038 155);
     --font-display: Georgia, 'Times New Roman', serif;
     --font-text: Arial, sans-serif;
@@ -36,6 +37,7 @@
     --muted-foreground: oklch(0.80 0.018 150);
     --border: oklch(0.31 0.025 155);
     --accent: oklch(0.27 0.04 155);
+    --danger: #ff8080;
 }
 
 /* 2. Base : le strict nécessaire de la remise à zéro de Tailwind ----------- */
@@ -1300,6 +1302,57 @@ summary:focus-visible {
     clip-path: inset(50%);
 }
 
+/* Messages du formulaire */
+.rf-field-error,
+#app-content .contact-status.error {
+    color: var(--danger);
+}
+
+.rf-field-error {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.rf-field-error:not(:empty) {
+    margin-top: 6px;
+}
+
+#app-content :is(#name, #email, #message)[aria-invalid="true"] {
+    border-color: var(--danger);
+}
+
+.rf-form-note {
+    margin-top: 14px;
+    color: var(--muted-foreground);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.rf-section .rf-field-error,
+.rf-section .rf-form-note {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.rf-section .rf-field-error {
+    color: var(--danger);
+}
+
+[aria-disabled="true"] {
+    cursor: progress;
+    opacity: 0.65;
+}
+
+.live-watch-refresh {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.rf-watch-retry {
+    margin-bottom: 16px;
+}
+
 /* 8. Parcours technique ---------------------------------------------------- */
 :root[data-journey="technique"] #app-content :is(h1, h2) {
     font-family: var(--font-text);
@@ -1522,15 +1575,28 @@ body:has(.rf-dialog[open]) {
     padding: 32px;
 }
 
-.rf-dialog-close {
+.rf-dialog-bar {
     position: sticky;
     z-index: 1;
     top: 16px;
+    display: flex;
+    float: right;
+    align-items: center;
+    gap: 10px;
+    margin: -12px -12px 8px 12px;
+}
+
+.rf-dialog-bar .rf-language {
+    padding: 4px;
+    border: 1px solid var(--muted-foreground);
+    border-radius: 3px;
+    background: var(--background);
+}
+
+.rf-dialog-close {
     display: grid;
     width: 44px;
     height: 44px;
-    float: right;
-    margin: -12px -12px 8px 12px;
     border: 1px solid var(--muted-foreground);
     border-radius: 3px;
     background: var(--background);
@@ -1684,7 +1750,7 @@ body:has(.rf-dialog[open]) {
     .rf-projects > li,
     .rf-dialog-inner { padding: 20px; }
     .rf-dialog { width: calc(100vw - 20px); max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); }
-    .rf-dialog-close { margin: -6px -6px 8px 12px; }
+    .rf-dialog-bar { margin: -6px -6px 8px 12px; }
     :root[data-journey="rh"] #app-content { padding-top: 28px; }
     .rf-profile { display: flex; flex-direction: column; align-items: stretch; gap: 28px; padding-bottom: 45px; }
     .rf-profile-photo { width: 190px; order: -1; margin-left: 12px; }
@@ -1725,7 +1791,7 @@ body:has(.rf-dialog[open]) {
     *::after {
         animation-delay: 0s !important;
         animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
+        transition: none !important; /* une durée, même infime, retarde d’une image le calcul des positions */
         scroll-behavior: auto !important;
     }
 }
@@ -1795,10 +1861,6 @@ body:has(.rf-dialog[open]) {
 #app-content :is(.btn-submit, .btn-submit:hover, .hero-button:hover, .close-btn:hover, .close-btn:focus-visible) {
     background: var(--primary);
     color: var(--primary-foreground);
-}
-
-:root:not([data-journey="technique"]) #app-content .contact-status.error {
-    color: #a32020;
 }
 
 #app-content :is(.section-education, .section-experiences) {

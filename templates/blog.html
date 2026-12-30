@@ -1,18 +1,17 @@
 <main id="app-content" class="page-scroll">
     <div class="blog-page">
-        <div class="blog-header">
-            <p class="eyebrow">Veille cybersécurité</p>
-            <h1 class="section-title"><span class="accent">Cyber</span> Watch</h1>
-            <p class="section-subtitle">
+        <section class="rf-page-intro">
+            <p class="rf-eyebrow">Veille cybersécurité</p>
+            <h1>Cyber Watch</h1>
+            <p>
                 Suivi des tendances, bonnes pratiques et sujets techniques qui structurent ma veille
                 dans le domaine de la sécurité des systèmes, des réseaux et des architectures cloud.
             </p>
-        </div>
+        </section>
 
         <section class="live-watch" aria-labelledby="live-watch-title">
             <div class="live-watch-heading">
                 <div>
-                    <p class="eyebrow">Flux actualisé automatiquement</p>
                     <h2 id="live-watch-title">Dernières actualités</h2>
                 </div>
                 <div class="live-watch-controls">
@@ -27,15 +26,16 @@
                         <option value="ransomware">Threat intelligence</option>
                     </select>
                     <button class="live-watch-refresh" id="watch-refresh" type="button">
-                        <i class="fas fa-sync-alt" aria-hidden="true"></i>
+                        <svg class="rf-icon" aria-hidden="true"><use href="./assets/icons.svg#refresh"></use></svg>
                         Actualiser
                     </button>
                 </div>
             </div>
-            <p class="live-watch-status" id="watch-status" role="status" aria-live="polite">Chargement du flux d'actualités…</p>
+            <p class="live-watch-status" id="watch-status" role="status" tabindex="-1">Chargement du flux d'actualités…</p>
+            <button class="rf-button rf-button--outline" id="watch-retry" type="button" hidden>Réessayer</button>
             <div class="live-watch-grid" id="watch-results"></div>
             <p class="live-watch-attribution">
-                Articles indexés par Hacker News via Algolia. Actualisation automatique toutes les 5 minutes.
+                Articles indexés par Hacker News via Algolia. Le flux se met à jour à l’ouverture de la page et avec le bouton « Actualiser ».
                 Ce flux complète la veille et ne remplace pas les sources officielles.
             </p>
         </section>
@@ -92,7 +92,7 @@
                 </p>
                 <ul>
                     <li>Centralisation des logs</li>
-                    <li>Correlations de signaux</li>
+                    <li>Corrélations de signaux</li>
                     <li>Automatisation de réponse</li>
                 </ul>
             </article>
@@ -133,9 +133,9 @@
 
             const topicSelect = document.getElementById('watch-topic');
             const refreshButton = document.getElementById('watch-refresh');
+            const retryButton = document.getElementById('watch-retry');
             const status = document.getElementById('watch-status');
             const results = document.getElementById('watch-results');
-            const refreshInterval = 5 * 60 * 1000;
             const t = value => window.siteI18n?.t(value) || value;
             let controller;
             let latestHits = [];
@@ -150,8 +150,19 @@
                     unavailable: 'Flux temporairement indisponible. Les sujets de veille ci-dessous restent disponibles.'
                 };
                 status.textContent = statusKey === 'updated'
-                    ? `${t('Flux mis à jour à')} ${formatDate(updatedAt)}.`
+                    ? `${t('Flux mis à jour le')} ${formatDate(updatedAt)}.`
                     : t(messages[statusKey]);
+                if (statusKey === 'loading') return;
+
+                // « Réessayer » n'apparaît qu'en cas de panne ; le focus ne se perd pas quand il disparaît.
+                const failed = statusKey === 'timeout' || statusKey === 'unavailable';
+                if (!failed && document.activeElement === retryButton) status.focus();
+                retryButton.hidden = !failed;
+            };
+
+            const isLoading = () => refreshButton.getAttribute('aria-disabled') === 'true';
+            const setLoading = loading => {
+                [refreshButton, retryButton].forEach(button => button.setAttribute('aria-disabled', String(loading)));
             };
 
             const formatDate = value => {
@@ -180,6 +191,7 @@
                     date.textContent = formatDate(hit.created_at);
 
                     const title = document.createElement('h3');
+                    title.lang = 'en';
                     title.textContent = hit.title;
 
                     const link = document.createElement('a');
@@ -204,6 +216,7 @@
                     link.target = '_blank';
                     link.rel = 'noopener noreferrer';
                     link.textContent = t('Lire l’article');
+                    link.setAttribute('aria-label', `${t('Lire l’article')} : ${hit.title}`);
 
                     card.append(date, title, link);
                     results.append(card);
@@ -225,7 +238,7 @@
                 endpoint.searchParams.set('tags', 'story');
                 endpoint.searchParams.set('hitsPerPage', '6');
 
-                refreshButton.disabled = true;
+                setLoading(true);
                 statusKey = 'loading';
                 updateStatus();
 
@@ -235,12 +248,12 @@
                         cache: 'no-store'
                     });
                     if (!response.ok) {
-                        throw new Error(`${t('Réponse API :')} ${response.status}`);
+                        throw new Error(`Hacker News : ${response.status}`);
                     }
 
                     const data = await response.json();
                     if (!Array.isArray(data.hits)) {
-                        throw new Error(t('Format de réponse API inattendu'));
+                        throw new Error('Hacker News : format inattendu');
                     }
 
                     renderArticles(data.hits);
@@ -248,36 +261,37 @@
                     updatedAt = new Date();
                     updateStatus();
                 } catch (error) {
-                    if (error.name === 'AbortError' && timedOut) {
-                        statusKey = 'timeout';
-                        updateStatus();
-                    } else if (error.name !== 'AbortError') {
-                        console.error(t('Impossible de charger le flux de veille :'), error);
-                        statusKey = 'unavailable';
-                        updateStatus();
-                    }
+                    // Requête remplacée par une plus récente, ou page quittée.
+                    if (controller !== requestController || (error.name === 'AbortError' && !timedOut)) return;
+                    console.warn('Veille indisponible :', error);
+                    renderArticles([]);
+                    statusKey = timedOut ? 'timeout' : 'unavailable';
+                    updateStatus();
                 } finally {
                     window.clearTimeout(timeout);
                     if (controller === requestController) {
-                        refreshButton.disabled = false;
+                        setLoading(false);
                     }
                 }
             };
 
+            const reload = () => {
+                if (!isLoading()) loadArticles();
+            };
             topicSelect.addEventListener('change', loadArticles);
-            refreshButton.addEventListener('click', loadArticles);
+            refreshButton.addEventListener('click', reload);
+            retryButton.addEventListener('click', reload);
             const updateArticleDates = () => {
                 renderArticles(latestHits);
                 updateStatus();
             };
             document.addEventListener('site-language-change', updateArticleDates);
-            const interval = window.setInterval(loadArticles, refreshInterval);
 
             window.blogWatchCleanup = () => {
                 controller?.abort();
-                window.clearInterval(interval);
                 topicSelect.removeEventListener('change', loadArticles);
-                refreshButton.removeEventListener('click', loadArticles);
+                refreshButton.removeEventListener('click', reload);
+                retryButton.removeEventListener('click', reload);
                 document.removeEventListener('site-language-change', updateArticleDates);
                 window.blogWatchCleanup = null;
             };
