@@ -1,73 +1,46 @@
 # Copilot instructions for this repository
 
-## Project overview
+Static portfolio site for Dilane ESSOH: plain HTML, CSS and JavaScript, published on GitHub Pages under `/dilane-essoh/`. No framework, bundler, package manager, test runner or linter. Do not add one.
 
-This repository is a small static portfolio site for Dilane ESSOH. It is intentionally lightweight and does not use a framework, bundler, or package manager.
+`CONVENTIONS.md` is the reference for project rules. This file is a short summary.
 
-- Entry point: `index.html`
-- Router: `scripts/router.js`
-- Client-side behaviors: `scripts/script.js`
-- Portfolio-specific logic: `scripts/portefeuille.js`
-- Templates loaded by the SPA: `templates/*.html`
-- Styling: `styles/style.css`
-- Media/assets: `assets/`
-
-The app is a hash-based single-page experience: navigation changes `window.location.hash`, and `router.js` fetches the matching template and injects its main content into `#app-content`.
-
-## Build, test, and lint commands
-
-No build pipeline, test runner, or lint configuration is present in this repo.
-
-- No `package.json`, `Makefile`, `pytest`, `Cargo.toml`, `go.mod`, or similar project manifest was found.
-- There is no automated test suite to run.
-- For local validation, serve the folder with a static web server and open it in a browser.
-
-Typical commands:
+## Run it
 
 ```bash
-cd D:\portefeuille
 python -m http.server 8000
 ```
 
-Then open `http://localhost:8000` in a browser.
+Open `http://localhost:8000`. Templates are loaded with `fetch`, so opening `index.html` from disk does not work.
 
-For a quick smoke test of routing, confirm the main sections still render after changing hash values such as:
+## Architecture
 
-- `#maison`
-- `#cv`
-- `#portefeuille`
-- `#contact`
+- `index.html`: header, footer and shared `<template>` blocks (CV menu, contact form, skills), inserted through `data-include`.
+- `scripts/router.js`: hash routing, template loading into `#app-content`, focus handling, contact form validation.
+- `scripts/i18n.js`: English translations, keyed by the exact French text.
+- `scripts/portefeuille.js`: project filters and `<dialog>` details.
+- `scripts/rh.js`: latest news on the HR page. `scripts/cv.js`: CV menu. `scripts/script.js`: contact form submission.
+- `styles/refonte.css`: the only stylesheet. Light theme for HR, dark theme for technical, set by `data-journey` on `<html>`.
+- `templates/`: `accueil` (two portals), `rh` (whole HR track), then `home`, `cv`, `portefeuille`, `blog` and `contact` for the technical track.
 
-## Architecture and data flow
+## Routes
 
-- `index.html` defines the shared shell: fixed contact bar, social sidebar, header nav, and the `#app-content` container.
-- `scripts/router.js` owns page navigation and template loading.
-- `templates/*.html` hold the page sections used by the router. The router reads the HTML, extracts the main content, and injects it into the app shell.
-- `scripts/script.js` handles the contact form submission flow.
-- The contact form posts to Formspree and expects a `#cyber-contact-form` element with `#contact-status` for user feedback.
-- `styles/style.css` contains the visual system and all layout styling; keep new styles consistent with the existing dark cyber aesthetic.
+- `#accueil` or empty: the two portals.
+- `#rh`, `#rh/cv`, `#rh/portfolio`, `#rh/veille`, `#rh/contact`: one page, one section each.
+- `#technique`, `#technique/cv`, `#technique/portfolio`, `#technique/veille`, `#technique/contact`: separate pages.
+- `#technique/portfolio/<project>`: opens the project details.
+- Old routes (`#maison`, `#cv`, `#portefeuille`, `#blog`, `#contact`) redirect. Unknown routes go to `#rh`.
 
-## Key conventions specific to this repo
+## Rules
 
-- Use vanilla JavaScript and DOM APIs; avoid introducing a framework or build tooling unless the project is intentionally expanded.
-- Navigation is hash-based. If you add a new page, update `scripts/router.js` and create the corresponding template under `templates/`.
-- Keep asset and template paths relative to the repo root (`./styles/style.css`, `./templates/...`, `./assets/...`).
-- The router is designed to fetch and render an HTML fragment. Keep the content inside a single `<main>` or `<body>` structure that can be safely inserted into `#app-content`.
-- The contact form intentionally sanitizes user input by stripping `<` and `>` characters before submission; avoid bypassing that behavior when modifying the form logic.
-- The site is static and browser-first. Prefer changes that work without a build step and without requiring backend services.
+- Load nothing from other sites. The only external calls are Formspree (contact form) and the Algolia Hacker News API (news).
+- Keep asset and template paths relative.
+- Write French in the HTML and add the English translation in `i18n.js`. Text added by a script goes through `siteI18n.setText()`.
+- Never invent facts about Dilane.
+- Use theme variables for colours and the `rf-` prefix for new classes.
+- Keep the `cyber-contact-form` and `contact-status` ids, and the `<` / `>` filtering.
+- Never send a real message when testing the form: mock Formspree.
+- Bump the `?v=` number in `index.html` after changing a script or stylesheet.
 
-## Editing guidance
+## Check before finishing
 
-- Prefer surgical edits in the existing files rather than introducing new frameworks or abstractions.
-- Preserve the current SPA behavior and the dark themed design language.
-- When changing routes or page names, keep the hash values aligned between the navigation links and the router config.
-- If you add new scripts or template content, ensure they still work when loaded asynchronously by the router and after `DOMContentLoaded`.
-
-## Useful validation checklist
-
-Before finishing a change, verify:
-
-1. The page still loads from a static server.
-2. The main navigation links still update the rendered content.
-3. The contact form still submits without page reload and status messages still display correctly.
-4. CSS and layout remain visually consistent with the existing portfolio design.
+Every route in French and English, at 360, 768, 1024 and 1440 px: no overflow, no console error, no 404. Also check keyboard use, reduced motion, the Back button, filters, project details, CV downloads, news and the mocked form.

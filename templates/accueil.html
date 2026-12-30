@@ -11,27 +11,28 @@
         <span class="rf-scene-cross" aria-hidden="true">+</span>
         <span class="rf-scene-cross rf-scene-cross--right" aria-hidden="true">+</span>
         <div class="rf-portal-pair">
-            <!-- De vrais liens : la traversée (scripts/router.js) n'est qu'un ajout au clic simple. -->
-            <a class="rf-portal" href="#rh" data-portal aria-labelledby="portal-rh-title portal-rh-enter" aria-describedby="portal-rh-text">
+            <!-- De vrais liens : la traversée (scripts/router.js) n'est qu'un ajout au clic simple.
+                 Leur nom vocal est leur texte visible : ne pas ajouter d'aria-label. -->
+            <a class="rf-portal" href="#rh" data-portal>
                 <span class="rf-portal-id">01 / Parcours RH</span>
                 <span class="rf-portal-structure"><span class="rf-portal-inner">
                     <span class="rf-portal-topline">Mon profil en bref</span>
                     <span class="rf-portal-icon"><svg class="rf-icon" aria-hidden="true"><use href="./assets/icons.svg#briefcase"></use></svg></span>
-                    <span class="rf-portal-title" id="portal-rh-title">Recrutement</span>
-                    <span class="rf-portal-text" id="portal-rh-text">Mon parcours.<br> Ma recherche.</span>
-                    <span class="rf-portal-enter"><span id="portal-rh-enter">Découvrir mon profil</span> <svg class="rf-icon" aria-hidden="true"><use href="./assets/icons.svg#arrow-right"></use></svg></span>
+                    <span class="rf-portal-title">Recrutement</span>
+                    <span class="rf-portal-text">Mon parcours.<br> Ma recherche.</span>
+                    <span class="rf-portal-enter"><span>Découvrir mon profil</span> <svg class="rf-icon" aria-hidden="true"><use href="./assets/icons.svg#arrow-right"></use></svg></span>
                 </span></span>
                 <span class="rf-portal-caption">Parcours · Motivation · Alternance</span>
             </a>
             <span class="rf-portal-between" aria-hidden="true">ou</span>
-            <a class="rf-portal rf-portal--night" href="#technique" data-portal aria-labelledby="portal-tech-title portal-tech-enter" aria-describedby="portal-tech-text">
+            <a class="rf-portal rf-portal--night" href="#technique" data-portal>
                 <span class="rf-portal-id">02 / Parcours technique</span>
                 <span class="rf-portal-structure"><span class="rf-portal-inner">
                     <span class="rf-portal-topline">Sous le capot</span>
                     <span class="rf-portal-icon"><svg class="rf-icon" aria-hidden="true"><use href="./assets/icons.svg#code"></use></svg></span>
-                    <span class="rf-portal-title" id="portal-tech-title">Technique</span>
-                    <span class="rf-portal-text" id="portal-tech-text">Mes compétences.<br> Mon approche de la sécurité.</span>
-                    <span class="rf-portal-enter"><span id="portal-tech-enter">Explorer mes projets</span> <svg class="rf-icon" aria-hidden="true"><use href="./assets/icons.svg#arrow-right"></use></svg></span>
+                    <span class="rf-portal-title">Technique</span>
+                    <span class="rf-portal-text">Mes compétences.<br> Mon approche de la sécurité.</span>
+                    <span class="rf-portal-enter"><span>Explorer mes projets</span> <svg class="rf-icon" aria-hidden="true"><use href="./assets/icons.svg#arrow-right"></use></svg></span>
                 </span></span>
                 <span class="rf-portal-caption">Réseaux · Systèmes · Sécurité</span>
             </a>

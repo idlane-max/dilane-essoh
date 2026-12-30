@@ -1,130 +1,76 @@
 # Conventions du projet
 
-Ce dépôt est un portfolio statique en JavaScript vanilla, sans framework ni outil de build. Les conventions suivantes sont conçues pour garder le projet cohérent, maintenable et compatible avec son fonctionnement SPA.
+Portfolio statique en JavaScript simple. Priorité à la simplicité, à la lisibilité et à la légèreté.
 
-## 1. Architecture générale
+## 1. Principes
 
-### Site statique sans build
+- Pas de framework, de build, de `package.json` ni de nouvelle dépendance.
+- Pas de police, de script ou de style chargé depuis un autre site.
+- Chemins relatifs (`./assets/...`, `./templates/...`) : le site est publié sous `/dilane-essoh/`. Seul l'aperçu de partage (`og:url`, `og:image`) utilise des adresses absolues.
+- N'afficher que des informations vraies. Le pied de page annonce des images compressées, des animations légères et aucun framework : cela doit le rester.
 
-Le projet ne doit pas dépendre d’un système de compilation, de bundling, de transpilation ou de gestion de dépendances front-end.
+## 2. Navigation
 
-- Pas de `package.json` requis
-- Pas de framework JS (React, Vue, Angular, etc.)
-- Pas de préprocesseurs CSS
-- Pas de pipeline de build CI pour le front
+`scripts/router.js` lit l'adresse, choisit le parcours (`data-journey` sur `<html>`) et charge le template dans `#app-content`.
 
-### SPA par hash
+- L'en-tête et le pied de page sont dans `index.html`, jamais dans les templates.
+- Le parcours RH est une seule page. Chaque adresse `#rh/...` correspond à une section `[data-section]` de `templates/rh.html`.
+- Le parcours technique a une page par adresse, déclarée dans `pages`.
+- Les anciennes adresses sont dans `legacyRoutes` : ne pas les retirer.
+- Un bloc utilisé sur plusieurs pages est un `<template>` de `index.html`, inséré avec `data-include`.
 
-La navigation se fait via le hash de l’URL :
+Pour ajouter une page : la déclarer dans `router.js` (`pages` et l'expression de `parse`), ajouter son lien `data-page` dans l'en-tête, sa section dans `rh.html`, son template technique et le titre de ses onglets dans `i18n.js`.
 
-- `#maison`
-- `#cv`
-- `#portefeuille`
-- `#contact`
+## 3. Projets
 
-La logique de routage est centralisée dans `scripts/router.js`. Toute nouvelle vue doit être ajoutée à la fois :
+- Une carte porte `data-category` (`cybersecurity`, `systems-network` ou `dev`) et `data-project`.
+- Son détail est un `<dialog id="projet-xxx">`, ouvert par `#technique/portfolio/xxx`.
+- Le résumé, les technologies et les liens du détail sont copiés depuis la carte : les écrire une seule fois.
+- Le nombre de projets par filtre est calculé. Le total « 19 projets » est écrit dans la page : le mettre à jour.
 
-1. dans le tableau `routes` du routeur ;
-2. dans le menu de navigation HTML ;
-3. dans le template correspondant dans `templates/`.
+## 4. Langues
 
-### Contenu injecté dynamiquement
+- Le français est le texte d'origine, écrit dans le HTML. `scripts/i18n.js` contient l'anglais.
+- La clé est le texte français exact, avec les espaces réduits à un seul.
+- Un texte ajouté par un script passe par `siteI18n.setText(element, 'texte français')`.
+- Tout nouveau texte a sa traduction. Tout texte retiré emporte la sienne, après avoir vérifié les scripts et les titres d'onglets composés par le routeur.
 
-Les vues ne sont pas chargées comme des pages distinctes. Elles sont récupérées dans `templates/` puis injectées dans le conteneur principal :
+## 5. Styles
 
-```html
-<main id="app-content"></main>
-```
+- Une seule feuille : `styles/refonte.css`. Les nouvelles classes commencent par `rf-`.
+- Les couleurs viennent des variables de thème, en clair et en sombre. `--shared-green` est le vert identique dans les deux parcours : ne pas le changer dans un seul thème.
+- Textes : 12 px minimum pour les mentions, 14 px pour les textes utiles, 16 px pour les paragraphes.
+- Contraste de 4,5:1 minimum pour le texte courant.
+- Pas de débordement à 360, 768, 1024 et 1440 px.
+- Les animations restent courtes et s'arrêtent avec `prefers-reduced-motion`.
 
-Les templates doivent rester compatibles avec cette logique :
+## 6. Images et fichiers
 
-- soit contenir un `<main>` unique ;
-- soit contenir un contenu HTML exploitable directement dans le body ;
-- éviter de dépendre d’une structure HTML complète qui casserait l’injection dans le conteneur.
+- Photos en WebP, 800 px maximum, avec `width` et `height`.
+- Icônes dans `assets/icons.svg`, une par `<symbol>`.
+- Les quatre CV gardent leur nom : ils sont liés directement et téléchargés sous ce nom.
+- `apercu-partage.jpg` est une capture de l'accueil en 1200 x 630 : la refaire si l'accueil change.
+- Après une modification d'un script ou d'un style, changer le numéro `?v=` dans `index.html`.
 
-## 2. Conventions de développement
+## 7. Formulaire de contact
 
-### JavaScript
+- Garder les identifiants `cyber-contact-form` et `contact-status`, l'adresse Formspree et le champ caché anti-robot `_gotcha`.
+- `secureContactForm()` (`router.js`) contrôle la saisie et refuse `<` et `>`. `script.js` envoie le message.
+- Les messages s'affichent dans la page, jamais dans une alerte du navigateur.
+- Tester l'envoi en le simulant, sans vrai message.
 
-- Utiliser JavaScript vanilla standard.
-- Éviter les bibliothèques externes pour les interactions simples.
-- Préférer les APIs DOM natives plutôt que des abstractions lourdes.
-- Rester compatible avec le comportement SPA déjà en place.
+## 8. Accessibilité
 
-### CSS
+- Tout est utilisable au clavier, avec un focus visible.
+- Un lien ou un bouton avec du texte visible garde ce texte dans son nom vocal.
+- Le routeur déplace le focus vers le contenu à chaque changement de page.
+- Un lien ouvert dans un nouvel onglet porte `rel="noopener noreferrer"`.
 
-- Les styles globaux et les composants visuels sont centralisés dans `styles/style.css`.
-- Le style visuel actuel est orienté cyber / sombre / technologique.
-- Ne pas casser l’esthétique globale lors d’un ajout de composant.
-- Les animations et effets visuels doivent rester légers et réactifs.
+## 9. Avant de valider
 
-### Assets et chemins
-
-- Utiliser des chemins relatifs valides : `./assets/...`, `./styles/...`, `./templates/...`.
-- Les fichiers statiques doivent rester dans leurs dossiers respectifs.
-- Les nouveaux visuels, captures ou PDF doivent être ajoutés dans `assets/`.
-
-## 3. Règles liées aux écrans et navigation
-
-### Ajout d’une nouvelle section
-
-Quand une nouvelle section est ajoutée au site, vérifier dans les trois points suivants :
-
-- le hash de navigation dans `scripts/router.js` ;
-- le lien du menu principal dans `index.html` ;
-- le template à charger dans `templates/`.
-
-### Comportement attendu des pages
-
-Les pages chargées doivent :
-
-- s’intégrer dans le layout global sans réécrire la structure de la page ;
-- conserver le comportement de défilement propre du site ;
-- fonctionner lorsque le contenu est injecté dynamiquement par le routeur.
-
-## 4. Conventions spécifiques au formulaire de contact
-
-Le formulaire de contact est un élément critique du site et suit une logique spécifique.
-
-### Règles actuelles
-
-- L’ID du formulaire doit rester `cyber-contact-form`.
-- Le status visuel doit utiliser `#contact-status`.
-- Les messages doivent rester compatibles avec l’UX actuelle du site.
-- Le formulaire est soumis via Formspree et doit conserver l’attribut `action` attendu.
-
-### Sécurité côté client
-
-Le code actuel supprime les caractères `<` et `>` lors de la saisie de certains champs pour limiter les injections HTML. Les modifications futures sur le formulaire doivent respecter cette logique et éviter de contourner les filtres déjà présents.
-
-## 5. Modales et composants interactifs
-
-`scripts/portefeuille.js` gère les modales de détails dans la section portfolio.
-
-### Règles pour les modales
-
-- Ne pas dupliquer les écouteurs d’événements sur une même page.
-- Vérifier la présence de garde-fous pour empêcher les doublons d’initialisation.
-- Les modales doivent fermer proprement et réactiver le scroll du body.
-- Le comportement ne doit pas dépendre d’un framework.
-
-## 6. Conventions de documentation
-
-- Les changements importants doivent rester cohérents avec le README du projet.
-- Les nouvelles fonctionnalités doivent être expliquées en fonction du comportement réel du site, pas selon un modèle générique.
-- Les docs doivent refléter le projet actuel : portfolio statique en JS vanilla dans un contexte universitaire / professionnel.
-
-## 7. Checklist avant un changement
-
-Avant de finaliser une modification, vérifier :
-
-- le site charge toujours à partir d’un serveur statique ;
-- la navigation hash fonctionne encore ;
-- les templates injectés gardent une structure exploitable ;
-- les liens CSS et JS restent valides ;
-- le design et la cohérence visuelle restent conservés ;
-- le formulaire de contact continue de fonctionner sans rechargement de page.
-
-## 8. Intention finale du projet
-
-Le dépôt doit rester un portfolio personnel élégant, technique et facile à maintenir, sans sur-ingénierie. Toute modification doit donc prioriser la simplicité, la lisibilité du code et la cohérence visuelle avec la version existante du site.
+- [ ] Chaque adresse s'ouvre directement, survit à un rechargement, et Précédent fonctionne
+- [ ] FR et EN complets, sur les deux parcours
+- [ ] Aucun débordement aux quatre largeurs
+- [ ] CV, filtres, détails, veille et formulaire (simulé) fonctionnent
+- [ ] Navigation au clavier et mouvement réduit
+- [ ] Aucune erreur dans la console, aucune requête en 404

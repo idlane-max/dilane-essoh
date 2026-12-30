@@ -14,6 +14,7 @@
         'Contact · Parcours technique - Dilane ESSOH': 'Contact · Technical track - Dilane ESSOH',
         'Dilane ESSOH Cybersécurité & Réseaux, accueil': 'Dilane ESSOH Cybersecurity & Networks, home',
         'Cybersécurité & Réseaux': 'Cybersecurity & Networks',
+        'Conception sobre : images compressées, animations légères, aucun framework. Clair pour la lecture, sombre pour la technique, et un même vert pour relier les deux.': 'Lightweight by design: compressed images, subtle animations, no framework. Light for reading, dark for the technical side, and the same green linking the two.',
         'Les deux portails': 'Both portals',
         'Choisir un parcours': 'Choose a track',
         'RH': 'HR',

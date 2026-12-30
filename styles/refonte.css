@@ -23,6 +23,7 @@
     --neon: oklch(0.87 0.19 137);
     --danger: #a32020;
     --shadow-ink: oklch(0.23 0.038 155);
+    --shared-green: oklch(0.58 0.16 145); /* le même dans les deux parcours : logo, menu, pastille */
     --font-display: Georgia, 'Times New Roman', serif;
     --font-text: Arial, sans-serif;
 }
@@ -214,12 +215,11 @@ button:focus-visible {
     color: var(--foreground);
     font-family: inherit;
     font-size: 1rem;
-    transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
-.form-group :is(input, textarea):focus {
-    box-shadow: 0 0 0 3px rgb(46 204 113 / 10%);
-    outline: none;
+.form-group :is(input, textarea):focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 2px;
 }
 
 .form-group :is(input, textarea)::placeholder {
@@ -449,7 +449,7 @@ button:focus-visible {
 }
 
 .rf-brand span {
-    color: var(--primary);
+    color: var(--shared-green);
 }
 
 .rf-identity-sub {
@@ -489,7 +489,7 @@ button:focus-visible {
     bottom: 0;
     left: 0;
     height: 2px;
-    background: var(--primary);
+    background: var(--shared-green);
     content: '';
 }
 
@@ -589,6 +589,13 @@ button:focus-visible {
     color: var(--primary);
 }
 
+.rf-footer-note {
+    flex-basis: 100%;
+    color: var(--muted-foreground);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
 /* 5. Accueil : deux portails en CSS 3D ------------------------------------ */
 :root[data-journey="accueil"] #app-content {
     max-width: none;
@@ -638,8 +645,8 @@ button:focus-visible {
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: var(--primary);
-    box-shadow: 0 0 0 4px color-mix(in oklch, var(--primary) 12%, transparent);
+    background: var(--shared-green);
+    box-shadow: 0 0 0 4px color-mix(in oklch, var(--shared-green) 18%, transparent);
     content: '';
 }
 
