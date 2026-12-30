@@ -32,6 +32,7 @@ Les anciennes adresses (`#maison`, `#cv`, `#portefeuille`, `#blog`, `#contact`) 
 │   ├── i18n.js             # Traductions et changement de langue
 │   ├── cv.js               # Menu de choix du CV
 │   ├── rh.js               # Derniers articles de veille du parcours RH
+│   ├── veille.js           # Page de veille du parcours technique
 │   ├── router.js           # Adresses, chargement des pages, contrôle du formulaire
 │   ├── script.js           # Envoi du formulaire
 │   └── portefeuille.js     # Filtres et détails des projets
@@ -57,12 +58,14 @@ python -m http.server 8000
 
 Puis ouvrir http://localhost:8000.
 
+Avec l'extension Live Server de VS Code, le site s'affiche mais le rechargement automatique est bloqué par la Content-Security-Policy, qui refuse les scripts ajoutés dans la page.
+
 ## Services externes
 
 - **Formspree** transmet les messages du formulaire de contact.
 - **L'API Hacker News d'Algolia** fournit les articles de la veille.
 
-Rien d'autre n'est chargé depuis l'extérieur : ni police, ni bibliothèque.
+Rien d'autre n'est chargé depuis l'extérieur : ni police, ni bibliothèque. La Content-Security-Policy de `index.html` n'autorise que le site et ces deux services.
 
 ## Vérifier une modification
 

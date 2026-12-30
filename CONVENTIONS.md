@@ -66,7 +66,13 @@ Pour ajouter une page : la déclarer dans `router.js` (`pages` et l'expression d
 - Le routeur déplace le focus vers le contenu à chaque changement de page.
 - Un lien ouvert dans un nouvel onglet porte `rel="noopener noreferrer"`.
 
-## 9. Avant de valider
+## 9. Sécurité
+
+- La Content-Security-Policy est dans une balise `<meta>` de `index.html`. Un nouveau service externe doit y être ajouté.
+- Pas de script dans le HTML ou les templates, pas d'attribut `onclick` ni `style` : ils seraient bloqués. Le code d'une page va dans `scripts/`.
+- Aucun secret, jeton ou chemin personnel dans le dépôt : tout y est public.
+
+## 10. Avant de valider
 
 - [ ] Chaque adresse s'ouvre directement, survit à un rechargement, et Précédent fonctionne
 - [ ] FR et EN complets, sur les deux parcours

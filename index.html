@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Seuls le site, Formspree (formulaire) et l'API Hacker News d'Algolia (veille) sont autorisés. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' https://formspree.io https://hn.algolia.com; form-action https://formspree.io; base-uri 'none'">
     <title>Dilane ESSOH - Portfolio</title>
     <meta name="description" content="Étudiant en Bachelor 3 Cybersécurité à Paris Ynov Campus, à la recherche d’une alternance ou d’un stage en cybersécurité ou en administration systèmes et réseaux.">
     <!-- Aperçu de partage : adresses absolues, à modifier si le site change d'adresse. -->
@@ -11,7 +13,7 @@
     <meta property="og:url" content="https://idlane-max.github.io/dilane-essoh/">
     <meta property="og:image" content="https://idlane-max.github.io/dilane-essoh/assets/apercu-partage.jpg">
     <link rel="icon" href="./assets/favicon.ico">
-    <link rel="stylesheet" href="./styles/refonte.css?v=20261230f">
+    <link rel="stylesheet" href="./styles/refonte.css?v=20261230g">
 </head>
 <body>
 
@@ -202,11 +204,12 @@
         </div>
     </template>
 
-    <script src="./scripts/i18n.js?v=20261230f"></script>
-    <script src="./scripts/cv.js?v=20261230f"></script>
-    <script src="./scripts/rh.js?v=20261230f"></script>
-    <script src="./scripts/router.js?v=20261230f"></script>
-    <script src="./scripts/script.js?v=20261230f"></script>
-    <script src="./scripts/portefeuille.js?v=20261230f"></script>
+    <script src="./scripts/i18n.js?v=20261230g"></script>
+    <script src="./scripts/cv.js?v=20261230g"></script>
+    <script src="./scripts/rh.js?v=20261230g"></script>
+    <script src="./scripts/veille.js?v=20261230g"></script>
+    <script src="./scripts/router.js?v=20261230g"></script>
+    <script src="./scripts/script.js?v=20261230g"></script>
+    <script src="./scripts/portefeuille.js?v=20261230g"></script>
 </body>
 </html>

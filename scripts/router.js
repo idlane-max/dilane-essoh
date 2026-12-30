@@ -273,13 +273,13 @@ const router = {
             return;
         }
 
+        window.blogWatchCleanup?.();
         try {
             const response = await fetch(route.template);
             if (!response.ok) throw new Error(`${route.template} : ${response.status}`);
             const html = await response.text();
             if (navigationId !== this.navigationId) return;
 
-            window.blogWatchCleanup?.();
             const doc = new DOMParser().parseFromString(html, 'text/html');
             const mainElement = doc.querySelector('main');
             contentContainer.innerHTML = (mainElement || doc.body).innerHTML;
@@ -292,10 +292,10 @@ const router = {
             void contentContainer.offsetWidth;
             contentContainer.classList.add('fade-in');
 
-            this.executeScripts(contentContainer);
             window.siteI18n?.apply(contentContainer);
 
             this.secureContactForm();
+            if (route.template === this.pages.veille.template) window.initBlogPage();
 
             if (this.isRhPageShown()) {
                 window.initRhPage(contentContainer);
@@ -338,19 +338,6 @@ const router = {
         const target = container.querySelector('h1, h2') || container;
         target.setAttribute('tabindex', '-1');
         target.focus({ preventScroll: true });
-    },
-
-    executeScripts(container) {
-        const scripts = container.querySelectorAll('script');
-        scripts.forEach(script => {
-            const newScript = document.createElement('script');
-            if (script.src) {
-                newScript.src = script.src;
-            } else {
-                newScript.textContent = script.textContent;
-            }
-            container.appendChild(newScript);
-        });
     },
 
     /*

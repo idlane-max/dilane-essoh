@@ -18,7 +18,7 @@ Open `http://localhost:8000`. Templates are loaded with `fetch`, so opening `ind
 - `scripts/router.js`: hash routing, template loading into `#app-content`, focus handling, contact form validation.
 - `scripts/i18n.js`: English translations, keyed by the exact French text.
 - `scripts/portefeuille.js`: project filters and `<dialog>` details.
-- `scripts/rh.js`: latest news on the HR page. `scripts/cv.js`: CV menu. `scripts/script.js`: contact form submission.
+- `scripts/rh.js`: latest news on the HR page. `scripts/veille.js`: technical news page. `scripts/cv.js`: CV menu. `scripts/script.js`: contact form submission.
 - `styles/refonte.css`: the only stylesheet. Light theme for HR, dark theme for technical, set by `data-journey` on `<html>`.
 - `templates/`: `accueil` (two portals), `rh` (whole HR track), then `home`, `cv`, `portefeuille`, `blog` and `contact` for the technical track.
 
@@ -33,6 +33,7 @@ Open `http://localhost:8000`. Templates are loaded with `fetch`, so opening `ind
 ## Rules
 
 - Load nothing from other sites. The only external calls are Formspree (contact form) and the Algolia Hacker News API (news).
+- The Content-Security-Policy `<meta>` in `index.html` blocks inline scripts, inline styles and other origins. Put code in `scripts/`.
 - Keep asset and template paths relative.
 - Write French in the HTML and add the English translation in `i18n.js`. Text added by a script goes through `siteI18n.setText()`.
 - Never invent facts about Dilane.
