@@ -1,7 +1,7 @@
 /*
  * Refonte : architecture botanique, clair pour le parcours RH, sombre pour le technique.
  * Adapté du modèle pixel-perfect-screenshot (src/styles.css).
- * - Classes préfixées « rf- » : aucun conflit avec style.css et cyber-enhancements.css.
+ * - Seule feuille de style du site.
  * - Textes : 12 px minimum pour les mentions, 14 px pour le texte utile, 16 px pour les paragraphes.
  */
 
@@ -44,6 +44,8 @@
 *,
 *::before,
 *::after {
+    margin: 0;
+    padding: 0;
     box-sizing: border-box;
 }
 
@@ -51,7 +53,7 @@ body {
     display: flex;
     min-height: 100vh;
     flex-direction: column;
-    margin: 0;
+    overflow-x: hidden;
     background: var(--background);
     color: var(--foreground);
     font-family: var(--font-text);
@@ -66,8 +68,7 @@ button {
 }
 
 a:focus-visible,
-button:focus-visible,
-summary:focus-visible {
+button:focus-visible {
     outline: 3px solid var(--primary);
     outline-offset: 4px;
 }
@@ -89,12 +90,322 @@ summary:focus-visible {
 }
 
 #app-content {
+    position: relative;
     width: 100%;
     max-width: 1190px;
     flex: 1 0 auto;
     margin: 0 auto;
     padding: 56px 35px 72px;
-    z-index: auto; /* laisse les modales passer au-dessus de l'en-tête */
+    animation: rf-appear 0.5s ease-out;
+}
+
+@keyframes rf-appear {
+    from { opacity: 0; transform: translateY(10px); }
+}
+
+/* 2 bis. Contact et veille ------------------------------------------------- */
+.contact-container,
+.blog-page {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 3rem;
+    margin-top: 2rem;
+}
+
+.contact-info-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.contact-card {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--card);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contact-card:hover {
+    box-shadow: 0 10px 20px rgb(0 0 0 / 30%);
+    transform: translateX(10px);
+}
+
+.contact-icon {
+    display: flex;
+    width: 60px;
+    height: 60px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--background);
+    color: var(--foreground);
+    font-size: 1.5rem;
+}
+
+/* À 360 px, l'adresse e-mail passe à la ligne au lieu de déborder. */
+.contact-text {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.contact-text h2 {
+    margin-bottom: 0.3rem;
+    color: var(--muted-foreground);
+    font-size: 1rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.contact-text a,
+.contact-text p {
+    color: var(--foreground);
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.contact-text a:hover {
+    color: var(--primary);
+}
+
+.form-wrapper {
+    padding: 2.5rem;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--card);
+}
+
+.form-title {
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+    font-size: 1.5rem;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--muted-foreground);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.form-group :is(input, textarea) {
+    width: 100%;
+    padding: 1rem;
+    border: 1px solid var(--muted-foreground);
+    border-radius: 8px;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: inherit;
+    font-size: 1rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-group :is(input, textarea):focus {
+    box-shadow: 0 0 0 3px rgb(46 204 113 / 10%);
+    outline: none;
+}
+
+.form-group :is(input, textarea)::placeholder {
+    color: var(--muted-foreground);
+}
+
+.btn-submit {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 50px;
+    background: var(--primary);
+    color: var(--primary-foreground);
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn-submit:hover {
+    box-shadow: 0 0 15px rgb(46 204 113 / 55%), 0 0 30px rgb(46 204 113 / 25%);
+    transform: translateY(-2px);
+}
+
+.contact-status {
+    min-height: 1.4rem;
+    margin-top: 1rem;
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+.contact-status.success {
+    color: var(--primary);
+}
+
+.blog-page {
+    padding: 2rem 0 4rem;
+}
+
+.blog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+}
+
+.blog-card {
+    padding: 1.4rem;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--card);
+    box-shadow: 0 0 18px rgb(46 204 113 / 8%);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.blog-card:hover {
+    box-shadow: 0 0 22px rgb(46 204 113 / 16%);
+    transform: translateY(-4px);
+}
+
+.blog-tag {
+    display: inline-block;
+    margin-bottom: 0.9rem;
+    padding: 0.35rem 0.7rem;
+    border-radius: 999px;
+    background: rgb(46 204 113 / 12%);
+    color: var(--primary);
+    font-size: 12px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+}
+
+.blog-card h3 {
+    margin-bottom: 0.7rem;
+}
+
+.blog-card p,
+.blog-card li {
+    color: var(--muted-foreground);
+    line-height: 1.7;
+}
+
+.blog-card ul {
+    margin: 0.8rem 0 0;
+    padding-left: 1.2rem;
+}
+
+.live-watch {
+    margin-bottom: 2.5rem;
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--card);
+    box-shadow: 0 0 22px rgb(46 204 113 / 10%);
+}
+
+.live-watch-heading,
+.live-watch-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.live-watch-controls label {
+    color: var(--muted-foreground);
+}
+
+.live-watch-controls select,
+.live-watch-refresh {
+    min-height: 42px;
+    padding: 0.6rem 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--background);
+    color: var(--foreground);
+    font: inherit;
+}
+
+.live-watch-refresh {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.live-watch-controls select:focus-visible,
+.live-watch-refresh:focus-visible,
+.live-watch-card a:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
+.live-watch-status,
+.live-watch-attribution {
+    color: var(--muted-foreground);
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+.live-watch-status {
+    min-height: 1.5em;
+    margin: 1rem 0;
+}
+
+.live-watch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+}
+
+.live-watch-card {
+    padding: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--card);
+}
+
+.live-watch-date {
+    margin-bottom: 0.5rem;
+    color: var(--primary);
+    font-size: 0.75rem;
+}
+
+.live-watch-card h3 {
+    margin-bottom: 0.9rem;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.live-watch-card a {
+    color: var(--primary);
+}
+
+.live-watch-attribution {
+    margin: 1rem 0 0;
+}
+
+@media (max-width: 900px) {
+    .contact-grid { grid-template-columns: 1fr; }
+    .contact-card:hover { transform: translateY(-5px); }
 }
 
 /* 3. En-tête -------------------------------------------------------------- */
@@ -725,7 +1036,7 @@ summary:focus-visible {
     gap: 8px;
 }
 
-/* 6. Composants des deux parcours (utilisés à partir de l'étape 3) --------- */
+/* 6. Composants des deux parcours --------- */
 .rf-eyebrow {
     display: inline-flex;
     align-items: center;
@@ -842,14 +1153,6 @@ summary:focus-visible {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 18px;
-}
-
-.rf-timeline {
-    display: flex;
-    align-items: center;
-    gap: 30px;
-    padding: 29px;
-    border: 1px solid var(--border);
 }
 
 .rf-terminal {
@@ -1343,12 +1646,6 @@ summary:focus-visible {
     opacity: 0.65;
 }
 
-.live-watch-refresh {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-}
-
 .rf-watch-retry {
     margin-bottom: 16px;
 }
@@ -1794,79 +2091,8 @@ body:has(.rf-dialog[open]) {
         transition: none !important; /* une durée, même infime, retarde d’une image le calcul des positions */
         scroll-behavior: auto !important;
     }
-}
 
-/*
- * 10. Pont provisoire : adapte les anciens templates aux deux thèmes.
- *    À réduire aux étapes 3 à 5, à supprimer à l'étape 6.
- */
-#app-content {
-    --primary-color: var(--primary);
-    --primary-bright: var(--primary);
-    --bg-color: var(--card);
-    --text-color: var(--foreground);
-    --secondary-text: var(--muted-foreground);
-}
-
-:root:not([data-journey="technique"]) #app-content * {
-    text-shadow: none !important;
-}
-
-#app-content :is(.project-card, .contact-card, .form-wrapper, .experience-card, .interet-card,
-    .skill-card, .blog-card, .live-watch, .live-watch-card, .liste-expertises li, .modal-content) {
-    border-color: var(--border);
-    background: var(--card);
-}
-
-#app-content :is(.card-icon-wrapper, .contact-icon, .project-filter, .live-watch-controls select,
-    .live-watch-refresh, .modal-overview-section, .technology-tags li) {
-    border-color: var(--border);
-    background: var(--background);
-    color: var(--foreground);
-}
-
-#app-content :is(#name, #email, #message) {
-    border-color: var(--muted-foreground);
-    background: var(--background);
-}
-
-#app-content :is(#name, #email, #message)::placeholder {
-    color: var(--muted-foreground);
-}
-
-/* Contact technique à 360 px : l'adresse e-mail passe à la ligne au lieu de déborder. */
-#app-content .contact-text {
-    min-width: 0;
-    overflow-wrap: anywhere;
-}
-
-#app-content :is(.eyebrow, .blog-tag) {
-    font-size: 12px;
-}
-
-#app-content .contact-icon {
-    color: var(--primary);
-}
-
-#app-content .project-filter.active {
-    border-color: var(--primary);
-    background: var(--primary);
-    color: var(--primary-foreground);
-}
-
-#app-content :is(.project-description, .btn-details, .btn-external) {
-    color: var(--muted-foreground);
-}
-
-#app-content :is(.btn-submit, .btn-submit:hover, .hero-button:hover, .close-btn:hover, .close-btn:focus-visible) {
-    background: var(--primary);
-    color: var(--primary-foreground);
-}
-
-#app-content :is(.section-education, .section-experiences) {
-    background: none;
-}
-
-#app-content .circle-bg {
-    stroke: var(--border);
+    :is(.contact-card, .btn-submit, .blog-card):hover {
+        transform: none;
+    }
 }
