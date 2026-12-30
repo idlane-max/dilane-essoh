@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="./styles/style.css?v=20261229b">
     <link rel="stylesheet" href="./styles/cyber-enhancements.css">
-    <link rel="stylesheet" href="./styles/refonte.css?v=20261230">
+    <link rel="stylesheet" href="./styles/refonte.css?v=20261230b">
 </head>
 <body>
 
@@ -55,11 +55,128 @@
         </div>
     </footer>
 
-    <script src="./scripts/i18n.js?v=20261230"></script>
-    <script src="./scripts/rh.js?v=20261230"></script>
-    <script src="./scripts/router.js?v=20261230"></script>
+    <!-- Blocs communs à plusieurs pages, insérés par le routeur dans [data-include="..."]. -->
+    <template id="choix-cv">
+        <button class="rf-button" type="button" aria-expanded="false" aria-controls="cv-menu">
+            <svg class="rf-icon" aria-hidden="true"><use href="./assets/icons.svg#download"></use></svg>
+            <span>Télécharger mon CV</span>
+            <svg class="rf-icon rf-cv-chevron" aria-hidden="true"><use href="./assets/icons.svg#chevron-down"></use></svg>
+        </button>
+        <div class="rf-cv-menu" id="cv-menu" hidden>
+            <div>
+                <p id="cv-alternance">Alternance</p>
+                <ul aria-labelledby="cv-alternance">
+                    <li><a href="./assets/Cv%20Dilane%20ESSOH%20alternance%20systemes%20reseaux.pdf" download="Cv Dilane ESSOH alternance systemes reseaux.pdf" aria-label="Systèmes et réseaux : CV pour une alternance, PDF">Systèmes et réseaux</a></li>
+                    <li><a href="./assets/Cv%20Dilane%20ESSOH%20alternance%20cybersecurite.pdf" download="Cv Dilane ESSOH alternance cybersecurite.pdf" aria-label="Cybersécurité : CV pour une alternance, PDF">Cybersécurité</a></li>
+                </ul>
+            </div>
+            <div>
+                <p id="cv-stage">Stage</p>
+                <ul aria-labelledby="cv-stage">
+                    <li><a href="./assets/Cv%20Dilane%20ESSOH%20%20stage%20systemes%20reseaux.pdf" download="Cv Dilane ESSOH stage systemes reseaux.pdf" aria-label="Systèmes et réseaux : CV pour un stage, PDF">Systèmes et réseaux</a></li>
+                    <li><a href="./assets/Cv%20Dilane%20ESSOH%20stage%20cybersecurite.pdf" download="Cv Dilane ESSOH stage cybersecurite.pdf" aria-label="Cybersécurité : CV pour un stage, PDF">Cybersécurité</a></li>
+                </ul>
+            </div>
+        </div>
+    </template>
+    <template id="competences">
+        <h2 id="competences-titre">Compétences</h2>
+        <div class="rf-card-grid rf-skills">
+            <div class="rf-card">
+                <h3>Systèmes</h3>
+                <ul class="rf-tags">
+                    <li>Windows Server 2025 (Full/Core)</li>
+                    <li>Active Directory (OU, AGDLP, délégation, FSMO, multi-domaines)</li>
+                    <li>GPO</li>
+                    <li>SMB/NTFS</li>
+                    <li>Linux (Debian, Ubuntu, Rocky, Fedora, Kali)</li>
+                </ul>
+            </div>
+            <div class="rf-card">
+                <h3>Réseaux</h3>
+                <ul class="rf-tags">
+                    <li>DNS (BIND9)</li>
+                    <li>DHCP</li>
+                    <li>LAN/WAN</li>
+                    <li>VLAN</li>
+                    <li>OSPF</li>
+                    <li>NAT</li>
+                    <li>nftables</li>
+                    <li>pfSense</li>
+                    <li>WireGuard</li>
+                    <li>HAProxy</li>
+                </ul>
+            </div>
+            <div class="rf-card">
+                <h3>Sécurité</h3>
+                <ul class="rf-tags">
+                    <li>Moindre privilège</li>
+                    <li>Bastion SSH</li>
+                    <li>Analyse de vulnérabilités</li>
+                    <li>MITRE ATT&amp;CK</li>
+                    <li>Nmap</li>
+                    <li>Metasploit</li>
+                    <li>Wireshark</li>
+                    <li>OpenSSL/PKI</li>
+                    <li>Tiering (Tier 0/1/2)</li>
+                    <li>Comptes d’administration séparés</li>
+                    <li>Restrictions de connexion par tiers</li>
+                    <li>Durcissement par GPO</li>
+                    <li>AppLocker</li>
+                    <li>Audit PowerShell</li>
+                    <li>PingCastle</li>
+                    <li>gpresult</li>
+                    <li>Journaux d’événements</li>
+                    <li>Protected Users</li>
+                    <li>Kerberoasting</li>
+                    <li>AS-REP roasting</li>
+                </ul>
+            </div>
+            <div class="rf-card">
+                <h3>Supervision et virtualisation</h3>
+                <ul class="rf-tags">
+                    <li>Zabbix</li>
+                    <li>VMware Workstation</li>
+                    <li>VirtualBox</li>
+                    <li>Cisco Packet Tracer</li>
+                </ul>
+            </div>
+            <div class="rf-card">
+                <h3>Scripting</h3>
+                <ul class="rf-tags">
+                    <li>PowerShell</li>
+                    <li>Bash</li>
+                    <li>Python (en apprentissage)</li>
+                </ul>
+            </div>
+            <div class="rf-card">
+                <h3>Développement</h3>
+                <ul class="rf-tags">
+                    <li>Go</li>
+                    <li>Java</li>
+                    <li>PHP</li>
+                    <li>JavaScript</li>
+                    <li>HTML/CSS</li>
+                    <li>MySQL</li>
+                    <li>PostgreSQL</li>
+                </ul>
+            </div>
+            <div class="rf-card">
+                <h3>Certifications</h3>
+                <ul class="rf-tags">
+                    <li>Gestion des cybermenaces (Cisco)</li>
+                    <li>CCNA (Cisco) : en cours</li>
+                </ul>
+            </div>
+        </div>
+    </template>
+
+    <script src="./scripts/i18n.js?v=20261230b"></script>
+    <script src="./scripts/cv.js?v=20261230b"></script>
+    <script src="./scripts/rh.js?v=20261230b"></script>
+    <script src="./scripts/router.js?v=20261230b"></script>
     <script src="./scripts/script.js?v=20261229b"></script>
-    <script src="./scripts/portefeuille.js?v=20261229"></script>
+    <script src="./scripts/portefeuille.js?v=20261230b"></script>
     <script src="./scripts/cyber-enhancements.js?v=20261015"></script>
 </body>
 </html>

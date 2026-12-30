@@ -1,77 +1,31 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dilane ESSOH - Portfolio</title>
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
-    <!-- FontAwesome pour les icônes -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="./styles/style.css">
-</head>
-<body>
-
-    <header>
-        <a href="#maison" class="brand-name">Dilane <strong>ESSOH</strong></a>
-        <nav>
-            <ul>
-                <li><a href="#maison" class="active">Accueil</a></li>
-                <li><a href="#cv">CV</a></li>
-                <li><a href="#portefeuille" data-link >Portfolio</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
-    </header>
-
-    <div class="contact-fixe">
-        <a href="mailto:akpasamessoh@gmail.com">Email: akpasamessoh@gmail.com</a>
-        <a href="tel:+33 760360779">Tél. : +33 7 60 36 07 79</a>
+<!-- Accueil du parcours technique. Les blocs [data-include] viennent des <template> de index.html. -->
+<section class="rf-hero">
+    <div>
+        <p class="rf-eyebrow">Parcours technique</p>
+        <h1>Comprendre.<br> Connecter.<br> <em>Sécuriser.</em></h1>
+        <p class="rf-availability">À la recherche d’une alternance ou d’un stage en cybersécurité ou en administration systèmes et réseaux</p>
+        <p>Étudiant en Bachelor 3 Cybersécurité à Paris Ynov Campus, je me spécialise en sécurité des systèmes et des réseaux.</p>
+        <div class="rf-actions">
+            <div class="rf-cv" data-include="choix-cv"></div>
+            <a class="rf-button rf-button--outline" href="#technique/portfolio"><span>Voir mes projets</span> <svg class="rf-icon" aria-hidden="true"><use href="./assets/icons.svg#arrow-right"></use></svg></a>
+        </div>
     </div>
-
-    <aside class="social-fixe">
-        <div class="social-inner">
-            <span class="vertical-label">Suis-moi</span>
-            <div class="vertical-line"></div>
-            <a href="https://github.com/idlane-max" target="_blank"><i class="fab fa-github"></i></a>
-            <a href="https://linkedin.com/in/dilane-essoh" target="_blank"><i class="fab fa-linkedin"></i></a>
+    <div class="rf-terminal">
+        <p class="rf-terminal-bar" aria-hidden="true">dilane-essoh</p>
+        <div class="rf-terminal-body">
+            <p aria-hidden="true"><span>›</span> whoami</p>
+            <p class="rf-terminal-output"><strong>Dilane ESSOH</strong><br> <span>Bachelor 3 · Paris Ynov Campus</span></p>
+            <p aria-hidden="true"><span>›</span> ls projets/</p>
+            <ul class="rf-terminal-output" aria-label="Projets mis en avant">
+                <li><a href="#technique/portfolio/nexus360">nexus360</a></li>
+                <li><a href="#technique/portfolio/bastion-ssh">bastion-ssh</a></li>
+                <li><a href="#technique/portfolio/pare-feu-vpn">pare-feu-vpn</a></li>
+                <li><a href="#technique/portfolio/test-intrusion">test-intrusion</a></li>
+                <li><a href="#technique/portfolio/windows-server">windows-server</a></li>
+                <li><a href="#technique/portfolio/cryptographie-pki">cryptographie-pki</a></li>
+            </ul>
         </div>
-    </aside>
+    </div>
+</section>
 
-    <main id="app-content" class="page-scroll">
-        <div class="home-hero fade-in">
-            <div class="hero-visual">
-                <div class="image-cutout">
-                    <img src="./assets/img-cv.png" alt="Dilane ESSOH">
-                </div>
-            </div>
-            <div class="hero-content">
-                <p class="greeting">Bonjour, je suis</p>
-                <h1 class="hero-name">Dilane <span class="accent">ESSOH</span></h1>
-                <h2 class="hero-title">Étudiant en <span class="accent">cybersécurité</span><br>&amp; réseaux</h2>
-                <p class="hero-desc">Étudiant en Bachelor 3 Cybersécurité à Paris Ynov Campus, je me spécialise en sécurité des systèmes et des réseaux.</p>
-                <ul class="hero-details" aria-label="Informations">
-                    <li><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Paris, France</li>
-                    <li><i class="fas fa-terminal" aria-hidden="true"></i> Réseaux · Systèmes · Cybersécurité</li>
-                    <li><i class="fas fa-calendar-alt" aria-hidden="true"></i> À la recherche d’une alternance ou d’un stage en cybersécurité ou en administration systèmes et réseaux</li>
-                </ul>
-                <div class="hero-actions">
-                    <a class="hero-button hero-button-primary" href="./assets/CV - D. ESSOH _ Alternant_Cybersecurite_Admin_Reseaux .pdf" download>
-                        <i class="fas fa-download" aria-hidden="true"></i>
-                        Télécharger le CV
-                    </a>
-                    <a class="hero-button hero-button-secondary" href="#rh/contact" data-page="contact">
-                        Me contacter
-                        <i class="fas fa-arrow-right" aria-hidden="true"></i>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </main>
-
-    <script src="./scripts/router.js"></script>
-    <script src="./scripts/script.js"></script>
-</body>
-</html>
+<section class="rf-section" data-include="competences" aria-labelledby="competences-titre"></section>

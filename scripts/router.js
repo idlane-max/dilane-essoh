@@ -3,6 +3,7 @@
  *   vide ou #accueil            -> les deux portails
  *   #rh, #rh/cv...              -> parcours RH
  *   #technique, #technique/cv.. -> parcours technique
+ *   #technique/portfolio/xxx    -> portfolio technique, détail du projet xxx ouvert
  */
 const router = {
     journeys: {
@@ -73,6 +74,9 @@ const router = {
                 title: 'Dilane ESSOH - Portfolio'
             };
         }
+
+        const project = hash.match(/^#technique\/portfolio\/([a-z0-9-]+)$/)?.[1];
+        if (project) return { ...this.parse('#technique/portfolio'), project };
 
         const match = hash.match(/^#(rh|technique)(?:\/(cv|portfolio|veille|contact))?$/);
         if (!match) return null;
@@ -145,6 +149,15 @@ const router = {
         document.querySelectorAll('.is-entering, .is-traversing').forEach(element => {
             element.classList.remove('is-entering', 'is-traversing');
         });
+    },
+
+    // Remplit les blocs [data-include] avec les <template> communs de index.html.
+    fillIncludes(container) {
+        container.querySelectorAll('[data-include]').forEach(element => {
+            const template = document.getElementById(element.dataset.include);
+            element.append(document.importNode(template.content, true));
+        });
+        container.querySelectorAll('.rf-cv').forEach(initCvMenu);
     },
 
     /* Page RH : sections --------------------------------------------------- */
@@ -242,8 +255,17 @@ const router = {
             route = this.parse(target);
         }
 
+        const previousRoute = this.route;
         this.route = route;
         this.updateShell(route);
+        portfolio.close();
+
+        // Ouvrir ou fermer un détail ne recharge pas la liste des projets.
+        const portfolioTemplate = this.pages.portfolio.template;
+        if (route.template === portfolioTemplate && this.loadedTemplate === portfolioTemplate) {
+            this.showProject(!previousRoute.project);
+            return;
+        }
 
         if (this.isRhPageShown()) {
             this.openSection(route.page);
@@ -263,6 +285,8 @@ const router = {
             contentContainer.innerHTML = (mainElement || doc.body).innerHTML;
             this.loadedTemplate = route.template;
             this.updatePageLinks(contentContainer, route.journey);
+            this.fillIncludes(contentContainer);
+            if (route.template === portfolioTemplate) portfolio.init(contentContainer);
 
             contentContainer.classList.remove('fade-in');
             void contentContainer.offsetWidth;
@@ -290,8 +314,24 @@ const router = {
         }
 
         window.scrollTo({ top: 0, behavior: 'instant' });
+        if (route.project && this.loadedTemplate === portfolioTemplate) {
+            this.showProject(false);
+            return;
+        }
         // Au premier chargement, le focus reste au début du document.
         if (navigationId > 1) this.focusContent(contentContainer);
+    },
+
+    // openedFromList : Précédent ramène à la liste, la croix peut donc faire de même.
+    showProject(openedFromList) {
+        const { project } = this.route;
+        if (project && portfolio.open(project, openedFromList)) return;
+        if (project) {
+            // Projet inconnu : la liste s'affiche.
+            this.route = this.parse('#technique/portfolio');
+            history.replaceState(history.state, '', '#technique/portfolio');
+        }
+        if (!portfolio.focusLastProject()) this.focusContent(document.getElementById('app-content'));
     },
 
     focusContent(container) {

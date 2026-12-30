@@ -1,344 +1,49 @@
-<div class="cv-container">
-    <div class="cv-header-grid">
-        <!-- Colonne Gauche : Photo -->
-        <div class="cv-photo-section">
-            <div class="photo-container-large">
-                <img src="./assets/img-cv.png" alt="Dilane ESSOH">
-            </div>
+<!-- CV technique. Les blocs [data-include] viennent des <template> de index.html. -->
+<section class="rf-page-intro">
+    <p class="rf-eyebrow">CV technique</p>
+    <h1>Mes compétences et mon parcours</h1>
+    <p class="rf-availability">À la recherche d’une alternance ou d’un stage en cybersécurité ou en administration systèmes et réseaux</p>
+    <div class="rf-actions">
+        <div class="rf-cv" data-include="choix-cv"></div>
+        <a class="rf-button rf-button--outline" href="#technique/portfolio"><span>Voir mes projets</span> <svg class="rf-icon" aria-hidden="true"><use href="./assets/icons.svg#arrow-right"></use></svg></a>
+    </div>
+</section>
+
+<section class="rf-section" data-include="competences" aria-labelledby="competences-titre"></section>
+
+<section class="rf-section" aria-labelledby="parcours-titre">
+    <h2 id="parcours-titre">Ma formation et mon expérience</h2>
+    <div class="rf-path">
+        <div class="rf-path-block">
+            <h3>Formations</h3>
+            <article>
+                <p class="rf-date">2026 – 2027</p>
+                <h4>Bachelor 3 Cybersécurité</h4>
+                <p>Paris Ynov Campus, Nanterre</p>
+            </article>
+            <article>
+                <p class="rf-date">2025 – 2026</p>
+                <h4>Bachelor 2 Informatique</h4>
+                <p>Paris Ynov Campus, Nanterre</p>
+                <ul>
+                    <li>Réseaux, Windows Server, Linux-Services Réseaux, Python, Infra &amp; SI</li>
+                    <li>Java, React-Native, PostgreSQL, IA-DATA, PHP, Unity</li>
+                </ul>
+            </article>
         </div>
-
-        <!-- Colonne Droite : Présentation -->
-        <div class="cv-presentation-section">
-            <h1 class="cv-title">Bonjour ! Je m'appelle <span class="accent">Dilane <strong>ESSOH</strong></span></h1>
-            <p class="cv-subtitle">À la recherche d’une alternance ou d’un stage en cybersécurité ou en administration systèmes et réseaux</p>
-
-            <div class="cv-bio">
-                <p>Étudiant en Bachelor 3 Cybersécurité à Paris Ynov Campus, je me spécialise dans la sécurisation des infrastructures, l'analyse de vulnérabilités et l'administration des environnements Linux et Windows. Je souhaite développer mes compétences en sécurité opérationnelle et en administration sécurisée au sein d'une équipe technique.</p>
-            </div>
-
-            <!-- Informations de contact spécifiques -->
-            <div class="cv-contact-specific">
-                <p class="residence-line"><span class="label-green">Résidence :</span> Paris, Île-de-France</p>
-                <p class="contact-line"><span class="label-green">Permis :</span> B</p>
-                <p class="phone-line"><span class="label-green">Téléphone :</span> <a href="tel:+33760360779">+33 7 60 36 07 79</a></p>
-                <p class="contact-line"><span class="label-green">Email :</span> <a href="mailto:akpasamessoh@gmail.com">akpasamessoh@gmail.com</a></p>
-                <p class="contact-line"><span class="label-green">LinkedIn :</span> <a href="https://linkedin.com/in/dilane-essoh" target="_blank">@dilane-essoh</a></p>
-                <p class="contact-line"><span class="label-green">GitHub :</span> <a href="https://github.com/idlane-max" target="_blank">@idlane-max</a></p>
-                <p class="contact-line"><span class="label-green">Portfolio :</span> <a href="https://idlane-max.github.io/dilane-essoh/" target="_blank">idlane-max.github.io/dilane-essoh</a></p>
-            </div>
+        <div class="rf-path-block">
+            <h3>Stage</h3>
+            <article>
+                <p class="rf-date">Juin – juillet 2026</p>
+                <h4>Développeur web fullstack, UX/UI et data</h4>
+                <p>France Design Week 2026</p>
+                <ul>
+                    <li>Conception et développement, en équipe, du site web de l’événement.</li>
+                    <li>Contribution à l'interface UX/UI et au développement front-end, dont une timeline interactive.</li>
+                    <li>Participation à la mise en ligne et à la validation du site.</li>
+                </ul>
+                <a class="rf-text-button" href="https://milo-fdw-2026.fr/" target="_blank" rel="noopener noreferrer"><span>Voir le site de l’événement</span> <svg class="rf-icon" aria-hidden="true"><use href="./assets/icons.svg#arrow-up-right"></use></svg></a>
+            </article>
         </div>
     </div>
-
-    <!-- Section Education -->
-    <section id="education" class="section-education">
-        <div class="container">
-            <h2 class="titre-section">Formations</h2>
-            <div class="experience-grid">
-
-                <div class="experience-card">
-                    <div class="exp-header">
-                        <div class="exp-icon"><i class="fas fa-graduation-cap"></i></div>
-                        <div class="exp-info">
-                            <h3>Paris Ynov Campus, Nanterre</h3>
-                            <span class="exp-role">Bachelor 3 Cybersécurité</span>
-                            <span class="exp-date">2026 – 2027</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="experience-card">
-                    <div class="exp-header">
-                        <div class="exp-icon"><i class="fas fa-graduation-cap"></i></div>
-                        <div class="exp-info">
-                            <h3>Paris Ynov Campus, Nanterre</h3>
-                            <span class="exp-role">Bachelor 2 Informatique</span>
-                            <span class="exp-date">2025 – 2026</span>
-                            <span class="exp-role">Réseaux, Windows Server, Linux-Services Réseaux, Python, Infra &amp; SI</span>
-                            <span class="exp-role">Java, React-Native, PostgreSQL, IA-DATA, PHP, Unity</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="stage" class="section-education">
-        <div class="container">
-            <h2 class="titre-section">Stage</h2>
-            <div class="experience-grid">
-                <div class="experience-card">
-                    <div class="exp-header">
-                        <div class="exp-icon"><i class="fas fa-laptop-code"></i></div>
-                        <div class="exp-info">
-                            <h3>Paris Ynov Campus, Nanterre</h3>
-                            <span class="exp-role">Stage — Développeur Web Fullstack, UX/UI &amp; Data — France Design Week 2026</span>
-                            <span class="exp-date">Juin – juillet 2026</span>
-                        </div>
-                    </div>
-                    <ul class="exp-details">
-                        <li>Stage réalisé dans le cadre de la France Design Week 2026 : conception et développement collaboratif d'un site web pour l'événement.</li>
-                        <li>Contribution à l'interface UX/UI et au développement front-end, dont une timeline interactive.</li>
-                        <li>Participation à la mise en ligne et à la validation du site.</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Section Projets Académiques -->
-    <section id="projets" class="section-education">
-        <div class="container">
-            <h2 class="titre-section">Projets Académiques</h2>
-            <div class="experience-grid">
-
-                <div class="experience-card">
-                    <div class="exp-header">
-                        <div class="exp-icon"><i class="fas fa-sitemap"></i></div>
-                        <div class="exp-info">
-                            <h3>Infrastructure Bastion SSH &amp; Architecture Réseau Sécurisée</h3>
-                            <span class="exp-date">Paris Ynov Campus — 2026</span>
-                        </div>
-                    </div>
-                    <ul class="exp-details">
-                        <li>Conception d'une architecture sécurisée avec bastion SSH comme point d'entrée unique.</li>
-                        <li>Configuration d'un pare-feu nftables, NAT et accès sécurisés par clés SSH.</li>
-                        <li>Déploiement de services DHCP, DNS (BIND9), FTP sécurisé (FTPS) et serveurs web.</li>
-                        <li>Mise en place d'un load balancer HAProxy avec mécanismes de haute disponibilité.</li>
-                    </ul>
-                </div>
-
-                <div class="experience-card">
-                    <div class="exp-header">
-                        <div class="exp-icon"><i class="fas fa-key"></i></div>
-                        <div class="exp-info">
-                            <h3>Cryptographie et PKI avec OpenSSL</h3>
-                            <span class="exp-date">Paris Ynov Campus — 2026</span>
-                        </div>
-                    </div>
-                    <ul class="exp-details">
-                        <li>Mise en œuvre de mécanismes de chiffrement RSA et AES.</li>
-                        <li>Génération et gestion de paires de clés publiques/privées.</li>
-                        <li>Création et vérification de signatures numériques.</li>
-                        <li>Déploiement et analyse de certificats X.509.</li>
-                    </ul>
-                </div>
-
-                <div class="experience-card">
-                    <div class="exp-header">
-                        <div class="exp-icon"><i class="fas fa-user-secret"></i></div>
-                        <div class="exp-info">
-                            <h3>Test d'intrusion et Analyse de Vulnérabilités</h3>
-                            <span class="exp-date">Paris Ynov Campus — 2026</span>
-                        </div>
-                    </div>
-                    <ul class="exp-details">
-                        <li>Réalisation d'un audit de sécurité sur une machine vulnérable (Metasploitable).</li>
-                        <li>Reconnaissance réseau, énumération de services et identification de vulnérabilités.</li>
-                        <li>Exploitation contrôlée de failles dans un environnement de laboratoire isolé.</li>
-                        <li>Utilisation d'outils de sécurité tels que Nmap, Metasploit et scanners de vulnérabilités.</li>
-                    </ul>
-                </div>
-
-                <div class="experience-card">
-                    <div class="exp-header">
-                        <div class="exp-icon"><i class="fas fa-shield-alt"></i></div>
-                        <div class="exp-info">
-                            <h3>Firewall Linux et VPN WireGuard</h3>
-                            <span class="exp-date">Paris Ynov Campus — 2026</span>
-                        </div>
-                    </div>
-                    <ul class="exp-details">
-                        <li>Configuration d'un pare-feu Linux avec nftables.</li>
-                        <li>Déploiement d'un VPN WireGuard pour les accès distants sécurisés.</li>
-                        <li>Filtrage du trafic réseau et restriction des accès administratifs via VPN.</li>
-                    </ul>
-                </div>
-
-                <div class="experience-card">
-                    <div class="exp-header">
-                        <div class="exp-icon"><i class="fab fa-windows"></i></div>
-                        <div class="exp-info">
-                            <h3>Infrastructure Active Directory multi-domaines</h3>
-                            <span class="exp-date">Paris Ynov Campus — 2026</span>
-                        </div>
-                    </div>
-                    <ul class="exp-details">
-                        <li>Conception et déploiement d'une infrastructure virtualisée Windows Server (Full/Core).</li>
-                        <li>Mise en place de deux domaines au sein d'une forêt Active Directory.</li>
-                        <li>Administration des services DNS, gestion des utilisateurs et rôles FSMO.</li>
-                        <li>Sécurisation via GPO conformes aux bonnes pratiques et automatisation du déploiement logiciel.</li>
-                    </ul>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- Section Langues -->
-    <section id="langues" class="section-langues">
-        <div class="container">
-            <h2 class="titre-section">Compétences linguistiques</h2>
-
-            <div class="langues-container">
-                <div class="langue-item">
-                    <div class="langue-info">
-                        <span class="nom-langue">Français</span>
-                        <span class="pourcentage">Langue maternelle</span>
-                    </div>
-                </div>
-
-                <div class="langue-item">
-                    <div class="langue-info">
-                        <span class="nom-langue">Anglais</span>
-                        <span class="pourcentage">Niveau B1 (intermédiaire)</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Section Compétences Programmation -->
-    <section id="competences-tech" class="section-prog">
-        <div class="container">
-            <h2 class="titre-section">Compétences en programmation</h2>
-
-            <div class="circles-container">
-                <div class="circle-item">
-                    <div class="circle-wrap">
-                        <svg width="120" height="120">
-                            <circle cx="60" cy="60" r="54" class="circle-bg"></circle>
-                            <circle cx="60" cy="60" r="54" class="circle-progress" style="stroke-dashoffset: calc(339 - (339 * 80) / 100);"></circle>
-                        </svg>
-                        <span class="circle-number">80%</span>
-                    </div>
-                    <p class="circle-label">Python /<br>Bash</p>
-                </div>
-
-                <div class="circle-item">
-                    <div class="circle-wrap">
-                        <svg width="120" height="120">
-                            <circle cx="60" cy="60" r="54" class="circle-bg"></circle>
-                            <circle cx="60" cy="60" r="54" class="circle-progress" style="stroke-dashoffset: calc(339 - (339 * 75) / 100);"></circle>
-                        </svg>
-                        <span class="circle-number">75%</span>
-                    </div>
-                    <p class="circle-label">Go /<br>Java /<br>PHP</p>
-                </div>
-
-                <div class="circle-item">
-                    <div class="circle-wrap">
-                        <svg width="120" height="120">
-                            <circle cx="60" cy="60" r="54" class="circle-bg"></circle>
-                            <circle cx="60" cy="60" r="54" class="circle-progress" style="stroke-dashoffset: calc(339 - (339 * 75) / 100);"></circle>
-                        </svg>
-                        <span class="circle-number">75%</span>
-                    </div>
-                    <p class="circle-label">HTML / CSS<br>/ JavaScript</p>
-                </div>
-
-                <div class="circle-item">
-                    <div class="circle-wrap">
-                        <svg width="120" height="120">
-                            <circle cx="60" cy="60" r="54" class="circle-bg"></circle>
-                            <circle cx="60" cy="60" r="54" class="circle-progress" style="stroke-dashoffset: calc(339 - (339 * 80) / 100);"></circle>
-                        </svg>
-                        <span class="circle-number">80%</span>
-                    </div>
-                    <p class="circle-label">MySQL /<br>PostgreSQL</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Section Connaissances / Expertises -->
-    <section id="connaissances" class="section-connaissances">
-        <div class="container">
-            <h2 class="titre-section">Connaissances / Expertises</h2>
-
-            <div class="row">
-                <div class="col-6">
-                    <ul class="liste-expertises">
-                        <li>
-                            <i class="fas fa-shield-alt"></i>
-                            <span>Cybersécurité : Nmap, Wireshark, Metasploit, WireGuard, PKI / OpenSSL, MITRE ATT&amp;CK, Hack The Box</span>
-                        </li>
-                        <li>
-                            <i class="fas fa-network-wired"></i>
-                            <span>Réseaux : DNS, DHCP, LAN/WAN, BIND9, HAProxy, pfSense</span>
-                        </li>
-                        <li>
-                            <i class="fab fa-linux"></i>
-                            <span>Administration Linux (Ubuntu, Kali, Fedora)</span>
-                        </li>
-                        <li>
-                            <i class="fab fa-windows"></i>
-                            <span>Windows Server, Active Directory, gestion des utilisateurs et des droits d'accès</span>
-                        </li>
-                    </ul>
-                </div>
-
-                <div class="col-6">
-                    <ul class="liste-expertises">
-                        <li>
-                            <i class="fas fa-bug"></i>
-                            <span>Virtualisation et simulation réseau : VMware, Cisco Packet Tracer</span>
-                        </li>
-                        <li>
-                            <i class="fas fa-database"></i>
-                            <span>Supervision et monitoring : Zabbix</span>
-                        </li>
-                        <li>
-                            <i class="fas fa-code"></i>
-                            <span>Scripting : Bash (en cours), PowerShell (en cours)</span>
-                        </li>
-                        <li>
-                            <i class="fas fa-certificate"></i>
-                            <span>Certifications : Gestion des cybermenaces — Cisco ; Microsoft Excel 2016</span>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Section Intérêts -->
-    <section id="interets" class="section-interets">
-        <div class="container">
-            <h2 class="titre-section">Centres d'Intérêts</h2>
-
-            <div class="row">
-                <div class="col-6">
-                    <div class="interet-card">
-                        <div class="interet-icon"><i class="fas fa-shield-alt"></i></div>
-                        <h3>CTF</h3>
-                        <p>Résoudre des CTF et apprendre de nouvelles techniques de sécurité est mon passe-temps préféré.</p>
-                    </div>
-                </div>
-
-                <div class="col-6">
-                    <div class="interet-card">
-                        <div class="interet-icon"><i class="fas fa-book"></i></div>
-                        <h3>Lecture</h3>
-                        <p>La lecture me permet d'élargir mes connaissances et de nourrir ma curiosité intellectuelle.</p>
-                    </div>
-                </div>
-
-                <div class="col-6">
-                    <div class="interet-card">
-                        <div class="interet-icon"><i class="fas fa-headphones"></i></div>
-                        <h3>Musique</h3>
-                        <p>Vous me trouverez tout le temps en train d'écouter de la musique pour rester concentré en codant.</p>
-                    </div>
-                </div>
-
-                <div class="col-6">
-                    <div class="interet-card">
-                        <div class="interet-icon"><i class="fas fa-futbol"></i></div>
-                        <h3>Football</h3>
-                        <p>Le football est mon sport préféré, et je joue régulièrement avec mes amis.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-</div>
+</section>

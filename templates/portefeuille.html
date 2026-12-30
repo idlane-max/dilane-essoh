@@ -1,801 +1,791 @@
-<div class="portfolio-container">
-    <div class="portfolio-header">
-        <h1 class="section-title"><span class="accent">Mon</span> Portefeuille</h1>
-        <p class="section-subtitle">Voici une sélection de mes projets récents. Chaque projet représente un défi que
-            j'ai relevé et une opportunité d'apprendre.</p>
+<!-- Portfolio technique : 19 projets. Chaque détail est un <dialog id="projet-xxx"> ouvert par
+     l'adresse #technique/portfolio/xxx (scripts/portefeuille.js). Le résumé, les technologies et les
+     liens du détail sont copiés depuis la carte du projet : ne les écrire qu'une fois. -->
+<section class="rf-page-intro">
+    <p class="rf-eyebrow">Portfolio technique</p>
+    <h1>Mes projets</h1>
+    <p>19 projets : six mis en avant, puis tous les autres, à filtrer par domaine.</p>
+</section>
+
+<section class="rf-section" aria-labelledby="projets-avant">
+    <h2 id="projets-avant">Projets mis en avant</h2>
+    <ol class="rf-featured">
+            <li class="rf-featured-project" data-project="nexus360">
+                <h3 id="titre-nexus360">Administration et sécurisation d’un Active Directory (Nexus360)</h3>
+                <p class="rf-project-meta">Projet individuel · Projet académique, réalisé en laboratoire</p>
+                <p class="rf-project-text">Administration et sécurisation d’un Active Directory dans un laboratoire VMware sous Windows Server 2025.</p>
+                <ul class="rf-tags" aria-label="Technologies">
+                    <li>VMware</li>
+                    <li>Windows Server 2025</li>
+                    <li>Active Directory</li>
+                    <li>PowerShell</li>
+                    <li>GPO</li>
+                    <li>PingCastle</li>
+                </ul>
+                <div class="rf-project-links">
+                    <a class="rf-text-button" id="lien-nexus360" href="#technique/portfolio/nexus360" aria-labelledby="lien-nexus360 titre-nexus360"><span>Voir les détails</span> <svg class="rf-icon" aria-hidden="true"><use href="./assets/icons.svg#arrow-right"></use></svg></a>
+                </div>
+            </li>
+            <li class="rf-featured-project" data-project="bastion-ssh">
+                <h3 id="titre-bastion-ssh">Infrastructure Bastion SSH Multi-Services</h3>
+                <p class="rf-project-meta">Projet individuel · Projet académique, réalisé en laboratoire</p>
+                <p class="rf-project-text">Déploiement d'une infrastructure sécurisée complète : bastion SSH, DHCP, DNS, FTP, load balancer et WordPress en haute disponibilité.</p>
+                <ul class="rf-tags" aria-label="Technologies">
+                    <li>SSH</li>
+                    <li>nftables</li>
+                    <li>BIND9</li>
+                    <li>HAProxy</li>
+                    <li>vsftpd</li>
+                    <li>WordPress</li>
+                    <li>Cowrie</li>
+                </ul>
+                <div class="rf-project-links">
+                    <a class="rf-text-button" id="lien-bastion-ssh" href="#technique/portfolio/bastion-ssh" aria-labelledby="lien-bastion-ssh titre-bastion-ssh"><span>Voir les détails</span> <svg class="rf-icon" aria-hidden="true"><use href="./assets/icons.svg#arrow-right"></use></svg></a>
+                </div>
+            </li>
+            <li class="rf-featured-project" data-project="pare-feu-vpn">
+                <h3 id="titre-pare-feu-vpn">Pare-feu et VPN</h3>
+                <p class="rf-project-meta">Projet individuel · Projet académique, réalisé en laboratoire</p>
+                <p class="rf-project-text">Mise en place d’un firewall avancé et d’un tunnel VPN sécurisé pour protéger l’accès au réseau de l'entreprise.</p>
+                <ul class="rf-tags" aria-label="Technologies">
+                    <li>nftables</li>
+                    <li>WireGuard</li>
+                    <li>Linux</li>
+                </ul>
+                <div class="rf-project-links">
+                    <a class="rf-text-button" id="lien-pare-feu-vpn" href="#technique/portfolio/pare-feu-vpn" aria-labelledby="lien-pare-feu-vpn titre-pare-feu-vpn"><span>Voir les détails</span> <svg class="rf-icon" aria-hidden="true"><use href="./assets/icons.svg#arrow-right"></use></svg></a>
+                </div>
+            </li>
+            <li class="rf-featured-project" data-project="test-intrusion">
+                <h3 id="titre-test-intrusion">Test d'Intrusion Éthique</h3>
+                <p class="rf-project-meta">Projet individuel · Projet académique, réalisé en laboratoire</p>
+                <p class="rf-project-text">Simulation d'une attaque complète sur une VM vulnérable : reconnaissance, scan, exploitation et post-exploitation via Metasploit.</p>
+                <ul class="rf-tags" aria-label="Technologies">
+                    <li>nmap</li>
+                    <li>Metasploit</li>
+                    <li>Kali Linux</li>
+                    <li>Metasploitable</li>
+                </ul>
+                <div class="rf-project-links">
+                    <a class="rf-text-button" id="lien-test-intrusion" href="#technique/portfolio/test-intrusion" aria-labelledby="lien-test-intrusion titre-test-intrusion"><span>Voir les détails</span> <svg class="rf-icon" aria-hidden="true"><use href="./assets/icons.svg#arrow-right"></use></svg></a>
+                </div>
+            </li>
+            <li class="rf-featured-project" data-project="windows-server">
+                <h3 id="titre-windows-server">Administration Systèmes Windows Server</h3>
+                <p class="rf-project-text">Administration d’une infrastructure Windows Server avec déploiement d’Active Directory, structuration des utilisateurs et groupes, gestion des stratégies de groupe et services réseau.</p>
+                <ul class="rf-tags" aria-label="Technologies">
+                    <li>Windows Server</li>
+                    <li>AD DS</li>
+                    <li>GPO</li>
+                    <li>DNS/DHCP</li>
+                    <li>RAID 5</li>
+                </ul>
+                <div class="rf-project-links">
+                    <a class="rf-text-button" id="lien-windows-server" href="#technique/portfolio/windows-server" aria-labelledby="lien-windows-server titre-windows-server"><span>Voir les détails</span> <svg class="rf-icon" aria-hidden="true"><use href="./assets/icons.svg#arrow-right"></use></svg></a>
+                </div>
+            </li>
+            <li class="rf-featured-project" data-project="cryptographie-pki">
+                <h3 id="titre-cryptographie-pki">Cryptographie et PKI : AES et certificats X.509</h3>
+                <p class="rf-project-text">Échange sécurisé de données via clé symétrique AES partagée et manipulation de certificats X509 avec création d'une AC.</p>
+                <ul class="rf-tags" aria-label="Technologies">
+                    <li>OpenSSL</li>
+                    <li>AES-128-CBC</li>
+                    <li>Certificats X509</li>
+                    <li>PBKDF2</li>
+                </ul>
+                <div class="rf-project-links">
+                    <a class="rf-text-button" id="lien-cryptographie-pki" href="#technique/portfolio/cryptographie-pki" aria-labelledby="lien-cryptographie-pki titre-cryptographie-pki"><span>Voir les détails</span> <svg class="rf-icon" aria-hidden="true"><use href="./assets/icons.svg#arrow-right"></use></svg></a>
+                </div>
+            </li>
+    </ol>
+</section>
+
+<section class="rf-section" aria-labelledby="projets-autres" data-filterable>
+    <h2 id="projets-autres">Autres projets</h2>
+    <!-- Le nombre de projets par filtre est calculé par scripts/portefeuille.js. -->
+    <div class="rf-filters" role="group" aria-label="Filtrer les projets">
+        <button type="button" data-filter="all" aria-pressed="true">Tous</button>
+        <button type="button" data-filter="cybersecurity" aria-pressed="false">Cybersécurité</button>
+        <button type="button" data-filter="systems-network" aria-pressed="false">Admin Système Réseau</button>
+        <button type="button" data-filter="dev" aria-pressed="false">Dev</button>
     </div>
+    <ul class="rf-card-grid rf-projects">
+            <li class="rf-card" data-category="dev">
+                <h3>Site web — France Design Week 2026</h3>
+                <p class="rf-project-text"><strong>Paris Ynov Campus, Nanterre — juin à juillet 2026.</strong> Stage réalisé dans le cadre de la France Design Week 2026, en collaboration à la conception et au développement du site de l'événement. Missions : conception UX/UI, développement front-end, intégration d'une timeline dynamique, mise en ligne et validation du site.</p>
+                <ul class="rf-tags" aria-label="Technologies">
+                    <li>Stage — Développeur Web Fullstack, UX/UI &amp; Data</li>
+                </ul>
+                <div class="rf-project-links">
+                    <a class="rf-text-button" href="https://milo-fdw-2026.fr/" target="_blank" rel="noopener noreferrer" data-external><span>Visiter le site</span> <svg class="rf-icon" aria-hidden="true"><use href="./assets/icons.svg#arrow-up-right"></use></svg></a>
+                </div>
+            </li>
+            <li class="rf-card" data-category="cybersecurity" data-project="architecture-reseau">
+                <h3 id="titre-architecture-reseau">Architecture &amp; Sécurité Réseau</h3>
+                <p class="rf-project-text">Projet de conception et sécurisation d'une infrastructure réseau d'entreprise, incluant routage, VLANs, ACLs, et services avancés.</p>
+                <ul class="rf-tags" aria-label="Technologies">
+                    <li>Cisco IOS</li>
+                    <li>IPv4/IPv6</li>
+                    <li>VLANs</li>
+                    <li>ACLs</li>
+                    <li>Routage</li>
+                </ul>
+                <div class="rf-project-links">
+                    <a class="rf-text-button" id="lien-architecture-reseau" href="#technique/portfolio/architecture-reseau" aria-labelledby="lien-architecture-reseau titre-architecture-reseau"><span>Voir les détails</span> <svg class="rf-icon" aria-hidden="true"><use href="./assets/icons.svg#arrow-right"></use></svg></a>
+                </div>
+            </li>
+            <li class="rf-card" data-category="dev" data-project="site-ecommerce-php">
+                <h3 id="titre-site-ecommerce-php">Site E-Commerce PHP</h3>
+                <p class="rf-project-text">Site de gestion de produits avec interface d'administration. Conception d’une application e-commerce modulaire avec logique métier avancée.</p>
+                <ul class="rf-tags" aria-label="Technologies">
+                    <li>PHP</li>
+                    <li>MVC</li>
+                    <li>MySQL</li>
+                    <li>PDO</li>
+                </ul>
+                <div class="rf-project-links">
+                    <a class="rf-text-button" id="lien-site-ecommerce-php" href="#technique/portfolio/site-ecommerce-php" aria-labelledby="lien-site-ecommerce-php titre-site-ecommerce-php"><span>Voir les détails</span> <svg class="rf-icon" aria-hidden="true"><use href="./assets/icons.svg#arrow-right"></use></svg></a>
+                    <a class="rf-text-button" href="https://github.com/idlane-max/e-commerce-projet-PHP_B2" target="_blank" rel="noopener noreferrer" data-external><span>Code</span> <svg class="rf-icon" aria-hidden="true"><use href="./assets/icons.svg#arrow-up-right"></use></svg></a>
+                </div>
+            </li>
+            <li class="rf-card" data-category="dev" data-project="anisearch">
+                <h3 id="titre-anisearch">AniSearch — Site anime interactif</h3>
+                <p class="rf-project-text">Site web interactif pour afficher et gérer des informations sur des animés, avec une interface utilisateur moderne. Création d’une interface dynamique en JS.</p>
+                <ul class="rf-tags" aria-label="Technologies">
+                    <li>JavaScript</li>
+                    <li>HTML</li>
+                    <li>CSS</li>
+                    <li>API</li>
+                </ul>
+                <div class="rf-project-links">
+                    <a class="rf-text-button" id="lien-anisearch" href="#technique/portfolio/anisearch" aria-labelledby="lien-anisearch titre-anisearch"><span>Voir les détails</span> <svg class="rf-icon" aria-hidden="true"><use href="./assets/icons.svg#arrow-right"></use></svg></a>
+                    <a class="rf-text-button" href="https://idlane-max.github.io/anisearch-project/" target="_blank" rel="noopener noreferrer" data-external><span>Visiter</span> <svg class="rf-icon" aria-hidden="true"><use href="./assets/icons.svg#arrow-up-right"></use></svg></a>
+                </div>
+            </li>
+            <li class="rf-card" data-category="dev" data-project="api-rick-morty">
+                <h3 id="titre-api-rick-morty">API Rick &amp; Morty</h3>
+                <p class="rf-project-text">Site dynamique consommant une API REST avec mise en cache et interface responsive. Optimisation des performances.</p>
+                <ul class="rf-tags" aria-label="Technologies">
+                    <li>Go</li>
+                    <li>API REST</li>
+                    <li>Cache</li>
+                    <li>Responsive</li>
+                </ul>
+                <div class="rf-project-links">
+                    <a class="rf-text-button" id="lien-api-rick-morty" href="#technique/portfolio/api-rick-morty" aria-labelledby="lien-api-rick-morty titre-api-rick-morty"><span>Voir les détails</span> <svg class="rf-icon" aria-hidden="true"><use href="./assets/icons.svg#arrow-right"></use></svg></a>
+                </div>
+            </li>
+            <li class="rf-card" data-category="dev" data-project="base-de-donnees">
+                <h3 id="titre-base-de-donnees">Conception Base de Données</h3>
+                <p class="rf-project-text">Développement d’un système complet de gestion avec modélisation Merise et requêtes SQL avancées.</p>
+                <ul class="rf-tags" aria-label="Technologies">
+                    <li>PostgreSQL</li>
+                    <li>Merise</li>
+                    <li>Triggers</li>
+                </ul>
+                <div class="rf-project-links">
+                    <a class="rf-text-button" id="lien-base-de-donnees" href="#technique/portfolio/base-de-donnees" aria-labelledby="lien-base-de-donnees titre-base-de-donnees"><span>Voir les détails</span> <svg class="rf-icon" aria-hidden="true"><use href="./assets/icons.svg#arrow-right"></use></svg></a>
+                    <a class="rf-text-button" href="https://github.com/idlane-max/ciara-mobility-sql" target="_blank" rel="noopener noreferrer" data-external><span>Code</span> <svg class="rf-icon" aria-hidden="true"><use href="./assets/icons.svg#arrow-up-right"></use></svg></a>
+                </div>
+            </li>
+            <li class="rf-card" data-category="dev" data-project="ohmychat">
+                <h3 id="titre-ohmychat">OhMyChat — Forum social en Go</h3>
+                <p class="rf-project-text">Application de forum avec comptes utilisateurs, publications et interactions. Le backend Go structure la logique métier et s'appuie sur MySQL pour conserver les données.</p>
+                <ul class="rf-tags" aria-label="Technologies">
+                    <li>Go</li>
+                    <li>MySQL</li>
+                    <li>bcrypt</li>
+                </ul>
+                <div class="rf-project-links">
+                    <a class="rf-text-button" id="lien-ohmychat" href="#technique/portfolio/ohmychat" aria-labelledby="lien-ohmychat titre-ohmychat"><span>Voir les détails</span> <svg class="rf-icon" aria-hidden="true"><use href="./assets/icons.svg#arrow-right"></use></svg></a>
+                </div>
+            </li>
+            <li class="rf-card" data-category="dev" data-project="bot-discord">
+                <h3 id="titre-bot-discord">Bot Discord &amp; Algorithmique</h3>
+                <p class="rf-project-text">Conception d’un bot interactif intégrant des structures de données avancées créées manuellement et persistance des données.</p>
+                <ul class="rf-tags" aria-label="Technologies">
+                    <li>Python</li>
+                    <li>Discord API</li>
+                    <li>JSON</li>
+                    <li>Arbres</li>
+                </ul>
+                <div class="rf-project-links">
+                    <a class="rf-text-button" id="lien-bot-discord" href="#technique/portfolio/bot-discord" aria-labelledby="lien-bot-discord titre-bot-discord"><span>Voir les détails</span> <svg class="rf-icon" aria-hidden="true"><use href="./assets/icons.svg#arrow-right"></use></svg></a>
+                    <a class="rf-text-button" href="https://github.com/idlane-max/Projet-Python-Bot-Discord/tree/master" target="_blank" rel="noopener noreferrer" data-external><span>Code</span> <svg class="rf-icon" aria-hidden="true"><use href="./assets/icons.svg#arrow-up-right"></use></svg></a>
+                </div>
+            </li>
+            <li class="rf-card" data-category="systems-network" data-project="administration-linux">
+                <h3 id="titre-administration-linux">Administration Linux</h3>
+                <p class="rf-project-text">Mise en place d’une architecture web haute disponibilité avec load balancing et gestion stricte des utilisateurs.</p>
+                <ul class="rf-tags" aria-label="Technologies">
+                    <li>Linux</li>
+                    <li>Apache</li>
+                    <li>HAProxy</li>
+                    <li>Permissions</li>
+                </ul>
+                <div class="rf-project-links">
+                    <a class="rf-text-button" id="lien-administration-linux" href="#technique/portfolio/administration-linux" aria-labelledby="lien-administration-linux titre-administration-linux"><span>Voir les détails</span> <svg class="rf-icon" aria-hidden="true"><use href="./assets/icons.svg#arrow-right"></use></svg></a>
+                </div>
+            </li>
+            <li class="rf-card" data-category="systems-network" data-project="reseau-cisco">
+                <h3 id="titre-reseau-cisco">Réseau Cisco</h3>
+                <p class="rf-project-text">Conception d’un réseau d’entreprise segmenté avec routage et sécurisation des communications.</p>
+                <ul class="rf-tags" aria-label="Technologies">
+                    <li>Cisco</li>
+                    <li>VLAN</li>
+                    <li>OSPF</li>
+                    <li>Packet Tracer</li>
+                </ul>
+                <div class="rf-project-links">
+                    <a class="rf-text-button" id="lien-reseau-cisco" href="#technique/portfolio/reseau-cisco" aria-labelledby="lien-reseau-cisco titre-reseau-cisco"><span>Voir les détails</span> <svg class="rf-icon" aria-hidden="true"><use href="./assets/icons.svg#arrow-right"></use></svg></a>
+                </div>
+            </li>
+            <li class="rf-card" data-category="systems-network" data-project="dns-apache">
+                <h3 id="titre-dns-apache">DNS + Apache</h3>
+                <p class="rf-project-text">Mise en place d’un serveur DNS et d’un serveur web accessible via nom de domaine.</p>
+                <ul class="rf-tags" aria-label="Technologies">
+                    <li>Bind9</li>
+                    <li>Apache2</li>
+                    <li>Linux</li>
+                </ul>
+                <div class="rf-project-links">
+                    <a class="rf-text-button" id="lien-dns-apache" href="#technique/portfolio/dns-apache" aria-labelledby="lien-dns-apache titre-dns-apache"><span>Voir les détails</span> <svg class="rf-icon" aria-hidden="true"><use href="./assets/icons.svg#arrow-right"></use></svg></a>
+                </div>
+            </li>
+            <li class="rf-card" data-category="systems-network" data-project="serveur-dhcp">
+                <h3 id="titre-serveur-dhcp">Serveur DHCP</h3>
+                <p class="rf-project-text">Mise en place d’un serveur DHCP pour attribution automatique d’adresses IP sur le réseau.</p>
+                <ul class="rf-tags" aria-label="Technologies">
+                    <li>DHCP</li>
+                    <li>Linux</li>
+                    <li>Réseau</li>
+                </ul>
+                <div class="rf-project-links">
+                    <a class="rf-text-button" id="lien-serveur-dhcp" href="#technique/portfolio/serveur-dhcp" aria-labelledby="lien-serveur-dhcp titre-serveur-dhcp"><span>Voir les détails</span> <svg class="rf-icon" aria-hidden="true"><use href="./assets/icons.svg#arrow-right"></use></svg></a>
+                </div>
+            </li>
+            <li class="rf-card" data-category="cybersecurity" data-project="cryptographie-asymetrique">
+                <h3 id="titre-cryptographie-asymetrique">Cryptographie Asymétrique</h3>
+                <p class="rf-project-text">Chiffrement/déchiffrement RSA, génération de paires de clés et signatures électroniques entre utilisateurs Alice et Bob.</p>
+                <ul class="rf-tags" aria-label="Technologies">
+                    <li>OpenSSL</li>
+                    <li>RSA</li>
+                    <li>SHA-256</li>
+                    <li>Signature Numérique</li>
+                </ul>
+                <div class="rf-project-links">
+                    <a class="rf-text-button" id="lien-cryptographie-asymetrique" href="#technique/portfolio/cryptographie-asymetrique" aria-labelledby="lien-cryptographie-asymetrique titre-cryptographie-asymetrique"><span>Voir les détails</span> <svg class="rf-icon" aria-hidden="true"><use href="./assets/icons.svg#arrow-right"></use></svg></a>
+                </div>
+            </li>
+    </ul>
+</section>
 
-    <div class="project-filters" role="group" aria-label="Filtrer les projets">
-        <button class="project-filter active" type="button" data-filter="all" aria-pressed="true">Tous</button>
-        <button class="project-filter" type="button" data-filter="cybersecurity" aria-pressed="false">Cybersécurité</button>
-        <button class="project-filter" type="button" data-filter="systems-network" aria-pressed="false">Admin Système Réseau</button>
-        <button class="project-filter" type="button" data-filter="dev" aria-pressed="false">Dev</button>
-        <button class="project-filter" type="button" data-filter="other" aria-pressed="false">Autre</button>
-    </div>
-
-    <div class="projects-grid">
-
-        <div class="project-card" data-category="dev">
-            <div class="card-icon-wrapper">
-                <i class="fas fa-palette"></i>
-            </div>
-            <div class="project-content">
-                <div class="project-header">
-                    <h3>Site web — France Design Week 2026</h3>
-                    <p class="tech-stack">Stage — Développeur Web Fullstack, UX/UI &amp; Data</p>
-                </div>
-                <p class="project-description">
-                    <strong>Paris Ynov Campus, Nanterre — juin à juillet 2026.</strong>
-                    Stage réalisé dans le cadre de la France Design Week 2026, en collaboration à la conception
-                    et au développement du site de l'événement. Missions : conception UX/UI, développement
-                    front-end, intégration d'une timeline dynamique, mise en ligne et validation du site.
-                </p>
-                <div class="project-links-container">
-                    <a href="https://milo-fdw-2026.fr/" target="_blank" rel="noopener noreferrer" class="btn-external">
-                        <i class="fas fa-external-link-alt"></i> Visiter le site
-                    </a>
-                </div>
-            </div>
-        </div>
-
-        <div class="project-card" data-category="systems-network">
-            <div class="card-icon-wrapper">
-                <i class="fab fa-windows"></i>
-            </div>
-            <div class="project-content">
-                <div class="project-header">
-                    <h3>Administration Systèmes Windows Server</h3>
-                    <p class="tech-stack">Windows Server | AD DS | GPO | DNS/DHCP | RAID 5</p>
-                </div>
-                <p class="project-description">
-                    Administration d’une infrastructure Windows Server avec déploiement d’Active Directory,
-                    structuration des utilisateurs et groupes, gestion des stratégies de groupe et services réseau.
-                </p>
-                <div class="project-links-container">
-                    <button class="btn-details" data-modal="modal-cyber">
-                        <i class="fas fa-info-circle"></i> Voir les détails
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <div class="project-card" data-category="cybersecurity">
-            <div class="card-icon-wrapper">
-                <i class="fas fa-network-wired"></i>
-            </div>
-            <div class="project-content">
-                <div class="project-header">
-                    <h3>Architecture & Sécurité Réseau</h3>
-                    <p class="tech-stack">Cisco IOS | IPv4/IPv6 | VLANs | ACLs | Routage</p>
-                </div>
-                <p class="project-description">
-                    Projet de conception et sécurisation d'une infrastructure réseau d'entreprise, incluant routage,
-                    VLANs, ACLs, et services avancés.
-                </p>
-                <div class="project-links-container">
-                    <button class="btn-details" data-modal="modal-expert-cisco">
-                        <i class="fas fa-info-circle"></i> Voir les détails
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <div class="project-card" data-category="dev">
-            <div class="card-icon-wrapper">
-                <i class="fas fa-shopping-cart"></i>
-            </div>
-            <div class="project-content">
-                <div class="project-header">
-                    <h3>Site E-Commerce PHP</h3>
-                    <p class="tech-stack">PHP | MVC | MySQL | PDO</p>
-                </div>
-                <p class="project-description">
-                    Site de gestion de produits avec interface d'administration. Conception d’une application e-commerce
-                    modulaire avec logique métier avancée.
-                </p>
-                <div class="project-links-container">
-                    <button class="btn-details" data-modal="modal-discount">
-                        <i class="fas fa-info-circle"></i> Voir les détails
-                    </button>
-                    <a href="https://github.com/idlane-max/e-commerce-projet-PHP_B2" target="_blank"
-                        class="btn-external">
-                        <i class="fab fa-github"></i> Code
-                    </a>
-                </div>
-            </div>
-        </div>
-
-        <div class="project-card" data-category="dev">
-            <div class="card-icon-wrapper">
-                <i class="fas fa-film"></i>
-            </div>
-            <div class="project-content">
-                <div class="project-header">
-                    <h3>AniSearch — Site anime interactif</h3>
-                    <p class="tech-stack">JavaScript | HTML | CSS | API</p>
-                </div>
-                <p class="project-description">
-                    Site web interactif pour afficher et gérer des informations sur des animés, avec une interface
-                    utilisateur moderne. Création d’une interface dynamique en JS.
-                </p>
-                <div class="project-links-container">
-                    <button class="btn-details" data-modal="modal-anime">
-                        <i class="fas fa-info-circle"></i> Voir les détails
-                    </button>
-                    <a href="https://idlane-max.github.io/anisearch-project/" target="_blank" class="btn-external">
-                        <i class="fas fa-external-link-alt"></i> Visiter
-                    </a>
-                </div>
-            </div>
-        </div>
-
-        <div class="project-card" data-category="dev">
-            <div class="card-icon-wrapper">
-                <i class="fas fa-globe"></i>
-            </div>
-            <div class="project-content">
-                <div class="project-header">
-                    <h3>API Rick & Morty</h3>
-                    <p class="tech-stack">Go | API REST | Cache | Responsive</p>
-                </div>
-                <p class="project-description">
-                    Site dynamique consommant une API REST avec mise en cache et interface responsive. Optimisation des
-                    performances.
-                </p>
-                <div class="project-links-container">
-                    <button class="btn-details" data-modal="modal-rick">
-                        <i class="fas fa-info-circle"></i> Voir les détails
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <div class="project-card" data-category="cybersecurity">
-            <div class="card-icon-wrapper">
-                <i class="fas fa-shield-alt"></i>
-            </div>
-            <div class="project-content">
-                <div class="project-header">
-                    <h3>Firewall & VPN</h3>
-                    <p class="tech-stack">nftables | WireGuard | Linux</p>
-                </div>
-                <p class="project-description">
-                    Mise en place d’un firewall avancé et d’un tunnel VPN sécurisé pour protéger l’accès au réseau de
-                    l'entreprise.
-                </p>
-                <div class="project-links-container">
-                    <button class="btn-details" data-modal="modal-firewall">
-                        <i class="fas fa-info-circle"></i> Voir les détails
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <div class="project-card" data-category="dev">
-            <div class="card-icon-wrapper">
-                <i class="fas fa-database"></i>
-            </div>
-            <div class="project-content">
-                <div class="project-header">
-                    <h3>Conception Base de Données</h3>
-                    <p class="tech-stack">PostgreSQL | Merise | Triggers</p>
-                </div>
-                <p class="project-description">
-                    Développement d’un système complet de gestion avec modélisation Merise et requêtes SQL avancées.
-                </p>
-                <div class="project-links-container">
-                    <button class="btn-details" data-modal="modal-sql">
-                        <i class="fas fa-info-circle"></i> Voir les détails
-                    </button>
-                    <a href="https://github.com/idlane-max/ciara-mobility-sql" target="_blank" class="btn-external">
-                        <i class="fab fa-github"></i> Code
-                    </a>
-                </div>
-            </div>
-        </div>
-
-        <div class="project-card" data-category="dev">
-            <div class="card-icon-wrapper">
-                <i class="fas fa-comments"></i>
-            </div>
-            <div class="project-content">
-                <div class="project-header">
-                    <h3>OhMyChat — Forum social en Go</h3>
-                    <p class="tech-stack">Go | MySQL | bcrypt</p>
-                </div>
-                <p class="project-description">
-                    Application de forum avec comptes utilisateurs, publications et interactions. Le backend Go
-                    structure la logique métier et s'appuie sur MySQL pour conserver les données.
-                </p>
-                <div class="project-links-container">
-                    <button class="btn-details" data-modal="modal-forum">
-                        <i class="fas fa-info-circle"></i> Voir les détails
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <div class="project-card" data-category="dev">
-            <div class="card-icon-wrapper">
-                <i class="fab fa-discord"></i>
-            </div>
-            <div class="project-content">
-                <div class="project-header">
-                    <h3>Bot Discord & Algorithmique</h3>
-                    <p class="tech-stack">Python | Discord API | JSON | Arbres</p>
-                </div>
-                <p class="project-description">
-                    Conception d’un bot interactif intégrant des structures de données avancées créées manuellement et
-                    persistance des données.
-                </p>
-                <div class="project-links-container">
-                    <button class="btn-details" data-modal="modal-discord">
-                        <i class="fas fa-info-circle"></i> Voir les détails
-                    </button>
-                    <a href="https://github.com/idlane-max/Projet-Python-Bot-Discord/tree/master" target="_blank"
-                        class="btn-external">
-                        <i class="fab fa-github"></i> Code
-                    </a>
-                </div>
-            </div>
-        </div>
-
-        <div class="project-card" data-category="systems-network">
-            <div class="card-icon-wrapper">
-                <i class="fab fa-linux"></i>
-            </div>
-            <div class="project-content">
-                <div class="project-header">
-                    <h3>Administration Linux</h3>
-                    <p class="tech-stack">Linux | Apache | HAProxy | Permissions</p>
-                </div>
-                <p class="project-description">
-                    Mise en place d’une architecture web haute disponibilité avec load balancing et gestion stricte des
-                    utilisateurs.
-                </p>
-                <div class="project-links-container">
-                    <button class="btn-details" data-modal="modal-linux">
-                        <i class="fas fa-info-circle"></i> Voir les détails
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <div class="project-card" data-category="systems-network">
-            <div class="card-icon-wrapper">
-                <i class="fas fa-ethernet"></i>
-            </div>
-            <div class="project-content">
-                <div class="project-header">
-                    <h3>Réseau Cisco</h3>
-                    <p class="tech-stack">Cisco | VLAN | OSPF | Packet Tracer</p>
-                </div>
-                <p class="project-description">
-                    Conception d’un réseau d’entreprise segmenté avec routage et sécurisation des communications.
-                </p>
-                <div class="project-links-container">
-                    <button class="btn-details" data-modal="modal-cisco">
-                        <i class="fas fa-info-circle"></i> Voir les détails
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <div class="project-card" data-category="systems-network">
-            <div class="card-icon-wrapper">
-                <i class="fas fa-server"></i>
-            </div>
-            <div class="project-content">
-                <div class="project-header">
-                    <h3>DNS + Apache</h3>
-                    <p class="tech-stack">Bind9 | Apache2 | Linux</p>
-                </div>
-                <p class="project-description">
-                    Mise en place d’un serveur DNS et d’un serveur web accessible via nom de domaine.
-                </p>
-                <div class="project-links-container">
-                    <button class="btn-details" data-modal="modal-dns">
-                        <i class="fas fa-info-circle"></i> Voir les détails
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <div class="project-card" data-category="systems-network">
-            <div class="card-icon-wrapper">
-                <i class="fas fa-network-wired"></i>
-            </div>
-            <div class="project-content">
-                <div class="project-header">
-                    <h3>Serveur DHCP</h3>
-                    <p class="tech-stack">DHCP | Linux | Réseau</p>
-                </div>
-                <p class="project-description">
-                    Mise en place d’un serveur DHCP pour attribution automatique d’adresses IP sur le réseau.
-                </p>
-                <div class="project-links-container">
-                    <button class="btn-details" data-modal="modal-dhcp">
-                        <i class="fas fa-info-circle"></i> Voir les détails
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <div class="project-card" data-category="cybersecurity">
-            <div class="card-icon-wrapper">
-                <i class="fas fa-user-secret"></i>
-            </div>
-            <div class="project-content">
-                <div class="project-header">
-                    <h3>Test d'Intrusion Éthique</h3>
-                    <p class="tech-stack">nmap | Metasploit | Kali Linux | Metasploitable</p>
-                </div>
-                <p class="project-description">
-                    Simulation d'une attaque complète sur une VM vulnérable : reconnaissance, scan, exploitation et post-exploitation via Metasploit.
-                </p>
-                <div class="project-links-container">
-                    <button class="btn-details" data-modal="modal-intrusion">
-                        <i class="fas fa-info-circle"></i> Voir les détails
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <div class="project-card" data-category="cybersecurity">
-            <div class="card-icon-wrapper">
-                <i class="fas fa-key"></i>
-            </div>
-            <div class="project-content">
-                <div class="project-header">
-                    <h3>Cryptographie Asymétrique</h3>
-                    <p class="tech-stack">OpenSSL | RSA | SHA-256 | Signature Numérique</p>
-                </div>
-                <p class="project-description">
-                    Chiffrement/déchiffrement RSA, génération de paires de clés et signatures électroniques entre utilisateurs Alice et Bob.
-                </p>
-                <div class="project-links-container">
-                    <button class="btn-details" data-modal="modal-crypto-asym">
-                        <i class="fas fa-info-circle"></i> Voir les détails
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <div class="project-card" data-category="cybersecurity">
-            <div class="card-icon-wrapper">
-                <i class="fas fa-lock"></i>
-            </div>
-            <div class="project-content">
-                <div class="project-header">
-                    <h3>Cryptographie Symétrique & X509</h3>
-                    <p class="tech-stack">OpenSSL | AES-128-CBC | Certificats X509 | PBKDF2</p>
-                </div>
-                <p class="project-description">
-                    Échange sécurisé de données via clé symétrique AES partagée et manipulation de certificats X509 avec création d'une AC.
-                </p>
-                <div class="project-links-container">
-                    <button class="btn-details" data-modal="modal-crypto-sym">
-                        <i class="fas fa-info-circle"></i> Voir les détails
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <div class="project-card" data-category="cybersecurity">
-            <div class="card-icon-wrapper">
-                <i class="fas fa-sitemap"></i>
-            </div>
-            <div class="project-content">
-                <div class="project-header">
-                    <h3>Infrastructure Bastion SSH Multi-Services</h3>
-                    <p class="tech-stack">SSH | nftables | BIND9 | HAProxy | vsftpd | WordPress | Cowrie</p>
-                </div>
-                <p class="project-description">
-                    Déploiement d'une infrastructure sécurisée complète : bastion SSH, DHCP, DNS, FTP, load balancer et WordPress en haute disponibilité.
-                </p>
-                <div class="project-links-container">
-                    <button class="btn-details" data-modal="modal-bastion">
-                        <i class="fas fa-info-circle"></i> Voir les détails
-                    </button>
-                </div>
-            </div>
-        </div>
-
-    </div>
-</div>
-
-<div id="modal-cyber" class="modal-overlay">
-    <div class="modal-content">
-        <button class="close-btn" type="button" aria-label="Fermer la boîte de dialogue">&times;</button>
-        <h2 class="modal-title">Administration Systèmes Windows Server</h2>
-        <div class="modal-body">
-            <h4 class="cyber-subtitle">Services d'annuaire & gouvernance</h4>
-            <ul class="modal-list">
-                <li><strong>Active Directory (AD DS) :</strong> Déploiement de contrôleurs de domaine, gestion des utilisateurs,
-                    des groupes et organisation en unités organisationnelles (OU).</li>
-                <li><strong>Stratégies de groupe (GPO) :</strong> Mise en place de règles de sécurité et de restrictions pour
-                    standardiser et durcir les postes clients.</li>
-                <li><strong>Services d'infrastructure :</strong> Configuration de DHCP pour l’attribution automatique des IP
-                    et de DNS pour la résolution des noms locaux.</li>
+<dialog class="rf-dialog" id="projet-nexus360" aria-labelledby="projet-nexus360-titre">
+    <div class="rf-dialog-inner">
+        <button class="rf-dialog-close" type="button" aria-label="Fermer la boîte de dialogue"><svg class="rf-icon" aria-hidden="true"><use href="./assets/icons.svg#x"></use></svg></button>
+        <h2 id="projet-nexus360-titre">Administration et sécurisation d’un Active Directory (Nexus360)</h2>
+        <div class="rf-dialog-body">
+            <h3>Contexte</h3>
+            <div data-overview></div>
+            <h3>Architecture</h3>
+            <ul>
+                <li>Trois machines : contrôleur de domaine, serveur de fichiers et poste Windows 11.</li>
+                <li>Adressage IP, DNS, jonction au domaine et snapshots.</li>
             </ul>
-            <h4 class="cyber-subtitle">Stockage, disponibilité & virtualisation</h4>
-            <ul class="modal-list">
-                <li><strong>Sécurisation des données (RAID 5) :</strong> Mise en place d’un stockage tolérant aux pannes pour
-                    garantir l’intégrité et la continuité de service.</li>
+            <h3>Mise en œuvre</h3>
+            <ul>
+                <li>OU, utilisateurs et groupes selon le modèle AGDLP.</li>
+                <li>Délégation de l’administration des postes au support.</li>
+                <li>Partages SMB et droits NTFS.</li>
+                <li>Création d’objets automatisée en PowerShell.</li>
+            </ul>
+            <h3>Sécurité</h3>
+            <ul>
+                <li>Tiering (Tier 0/1/2), comptes d’administration séparés et restrictions de connexion par tiers.</li>
+                <li>Durcissement par GPO : mots de passe et verrouillage.</li>
+                <li>AppLocker.</li>
+                <li>Script d’audit PowerShell rejouable : comptes privilégiés, adminCount, délégations, Kerberoasting.</li>
+                <li>Audit PingCastle.</li>
+                <li>Protected Users, AS-REP roasting.</li>
+            </ul>
+            <h3>Résultat</h3>
+            <ul>
+                <li>Partages SMB et droits NTFS validés par 24 tests d’accès conformes.</li>
+                <li>Vérification par gpresult et les journaux d’événements.</li>
+            </ul>
+        </div>
+    </div>
+</dialog>
+
+<dialog class="rf-dialog" id="projet-bastion-ssh" aria-labelledby="projet-bastion-ssh-titre">
+    <div class="rf-dialog-inner">
+        <button class="rf-dialog-close" type="button" aria-label="Fermer la boîte de dialogue"><svg class="rf-icon" aria-hidden="true"><use href="./assets/icons.svg#x"></use></svg></button>
+        <h2 id="projet-bastion-ssh-titre">Infrastructure Bastion SSH Multi-Services</h2>
+        <div class="rf-dialog-body">
+            <h3>Contexte</h3>
+            <div data-overview></div>
+            <h3>Architecture</h3>
+            <ul>
+                <li>Conception d'une architecture sécurisée avec bastion SSH comme point d'entrée unique.</li>
+                <li><strong>Segmentation réseau :</strong> Réseau interne isolé (192.168.10.0/24) non routable depuis l'extérieur, avec 7 VMs Debian 12.</li>
+            </ul>
+            <figure class="rf-diagram">
+                <svg viewBox="0 0 320 528" role="img" aria-label="Schéma de l’infrastructure bastion SSH" aria-describedby="schema-bastion">
+                    <defs><marker id="schema-fleche" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 8 4 0 8z"/></marker></defs>
+                    <rect class="rf-node" x="90" y="2" width="140" height="36" rx="3"/>
+                    <text class="rf-node-name" x="160" y="25">Extérieur (WAN)</text>
+                    <path class="rf-link" d="M160 38V78" marker-end="url(#schema-fleche)"/>
+                    <text class="rf-link-label" x="172" y="63">SSH par clé</text>
+                    <rect class="rf-node rf-node--key" x="40" y="80" width="240" height="62" rx="3"/>
+                    <text class="rf-node-name" x="160" y="107">Bastion SSH</text>
+                    <text x="160" y="125">nftables · NAT · Fail2ban</text>
+                    <path class="rf-link" d="M160 142V190" marker-end="url(#schema-fleche)"/>
+                    <text class="rf-link-label" x="172" y="163">ProxyJump</text>
+                    <rect class="rf-zone" x="2" y="192" width="316" height="334" rx="3"/>
+                    <text class="rf-node-name" x="160" y="216">Réseau interne isolé</text><text x="160" y="235">192.168.10.0/24 · 7 VM Debian 12</text>
+                    <rect class="rf-node" x="14" y="250" width="92" height="36" rx="3"/>
+                    <text class="rf-node-name" x="60" y="273">DHCP</text>
+                    <rect class="rf-node" x="114" y="250" width="92" height="36" rx="3"/>
+                    <text class="rf-node-name" x="160" y="273">DNS</text>
+                    <rect class="rf-node" x="214" y="250" width="92" height="36" rx="3"/>
+                    <text class="rf-node-name" x="260" y="273">FTPS</text>
+                    <rect class="rf-node" x="50" y="306" width="220" height="48" rx="3"/>
+                    <text class="rf-node-name" x="160" y="326">HAProxy</text>
+                    <text x="160" y="344">Répartition de charge</text>
+                    <path class="rf-link" d="M100 354V384" marker-end="url(#schema-fleche)"/>
+                    <path class="rf-link" d="M220 354V384" marker-end="url(#schema-fleche)"/>
+                    <rect class="rf-node" x="14" y="386" width="140" height="48" rx="3"/>
+                    <text class="rf-node-name" x="84" y="406">Serveur web 1</text>
+                    <text x="84" y="424">WordPress</text>
+                    <rect class="rf-node" x="166" y="386" width="140" height="48" rx="3"/>
+                    <text class="rf-node-name" x="236" y="406">Serveur web 2</text>
+                    <text x="236" y="424">WordPress</text>
+                    <path class="rf-link" d="M100 434V464" marker-end="url(#schema-fleche)"/>
+                    <path class="rf-link" d="M220 434V464" marker-end="url(#schema-fleche)"/>
+                    <rect class="rf-node" x="50" y="466" width="220" height="40" rx="3"/>
+                    <text class="rf-node-name" x="160" y="491">Base de données partagée</text>
+                </svg>
+                <figcaption id="schema-bastion">Depuis l’extérieur, la connexion SSH par clé arrive sur le bastion, seul point d’entrée. Le bastion filtre avec nftables et relaie la connexion (ProxyJump) vers le réseau interne isolé 192.168.10.0/24. Ce réseau contient les services DHCP, DNS et FTPS, ainsi que HAProxy, qui répartit la charge entre deux serveurs web WordPress reliés à une base de données partagée.</figcaption>
+            </figure>
+            <h3>Mise en œuvre</h3>
+            <ul>
+                <li><strong>DHCP (isc-dhcp-server) :</strong> Plage dynamique, réservations MAC, passerelle et DNS injectés aux clients.</li>
+                <li><strong>DNS (BIND9) :</strong> Zones directe/inverse pour techsecure.local, CNAME load balancer, forwarding vers 8.8.8.8.</li>
+                <li><strong>FTP sécurisé (vsftpd/FTPS) :</strong> TLS/SSL, utilisateurs virtuels PAM, chroot, quotas disque et journalisation.</li>
+                <li><strong>Stack LAMP x2 + WordPress :</strong> Deux serveurs web synchronisés (rsync/NFS), base de données partagée.</li>
+                <li><strong>Load Balancer (HAProxy) :</strong> Round-Robin avec sticky sessions, health checks HTTP, terminaison SSL, failover automatique.</li>
+            </ul>
+            <h3>Sécurité</h3>
+            <ul>
+                <li><strong>Bastion SSH :</strong> Double interface WAN/LAN, authentification par clé uniquement, ProxyJump, nftables (DROP par défaut), NAT et Fail2ban.</li>
+                <li><strong>Honeypot Cowrie (bonus) :</strong> Leurre SSH/Telnet pour collecter et analyser les tentatives d'intrusion.</li>
+            </ul>
+            <h3>Résultat</h3>
+            <ul>
+                <li>Les serveurs internes ne sont pas joignables directement depuis l’extérieur. Le site repose sur deux serveurs web : si l’un s’arrête, l’autre prend le relais automatiquement.</li>
+            </ul>
+        </div>
+    </div>
+</dialog>
+
+<dialog class="rf-dialog" id="projet-pare-feu-vpn" aria-labelledby="projet-pare-feu-vpn-titre">
+    <div class="rf-dialog-inner">
+        <button class="rf-dialog-close" type="button" aria-label="Fermer la boîte de dialogue"><svg class="rf-icon" aria-hidden="true"><use href="./assets/icons.svg#x"></use></svg></button>
+        <h2 id="projet-pare-feu-vpn-titre">Pare-feu et VPN</h2>
+        <div class="rf-dialog-body">
+            <h3>Contexte</h3>
+            <div data-overview></div>
+            <h3>Mise en œuvre</h3>
+            <ul>
+                <li>VPN WireGuard : Génération clés, tunnel sécurisé, communication client/serveur.</li>
+                <li>Configuration d'un pare-feu Linux avec nftables.</li>
+            </ul>
+            <h3>Sécurité</h3>
+            <ul>
+                <li>Configuration nftables : Politique restrictive (deny all) et filtrage des ports.</li>
+                <li>SSH uniquement via VPN, NAT et routage.</li>
+                <li>Tests d’intrusion.</li>
+            </ul>
+            <h3>Résultat</h3>
+            <ul>
+                <li>L’administration à distance (SSH) n’est possible qu’en passant par le VPN.</li>
+            </ul>
+        </div>
+    </div>
+</dialog>
+
+<dialog class="rf-dialog" id="projet-test-intrusion" aria-labelledby="projet-test-intrusion-titre">
+    <div class="rf-dialog-inner">
+        <button class="rf-dialog-close" type="button" aria-label="Fermer la boîte de dialogue"><svg class="rf-icon" aria-hidden="true"><use href="./assets/icons.svg#x"></use></svg></button>
+        <h2 id="projet-test-intrusion-titre">Test d'Intrusion Éthique</h2>
+        <div class="rf-dialog-body">
+            <h3>Contexte</h3>
+            <div data-overview></div>
+            <h3>Mise en œuvre</h3>
+            <ul>
+                <li><strong>Détermination du préfixe réseau :</strong> Identification du réseau cible avant tout scan (étape de reconnaissance).</li>
+                <li><strong>nmap :</strong> Scan du réseau pour localiser la VM Metasploitable, identification des services et versions en cours d'exécution.</li>
+                <li><strong>Types de scans :</strong> Comparaison scan TCP SYN, scan complet et mode furtif pour réduire la détection.</li>
+                <li><strong>Vulnérabilité FTP :</strong> Recherche et exploitation manuelle d'une faille du service FTP pour obtenir un accès root.</li>
+                <li><strong>Analyse de vulnérabilités :</strong> Utilisation de Nessus / OpenVAS / nmap pour identifier plusieurs vecteurs d'attaque.</li>
+                <li><strong>Metasploit Framework :</strong> Automatisation de l'exploitation (Bash, SSL) et post-exploitation sur la VM cible.</li>
+            </ul>
+            <h3>Sécurité</h3>
+            <ul>
+                <li>Exploitation contrôlée de failles dans un environnement de laboratoire isolé.</li>
+                <li>Sensibilisation aux enjeux légaux (article 323-1 du Code pénal) et éthiques du hacking.</li>
+            </ul>
+            <h3>Résultat</h3>
+            <ul>
+                <li>Accès administrateur obtenu sur la machine cible.</li>
+                <li>Formalisation des étapes : Reconnaissance → Scan → Exploitation → Post-exploitation → Rapport.</li>
+            </ul>
+        </div>
+    </div>
+</dialog>
+
+<dialog class="rf-dialog" id="projet-windows-server" aria-labelledby="projet-windows-server-titre">
+    <div class="rf-dialog-inner">
+        <button class="rf-dialog-close" type="button" aria-label="Fermer la boîte de dialogue"><svg class="rf-icon" aria-hidden="true"><use href="./assets/icons.svg#x"></use></svg></button>
+        <h2 id="projet-windows-server-titre">Administration Systèmes Windows Server</h2>
+        <div class="rf-dialog-body">
+            <h3>Contexte</h3>
+            <div data-overview></div>
+            <h3>Architecture</h3>
+            <ul>
+                <li><strong>Active Directory (AD DS) :</strong> Déploiement de contrôleurs de domaine, gestion des utilisateurs, des groupes et organisation en unités organisationnelles (OU).</li>
+                <li><strong>Virtualisation :</strong> Installation et interconnexion de machines virtuelles dans un environnement isolé pour les tests d’infrastructure.</li>
+            </ul>
+            <h3>Mise en œuvre</h3>
+            <ul>
+                <li><strong>Services d'infrastructure :</strong> Configuration de DHCP pour l’attribution automatique des IP et de DNS pour la résolution des noms locaux.</li>
+                <li><strong>Sécurisation des données (RAID 5) :</strong> Mise en place d’un stockage tolérant aux pannes pour garantir l’intégrité et la continuité de service.</li>
                 <li><strong>Partages réseau :</strong> Administration de partages sécurisés avec gestion des permissions NTFS.</li>
-                <li><strong>Virtualisation :</strong> Installation et interconnexion de machines virtuelles dans un environnement
-                    isolé pour les tests d’infrastructure.</li>
             </ul>
-            <h4 class="cyber-subtitle">Sécurisation & supervision</h4>
-            <ul class="modal-list">
+            <h3>Sécurité</h3>
+            <ul>
+                <li><strong>Stratégies de groupe (GPO) :</strong> Mise en place de règles de sécurité et de restrictions pour standardiser et durcir les postes clients.</li>
                 <li><strong>Confidentialité :</strong> Gestion des accès et des droits utilisateurs pour limiter les usages non autorisés.</li>
                 <li><strong>Intégrité :</strong> Protection des données par redondance et contrôle des accès aux ressources.</li>
                 <li><strong>Disponibilité :</strong> Surveillance de l’infrastructure et préparation à la reprise en cas d’incident.</li>
             </ul>
         </div>
     </div>
-</div>
+</dialog>
 
-<div id="modal-expert-cisco" class="modal-overlay">
-    <div class="modal-content">
-        <button class="close-btn" type="button" aria-label="Fermer la boîte de dialogue">&times;</button>
-        <h2 class="modal-title">Architecture Réseau & Sécurité Avancée (Cisco)</h2>
-        <div class="modal-body">
-            <h4>Infrastructure & Segmentation</h4>
-            <ul class="modal-list">
+<dialog class="rf-dialog" id="projet-cryptographie-pki" aria-labelledby="projet-cryptographie-pki-titre">
+    <div class="rf-dialog-inner">
+        <button class="rf-dialog-close" type="button" aria-label="Fermer la boîte de dialogue"><svg class="rf-icon" aria-hidden="true"><use href="./assets/icons.svg#x"></use></svg></button>
+        <h2 id="projet-cryptographie-pki-titre">Cryptographie et PKI : AES et certificats X.509</h2>
+        <div class="rf-dialog-body">
+            <h3>Contexte</h3>
+            <div data-overview></div>
+            <h3>Mise en œuvre</h3>
+            <ul>
+                <li><strong>Clé SymKey :</strong> Génération d'une clé symétrique aléatoire et chiffrement RSA avec la clé publique d'Alice.</li>
+                <li><strong>Chiffrement AES-128-CBC :</strong> Chiffrement/déchiffrement des données volumineuses avec PBKDF2 et sel aléatoire.</li>
+                <li>Récupération et analyse du certificat SSL de www.lcl.fr : émetteur, date de validité, numéro de série, clé publique.</li>
+                <li><strong>AC auto-signée :</strong> Génération d'une paire de clés 4096 bits et d'un certificat CACertificate.crt.</li>
+            </ul>
+            <h3>Sécurité</h3>
+            <ul>
+                <li>Génération de signatures numériques pour Alice et Bob en une seule commande (<code>openssl dgst -sha256 -sign</code>).</li>
+                <li>Vérification croisée des signatures pour garantir authenticité et non-répudiation des deux parties.</li>
+            </ul>
+            <h3>Résultat</h3>
+            <ul>
+                <li><strong>Certificat serveur :</strong> Création de ServerRequest.csr signé par l'AC et vérification avec <code>openssl verify</code>.</li>
+            </ul>
+        </div>
+    </div>
+</dialog>
+
+<dialog class="rf-dialog" id="projet-architecture-reseau" aria-labelledby="projet-architecture-reseau-titre">
+    <div class="rf-dialog-inner">
+        <button class="rf-dialog-close" type="button" aria-label="Fermer la boîte de dialogue"><svg class="rf-icon" aria-hidden="true"><use href="./assets/icons.svg#x"></use></svg></button>
+        <h2 id="projet-architecture-reseau-titre">Architecture Réseau &amp; Sécurité Avancée (Cisco)</h2>
+        <div class="rf-dialog-body">
+            <h3>Présentation</h3>
+            <div data-overview></div>
+            <h3>Infrastructure &amp; Segmentation</h3>
+            <ul>
                 <li>Création VLANs et plan d’adressage IP structuré.</li>
                 <li>Déploiement postes et imprimantes.</li>
             </ul>
-            <h4>Routage & Protocoles</h4>
-            <ul class="modal-list">
+            <h3>Routage &amp; Protocoles</h3>
+            <ul>
                 <li>Routage inter-VLAN (dot1Q), mise en place VTP, vérification ARP, DHCP, DNS.</li>
             </ul>
-            <h4>Sécurité Réseau & WLAN</h4>
-            <ul class="modal-list">
+            <h3>Sécurité Réseau &amp; WLAN</h3>
+            <ul>
                 <li>Port Security, mots de passe chiffrés, désactivation ports inutilisés.</li>
                 <li>Configuration Wi-Fi WPA2 et connexion sécurisée utilisateurs.</li>
             </ul>
         </div>
     </div>
-</div>
+</dialog>
 
-<div id="modal-forum" class="modal-overlay">
-    <div class="modal-content">
-        <button class="close-btn" type="button" aria-label="Fermer la boîte de dialogue">&times;</button>
-        <h2 class="modal-title">OhMyChat — Backend de forum social en Go</h2>
-        <div class="modal-body">
-            <p>Le projet organise les fonctionnalités d'un forum autour d'un backend Go, d'une base MySQL et de sessions utilisateur. Les publications, commentaires et réactions sont rattachés aux comptes afin de conserver des échanges cohérents.</p>
-            <h4>Architecture & Logique Métier</h4>
-            <ul class="modal-list">
-                <li>Backend structuré en Go avec gestion des routes et logique métier.</li>
-                <li>Implémentation d’un système de posts, commentaires et likes.</li>
-                <li>Gestion des sessions utilisateurs et authentification.</li>
-            </ul>
-            <h4>Sécurisation des Flux</h4>
-            <ul class="modal-list">
-                <li>Hachage des mots de passe (bcrypt).</li>
-                <li>Protection contre injections SQL et validation des entrées utilisateur.</li>
-            </ul>
-            <h4>Gestion des Données</h4>
-            <ul class="modal-list">
-                <li>Base MySQL relationnelle avec gestion des relations utilisateurs/posts/interactions.</li>
-                <li>Optimisation des requêtes.</li>
-            </ul>
-        </div>
-    </div>
-</div>
-
-<div id="modal-discount" class="modal-overlay">
-    <div class="modal-content">
-        <button class="close-btn" type="button" aria-label="Fermer la boîte de dialogue">&times;</button>
-        <h2 class="modal-title">Développement Web Backend & Architecture (PHP)</h2>
-        <div class="modal-body">
-            <h4>Architecture & Logique Métier</h4>
-            <ul class="modal-list">
+<dialog class="rf-dialog" id="projet-site-ecommerce-php" aria-labelledby="projet-site-ecommerce-php-titre">
+    <div class="rf-dialog-inner">
+        <button class="rf-dialog-close" type="button" aria-label="Fermer la boîte de dialogue"><svg class="rf-icon" aria-hidden="true"><use href="./assets/icons.svg#x"></use></svg></button>
+        <h2 id="projet-site-ecommerce-php-titre">Développement Web Backend &amp; Architecture (PHP)</h2>
+        <div class="rf-dialog-body">
+            <h3>Présentation</h3>
+            <div data-overview></div>
+            <h3>Architecture &amp; Logique Métier</h3>
+            <ul>
                 <li>Architecture MVC stricte (Models / Views / Controllers).</li>
                 <li>Système de gestion produits et commandes avec logique de calcul dynamique des prix.</li>
             </ul>
-            <h4>Sécurisation des Flux</h4>
-            <ul class="modal-list">
+            <h3>Sécurisation des Flux</h3>
+            <ul>
                 <li>Protection XSS et injections SQL (PDO).</li>
                 <li>Validation stricte des inputs et gestion sécurisée des sessions.</li>
             </ul>
-            <h4>Gestion des Données</h4>
-            <ul class="modal-list">
+            <h3>Gestion des Données</h3>
+            <ul>
                 <li>Base MySQL relationnelle avec CRUD complet sur produits et utilisateurs.</li>
                 <li>Organisation modulaire du code.</li>
             </ul>
         </div>
     </div>
-</div>
+</dialog>
 
-<div id="modal-anime" class="modal-overlay">
-    <div class="modal-content">
-        <button class="close-btn" type="button" aria-label="Fermer la boîte de dialogue">&times;</button>
-        <h2 class="modal-title">AniSearch — Site anime interactif</h2>
-        <div class="modal-body">
+<dialog class="rf-dialog" id="projet-anisearch" aria-labelledby="projet-anisearch-titre">
+    <div class="rf-dialog-inner">
+        <button class="rf-dialog-close" type="button" aria-label="Fermer la boîte de dialogue"><svg class="rf-icon" aria-hidden="true"><use href="./assets/icons.svg#x"></use></svg></button>
+        <h2 id="projet-anisearch-titre">AniSearch — Site anime interactif</h2>
+        <div class="rf-dialog-body">
+            <h3>Présentation</h3>
+            <div data-overview></div>
             <p>AniSearch est une interface web côté client qui s'appuie sur une API pour charger et présenter des informations sur les animés. Le JavaScript relie les réponses de l'API au DOM afin d'actualiser le contenu sans recharger toute la page.</p>
-            <h4>Interface & UX</h4>
-            <ul class="modal-list">
+            <h3>Interface &amp; UX</h3>
+            <ul>
                 <li>Interface dynamique en JavaScript avec affichage interactif des contenus.</li>
                 <li>Navigation fluide orientée utilisateur.</li>
             </ul>
-            <h4>Gestion des Données</h4>
-            <ul class="modal-list">
+            <h3>Gestion des Données</h3>
+            <ul>
                 <li>Manipulation du DOM et chargement dynamique des informations.</li>
                 <li>Structuration des données via API.</li>
             </ul>
-            <h4>Optimisation</h4>
-            <ul class="modal-list">
+            <h3>Optimisation</h3>
+            <ul>
                 <li>Code modulaire et amélioration des performances côté client.</li>
             </ul>
         </div>
     </div>
-</div>
+</dialog>
 
-<div id="modal-rick" class="modal-overlay">
-    <div class="modal-content">
-        <button class="close-btn" type="button" aria-label="Fermer la boîte de dialogue">&times;</button>
-        <h2 class="modal-title">Intégration API & Backend Dynamique</h2>
-        <div class="modal-body">
-            <h4>Consommation API</h4>
-            <ul class="modal-list">
+<dialog class="rf-dialog" id="projet-api-rick-morty" aria-labelledby="projet-api-rick-morty-titre">
+    <div class="rf-dialog-inner">
+        <button class="rf-dialog-close" type="button" aria-label="Fermer la boîte de dialogue"><svg class="rf-icon" aria-hidden="true"><use href="./assets/icons.svg#x"></use></svg></button>
+        <h2 id="projet-api-rick-morty-titre">Intégration API &amp; Backend Dynamique</h2>
+        <div class="rf-dialog-body">
+            <h3>Présentation</h3>
+            <div data-overview></div>
+            <h3>Consommation API</h3>
+            <ul>
                 <li>Appels API REST, parsing JSON et gestion des erreurs.</li>
             </ul>
-            <h4>Optimisation & Cache</h4>
-            <ul class="modal-list">
+            <h3>Optimisation &amp; Cache</h3>
+            <ul>
                 <li>Mise en cache des données pour la réduction des appels API.</li>
                 <li>Amélioration globale des performances.</li>
             </ul>
-            <h4>Interface</h4>
-            <ul class="modal-list">
+            <h3>Interface</h3>
+            <ul>
                 <li>Affichage dynamique des personnages avec Responsive design.</li>
             </ul>
         </div>
     </div>
-</div>
+</dialog>
 
-<div id="modal-firewall" class="modal-overlay">
-    <div class="modal-content">
-        <button class="close-btn" type="button" aria-label="Fermer la boîte de dialogue">&times;</button>
-        <h2 class="modal-title">Cybersécurité & Réseau Sécurisé</h2>
-        <div class="modal-body">
-            <h4>Firewall & VPN</h4>
-            <ul class="modal-list">
-                <li>Configuration nftables : Politique restrictive (deny all) et filtrage des ports.</li>
-                <li>VPN WireGuard : Génération clés, tunnel sécurisé, communication client/serveur.</li>
-            </ul>
-            <h4>Sécurisation Avancée</h4>
-            <ul class="modal-list">
-                <li>SSH uniquement via VPN, NAT et routage.</li>
-                <li>Tests d’intrusion.</li>
-            </ul>
-        </div>
-    </div>
-</div>
-
-<div id="modal-sql" class="modal-overlay">
-    <div class="modal-content">
-        <button class="close-btn" type="button" aria-label="Fermer la boîte de dialogue">&times;</button>
-        <h2 class="modal-title">Data Engineering & Modélisation (SQL)</h2>
-        <div class="modal-body">
-            <h4>Modélisation & Base de Données</h4>
-            <ul class="modal-list">
+<dialog class="rf-dialog" id="projet-base-de-donnees" aria-labelledby="projet-base-de-donnees-titre">
+    <div class="rf-dialog-inner">
+        <button class="rf-dialog-close" type="button" aria-label="Fermer la boîte de dialogue"><svg class="rf-icon" aria-hidden="true"><use href="./assets/icons.svg#x"></use></svg></button>
+        <h2 id="projet-base-de-donnees-titre">Data Engineering &amp; Modélisation (SQL)</h2>
+        <div class="rf-dialog-body">
+            <h3>Présentation</h3>
+            <div data-overview></div>
+            <h3>Modélisation &amp; Base de Données</h3>
+            <ul>
                 <li>MCD / MLD (Merise), schéma relationnel complet et gestion des entités métier.</li>
                 <li>PostgreSQL : Contraintes d’intégrité et structuration optimisée.</li>
             </ul>
-            <h4>SQL Avancé</h4>
-            <ul class="modal-list">
+            <h3>SQL Avancé</h3>
+            <ul>
                 <li>JOIN, agrégations, sous-requêtes.</li>
                 <li>Vues, triggers et fonctions SQL.</li>
             </ul>
-            <h4>Collaboration & Versioning</h4>
-            <ul class="modal-list">
+            <h3>Collaboration &amp; Versioning</h3>
+            <ul>
                 <li>Utilisation de GitHub et rédaction de documentation professionnelle.</li>
             </ul>
         </div>
     </div>
-</div>
+</dialog>
 
-<div id="modal-discord" class="modal-overlay">
-    <div class="modal-content">
-        <button class="close-btn" type="button" aria-label="Fermer la boîte de dialogue">&times;</button>
-        <h2 class="modal-title">Développement Bot Discord & Logique Algorithmique (Python)</h2>
-        <div class="modal-body">
-            <h4>Architecture & Logique Métier</h4>
-            <ul class="modal-list">
+<dialog class="rf-dialog" id="projet-ohmychat" aria-labelledby="projet-ohmychat-titre">
+    <div class="rf-dialog-inner">
+        <button class="rf-dialog-close" type="button" aria-label="Fermer la boîte de dialogue"><svg class="rf-icon" aria-hidden="true"><use href="./assets/icons.svg#x"></use></svg></button>
+        <h2 id="projet-ohmychat-titre">OhMyChat — Backend de forum social en Go</h2>
+        <div class="rf-dialog-body">
+            <h3>Présentation</h3>
+            <div data-overview></div>
+            <p>Le projet organise les fonctionnalités d'un forum autour d'un backend Go, d'une base MySQL et de sessions utilisateur. Les publications, commentaires et réactions sont rattachés aux comptes afin de conserver des échanges cohérents.</p>
+            <h3>Architecture &amp; Logique Métier</h3>
+            <ul>
+                <li>Backend structuré en Go avec gestion des routes et logique métier.</li>
+                <li>Implémentation d’un système de posts, commentaires et likes.</li>
+                <li>Gestion des sessions utilisateurs et authentification.</li>
+            </ul>
+            <h3>Sécurisation des Flux</h3>
+            <ul>
+                <li>Hachage des mots de passe (bcrypt).</li>
+                <li>Protection contre injections SQL et validation des entrées utilisateur.</li>
+            </ul>
+            <h3>Gestion des Données</h3>
+            <ul>
+                <li>Base MySQL relationnelle avec gestion des relations utilisateurs/posts/interactions.</li>
+                <li>Optimisation des requêtes.</li>
+            </ul>
+        </div>
+    </div>
+</dialog>
+
+<dialog class="rf-dialog" id="projet-bot-discord" aria-labelledby="projet-bot-discord-titre">
+    <div class="rf-dialog-inner">
+        <button class="rf-dialog-close" type="button" aria-label="Fermer la boîte de dialogue"><svg class="rf-icon" aria-hidden="true"><use href="./assets/icons.svg#x"></use></svg></button>
+        <h2 id="projet-bot-discord-titre">Développement Bot Discord &amp; Logique Algorithmique (Python)</h2>
+        <div class="rf-dialog-body">
+            <h3>Présentation</h3>
+            <div data-overview></div>
+            <h3>Architecture &amp; Logique Métier</h3>
+            <ul>
                 <li>Développement d’un bot Discord avec gestion des commandes utilisateurs.</li>
                 <li>Implémentation d’un système conversationnel basé sur un arbre (logique de décision).</li>
             </ul>
-            <h4>Structures de Données (Algorithmique)</h4>
-            <ul class="modal-list">
+            <h3>Structures de Données (Algorithmique)</h3>
+            <ul>
                 <li>Implémentation manuelle de structures : Liste chaînée / pile / file pour l’historique.</li>
                 <li>Arbre pour gérer les dialogues et parcours d’arbre.</li>
             </ul>
-            <h4>Persistance des Données</h4>
-            <ul class="modal-list">
+            <h3>Persistance des Données</h3>
+            <ul>
                 <li>Sauvegarde des données à l’arrêt du bot (JSON / TXT).</li>
                 <li>Restauration des structures au redémarrage.</li>
             </ul>
         </div>
     </div>
-</div>
+</dialog>
 
-<div id="modal-linux" class="modal-overlay">
-    <div class="modal-content">
-        <button class="close-btn" type="button" aria-label="Fermer la boîte de dialogue">&times;</button>
-        <h2 class="modal-title">Administration Linux & Infrastructure</h2>
-        <div class="modal-body">
-            <h4>Système & Utilisateurs</h4>
-            <ul class="modal-list">
+<dialog class="rf-dialog" id="projet-administration-linux" aria-labelledby="projet-administration-linux-titre">
+    <div class="rf-dialog-inner">
+        <button class="rf-dialog-close" type="button" aria-label="Fermer la boîte de dialogue"><svg class="rf-icon" aria-hidden="true"><use href="./assets/icons.svg#x"></use></svg></button>
+        <h2 id="projet-administration-linux-titre">Administration Linux &amp; Infrastructure</h2>
+        <div class="rf-dialog-body">
+            <h3>Présentation</h3>
+            <div data-overview></div>
+            <h3>Système &amp; Utilisateurs</h3>
+            <ul>
                 <li>Gestion utilisateurs/groupes, permissions avancées, sécurité système.</li>
             </ul>
-            <h4>Serveurs Web & Load Balancing</h4>
-            <ul class="modal-list">
+            <h3>Serveurs Web &amp; Load Balancing</h3>
+            <ul>
                 <li>Apache sur plusieurs machines avec pages personnalisées.</li>
                 <li>Mise en place de HAProxy pour la répartition de charge et la haute disponibilité.</li>
             </ul>
         </div>
     </div>
-</div>
+</dialog>
 
-<div id="modal-cisco" class="modal-overlay">
-    <div class="modal-content">
-        <button class="close-btn" type="button" aria-label="Fermer la boîte de dialogue">&times;</button>
-        <h2 class="modal-title">Administration Réseau & Infrastructure Cisco</h2>
-        <div class="modal-body">
-            <h4>Architecture Réseau</h4>
-            <ul class="modal-list">
+<dialog class="rf-dialog" id="projet-reseau-cisco" aria-labelledby="projet-reseau-cisco-titre">
+    <div class="rf-dialog-inner">
+        <button class="rf-dialog-close" type="button" aria-label="Fermer la boîte de dialogue"><svg class="rf-icon" aria-hidden="true"><use href="./assets/icons.svg#x"></use></svg></button>
+        <h2 id="projet-reseau-cisco-titre">Administration Réseau &amp; Infrastructure Cisco</h2>
+        <div class="rf-dialog-body">
+            <h3>Présentation</h3>
+            <div data-overview></div>
+            <h3>Architecture Réseau</h3>
+            <ul>
                 <li>Conception LAN/WAN avec segmentation VLAN (Technique, RH, Finance…).</li>
                 <li>Plan d’adressage IP structuré.</li>
             </ul>
-            <h4>Routage & Communication</h4>
-            <ul class="modal-list">
+            <h3>Routage &amp; Communication</h3>
+            <ul>
                 <li>Routage inter-VLAN (router-on-a-stick) et mise en place OSPF.</li>
                 <li>Tests de connectivité avancés.</li>
             </ul>
-            <h4>Sécurité Réseau</h4>
-            <ul class="modal-list">
+            <h3>Sécurité Réseau</h3>
+            <ul>
                 <li>Configuration Port Security et désactivation des ports inutilisés.</li>
                 <li>Mots de passe sécurisés.</li>
             </ul>
         </div>
     </div>
-</div>
+</dialog>
 
-<div id="modal-dns" class="modal-overlay">
-    <div class="modal-content">
-        <button class="close-btn" type="button" aria-label="Fermer la boîte de dialogue">&times;</button>
-        <h2 class="modal-title">Administration Système & Réseau</h2>
-        <div class="modal-body">
-            <h4>Serveur DNS & Web</h4>
-            <ul class="modal-list">
+<dialog class="rf-dialog" id="projet-dns-apache" aria-labelledby="projet-dns-apache-titre">
+    <div class="rf-dialog-inner">
+        <button class="rf-dialog-close" type="button" aria-label="Fermer la boîte de dialogue"><svg class="rf-icon" aria-hidden="true"><use href="./assets/icons.svg#x"></use></svg></button>
+        <h2 id="projet-dns-apache-titre">Administration Système &amp; Réseau</h2>
+        <div class="rf-dialog-body">
+            <h3>Présentation</h3>
+            <div data-overview></div>
+            <h3>Serveur DNS &amp; Web</h3>
+            <ul>
                 <li>Configuration Bind9, création zone DNS, résolution de noms.</li>
                 <li>Installation Apache2, création site HTML/CSS, liaison DNS → Web.</li>
             </ul>
-            <h4>Tests & Validation</h4>
-            <ul class="modal-list">
+            <h3>Tests &amp; Validation</h3>
+            <ul>
                 <li>nslookup / ping et vérification globale de l'accessibilité.</li>
             </ul>
         </div>
     </div>
-</div>
+</dialog>
 
-<div id="modal-dhcp" class="modal-overlay">
-    <div class="modal-content">
-        <button class="close-btn" type="button" aria-label="Fermer la boîte de dialogue">&times;</button>
-        <h2 class="modal-title">Gestion Réseau & Automatisation</h2>
-        <div class="modal-body">
-            <h4>Configuration DHCP & Réseau</h4>
-            <ul class="modal-list">
+<dialog class="rf-dialog" id="projet-serveur-dhcp" aria-labelledby="projet-serveur-dhcp-titre">
+    <div class="rf-dialog-inner">
+        <button class="rf-dialog-close" type="button" aria-label="Fermer la boîte de dialogue"><svg class="rf-icon" aria-hidden="true"><use href="./assets/icons.svg#x"></use></svg></button>
+        <h2 id="projet-serveur-dhcp-titre">Gestion Réseau &amp; Automatisation</h2>
+        <div class="rf-dialog-body">
+            <h3>Présentation</h3>
+            <div data-overview></div>
+            <h3>Configuration DHCP &amp; Réseau</h3>
+            <ul>
                 <li>Configuration isc-dhcp-server avec plages IP dynamiques et options réseau.</li>
                 <li>Configuration client DHCP et tests connectivité.</li>
             </ul>
         </div>
     </div>
-</div>
+</dialog>
 
-<div id="modal-intrusion" class="modal-overlay">
-    <div class="modal-content">
-        <button class="close-btn" type="button" aria-label="Fermer la boîte de dialogue">&times;</button>
-        <h2 class="modal-title">Test d'Intrusion & Hacking Éthique</h2>
-        <div class="modal-body">
-            <h4 class="cyber-subtitle">Reconnaissance & Scanning</h4>
-            <ul class="modal-list">
-                <li><strong>Détermination du préfixe réseau :</strong> Identification du réseau cible avant tout scan (étape de reconnaissance).</li>
-                <li><strong>nmap :</strong> Scan du réseau pour localiser la VM Metasploitable, identification des services et versions en cours d'exécution.</li>
-                <li><strong>Types de scans :</strong> Comparaison scan TCP SYN, scan complet et mode furtif pour réduire la détection.</li>
-            </ul>
-            <h4 class="cyber-subtitle">Exploitation des Vulnérabilités</h4>
-            <ul class="modal-list">
-                <li><strong>Vulnérabilité FTP :</strong> Recherche et exploitation manuelle d'une faille du service FTP pour obtenir un accès root.</li>
-                <li><strong>Analyse de vulnérabilités :</strong> Utilisation de Nessus / OpenVAS / nmap pour identifier plusieurs vecteurs d'attaque.</li>
-                <li><strong>Metasploit Framework :</strong> Automatisation de l'exploitation (Bash, SSL) et post-exploitation sur la VM cible.</li>
-            </ul>
-            <h4 class="cyber-subtitle">Synthèse White Hacking</h4>
-            <ul class="modal-list">
-                <li>Formalisation des étapes : Reconnaissance → Scan → Exploitation → Post-exploitation → Rapport.</li>
-                <li>Sensibilisation aux enjeux légaux (article 323-1 du Code pénal) et éthiques du hacking.</li>
-            </ul>
-        </div>
-    </div>
-</div>
-
-<div id="modal-crypto-asym" class="modal-overlay">
-    <div class="modal-content">
-        <button class="close-btn" type="button" aria-label="Fermer la boîte de dialogue">&times;</button>
-        <h2 class="modal-title">Cryptographie Asymétrique (OpenSSL)</h2>
-        <div class="modal-body">
-            <h4 class="cyber-subtitle">Gestion des Clés RSA</h4>
-            <ul class="modal-list">
+<dialog class="rf-dialog" id="projet-cryptographie-asymetrique" aria-labelledby="projet-cryptographie-asymetrique-titre">
+    <div class="rf-dialog-inner">
+        <button class="rf-dialog-close" type="button" aria-label="Fermer la boîte de dialogue"><svg class="rf-icon" aria-hidden="true"><use href="./assets/icons.svg#x"></use></svg></button>
+        <h2 id="projet-cryptographie-asymetrique-titre">Cryptographie Asymétrique (OpenSSL)</h2>
+        <div class="rf-dialog-body">
+            <h3>Présentation</h3>
+            <div data-overview></div>
+            <h3>Gestion des Clés RSA</h3>
+            <ul>
                 <li><strong>Génération de paires de clés :</strong> Création des clés privée/publique pour Alice et Bob via <code>openssl genrsa</code>.</li>
                 <li><strong>Extraction de clé publique :</strong> Isolation de la clé publique dans un fichier dédié avec <code>openssl rsa -pubout</code>.</li>
             </ul>
-            <h4 class="cyber-subtitle">Chiffrement & Déchiffrement</h4>
-            <ul class="modal-list">
+            <h3>Chiffrement &amp; Déchiffrement</h3>
+            <ul>
                 <li><strong>Chiffrement RSA :</strong> Chiffrement d'un document avec la clé publique de Bob (<code>openssl rsautl -encrypt</code>).</li>
                 <li><strong>Déchiffrement RSA :</strong> Déchiffrement avec la clé privée de Bob et vérification de l'intégrité du contenu.</li>
                 <li><strong>Limites du chiffrement asymétrique :</strong> Démonstration de l'impossibilité de chiffrer de grands fichiers (coût calcul).</li>
             </ul>
-            <h4 class="cyber-subtitle">Signature Numérique & Non-Répudiation</h4>
-            <ul class="modal-list">
+            <h3>Signature Numérique &amp; Non-Répudiation</h3>
+            <ul>
                 <li>Génération d'un hash SHA-256 sur un document, puis signature avec la clé privée d'Alice.</li>
                 <li>Vérification de la signature côté Bob via <code>openssl rsautl -verify</code> et comparaison des hachages (<code>diff</code>).</li>
                 <li>Garantie d'authenticité, non-répudiation et intégrité des données échangées.</li>
             </ul>
         </div>
     </div>
-</div>
-
-<div id="modal-crypto-sym" class="modal-overlay">
-    <div class="modal-content">
-        <button class="close-btn" type="button" aria-label="Fermer la boîte de dialogue">&times;</button>
-        <h2 class="modal-title">Cryptographie Symétrique & Certificats X509</h2>
-        <div class="modal-body">
-            <h4 class="cyber-subtitle">Authentification & Signatures Mutuelles</h4>
-            <ul class="modal-list">
-                <li>Génération de signatures numériques pour Alice et Bob en une seule commande (<code>openssl dgst -sha256 -sign</code>).</li>
-                <li>Vérification croisée des signatures pour garantir authenticité et non-répudiation des deux parties.</li>
-            </ul>
-            <h4 class="cyber-subtitle">Échange Sécurisé de Clé Symétrique</h4>
-            <ul class="modal-list">
-                <li><strong>Clé SymKey :</strong> Génération d'une clé symétrique aléatoire et chiffrement RSA avec la clé publique d'Alice.</li>
-                <li><strong>Chiffrement AES-128-CBC :</strong> Chiffrement/déchiffrement des données volumineuses avec PBKDF2 et sel aléatoire.</li>
-            </ul>
-            <h4 class="cyber-subtitle">Certificats X509</h4>
-            <ul class="modal-list">
-                <li>Récupération et analyse du certificat SSL de www.lcl.fr : émetteur, date de validité, numéro de série, clé publique.</li>
-                <li><strong>AC auto-signée :</strong> Génération d'une paire de clés 4096 bits et d'un certificat CACertificate.crt.</li>
-                <li><strong>Certificat serveur :</strong> Création de ServerRequest.csr signé par l'AC et vérification avec <code>openssl verify</code>.</li>
-            </ul>
-        </div>
-    </div>
-</div>
-
-<div id="modal-bastion" class="modal-overlay">
-    <div class="modal-content">
-        <button class="close-btn" type="button" aria-label="Fermer la boîte de dialogue">&times;</button>
-        <h2 class="modal-title">Infrastructure Bastion SSH Multi-Services</h2>
-        <div class="modal-body">
-            <h4 class="cyber-subtitle">Architecture Sécurisée</h4>
-            <ul class="modal-list">
-                <li><strong>Bastion SSH :</strong> Double interface WAN/LAN, authentification par clé uniquement, ProxyJump, nftables (DROP par défaut), NAT et Fail2ban.</li>
-                <li><strong>Segmentation réseau :</strong> Réseau interne isolé (192.168.10.0/24) non routable depuis l'extérieur, avec 7 VMs Debian 12.</li>
-            </ul>
-            <h4 class="cyber-subtitle">Services Réseau</h4>
-            <ul class="modal-list">
-                <li><strong>DHCP (isc-dhcp-server) :</strong> Plage dynamique, réservations MAC, passerelle et DNS injectés aux clients.</li>
-                <li><strong>DNS (BIND9) :</strong> Zones directe/inverse pour techsecure.local, CNAME load balancer, forwarding vers 8.8.8.8.</li>
-                <li><strong>FTP sécurisé (vsftpd/FTPS) :</strong> TLS/SSL, utilisateurs virtuels PAM, chroot, quotas disque et journalisation.</li>
-            </ul>
-            <h4 class="cyber-subtitle">Haute Disponibilité & Web</h4>
-            <ul class="modal-list">
-                <li><strong>Stack LAMP x2 + WordPress :</strong> Deux serveurs web synchronisés (rsync/NFS), base de données partagée.</li>
-                <li><strong>Load Balancer (HAProxy) :</strong> Round-Robin avec sticky sessions, health checks HTTP, terminaison SSL, failover automatique.</li>
-                <li><strong>Honeypot Cowrie (bonus) :</strong> Leurre SSH/Telnet pour collecter et analyser les tentatives d'intrusion.</li>
-            </ul>
-        </div>
-    </div>
-</div>
-
-<script src="./scripts/portefeuille.js"></script>
+</dialog>

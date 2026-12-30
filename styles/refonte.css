@@ -1291,7 +1291,350 @@ summary:focus-visible {
     text-underline-offset: 4px;
 }
 
-/* 8. Largeurs ------------------------------------------------------------- */
+/* 8. Parcours technique ---------------------------------------------------- */
+:root[data-journey="technique"] #app-content :is(h1, h2) {
+    font-family: var(--font-text);
+    font-weight: 600;
+}
+
+.rf-hero h1 em {
+    color: var(--primary);
+    font-style: normal;
+}
+
+:is(.rf-hero, .rf-page-intro) .rf-eyebrow {
+    color: var(--primary);
+    font-size: 12px;
+}
+
+:is(.rf-hero, .rf-page-intro) .rf-availability {
+    align-items: baseline;
+    margin-bottom: 14px;
+    color: var(--primary);
+    line-height: 1.5;
+}
+
+.rf-page-intro h1 {
+    margin: 14px 0 16px;
+    font-size: clamp(34px, 5vw, 52px);
+    overflow-wrap: break-word;
+}
+
+.rf-hero {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    padding: 24px 0 64px;
+}
+
+.rf-hero .rf-terminal-bar {
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.rf-terminal .rf-terminal-body p {
+    font-size: 14px;
+}
+
+.rf-terminal-body p > span,
+.rf-terminal-body p[aria-hidden] {
+    color: var(--muted-foreground);
+}
+
+.rf-terminal-body p[aria-hidden] > span {
+    color: var(--primary);
+}
+
+.rf-terminal-body strong {
+    color: var(--foreground);
+}
+
+.rf-terminal-output {
+    margin: 4px 0 20px;
+    list-style: none;
+}
+
+.rf-terminal-output:last-child {
+    margin-bottom: 0;
+}
+
+.rf-terminal-body a {
+    display: inline-block;
+    padding: 5px 0;
+    color: var(--primary);
+    text-underline-offset: 4px;
+}
+
+/* Compétences et technologies */
+.rf-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+}
+
+.rf-tags li {
+    padding: 5px 10px;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    background: var(--background);
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.rf-skills {
+    margin-top: 24px;
+}
+
+.rf-skills .rf-card {
+    padding: 22px;
+}
+
+.rf-skills .rf-card:last-child {
+    grid-column: 1 / -1;
+}
+
+/* Liste des projets */
+.rf-featured,
+.rf-projects {
+    list-style: none;
+}
+
+.rf-featured {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 24px;
+}
+
+.rf-featured > li,
+.rf-projects > li {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 14px;
+    padding: 26px;
+    border: 1px solid var(--border);
+    background: var(--card);
+}
+
+.rf-featured > li {
+    border-top: 2px solid var(--primary);
+}
+
+.rf-featured h3,
+.rf-projects h3 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.rf-projects h3 {
+    font-size: 18px;
+}
+
+:is(.rf-featured, .rf-dialog) .rf-project-meta {
+    color: var(--primary);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.rf-section .rf-project-text {
+    line-height: 1.6;
+}
+
+.rf-project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 24px;
+    margin-top: auto;
+}
+
+.rf-project > .rf-text-button {
+    margin-top: 14px;
+}
+
+.rf-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 24px 0;
+}
+
+.rf-filters button {
+    min-height: 44px;
+    padding: 8px 16px;
+    border: 1px solid var(--muted-foreground);
+    border-radius: 3px;
+    background: none;
+    color: var(--foreground);
+    cursor: pointer;
+    font: inherit;
+    font-size: 14px;
+}
+
+.rf-filters button:hover {
+    border-color: var(--primary);
+}
+
+.rf-filters button[aria-pressed="true"] {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: var(--primary-foreground);
+}
+
+/* Détail d'un projet */
+body:has(.rf-dialog[open]) {
+    overflow: hidden;
+}
+
+.rf-dialog {
+    width: min(820px, calc(100vw - 32px));
+    max-width: none;
+    max-height: calc(100vh - 48px);
+    max-height: calc(100dvh - 48px);
+    margin: auto;
+    overflow-y: auto;
+    border: 1px solid var(--border);
+    border-top: 2px solid var(--primary);
+    background: var(--card);
+    color: var(--foreground);
+    overscroll-behavior: contain;
+}
+
+.rf-dialog[open] {
+    animation: rf-fade 0.15s;
+}
+
+.rf-dialog::backdrop {
+    background: rgb(0 0 0 / 72%);
+}
+
+.rf-dialog-inner {
+    padding: 32px;
+}
+
+.rf-dialog-close {
+    position: sticky;
+    z-index: 1;
+    top: 16px;
+    display: grid;
+    width: 44px;
+    height: 44px;
+    float: right;
+    margin: -12px -12px 8px 12px;
+    border: 1px solid var(--muted-foreground);
+    border-radius: 3px;
+    background: var(--background);
+    color: var(--foreground);
+    cursor: pointer;
+    font-size: 20px;
+    place-items: center;
+}
+
+.rf-dialog h2 {
+    font-size: 26px;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+}
+
+.rf-dialog .rf-project-meta {
+    margin-top: 10px;
+}
+
+.rf-dialog h3 {
+    margin: 26px 0 10px;
+    color: var(--primary);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.rf-dialog :is(p, figcaption) {
+    font-size: 16px;
+    line-height: 1.65;
+}
+
+.rf-dialog-body {
+    overflow-wrap: break-word;
+}
+
+.rf-dialog-body > ul {
+    padding-left: 20px;
+    font-size: 16px;
+    line-height: 1.65;
+}
+
+.rf-dialog-body > ul > li + li {
+    margin-top: 6px;
+}
+
+.rf-dialog code {
+    color: var(--primary);
+    font-size: 14px;
+}
+
+.rf-dialog .rf-tags {
+    margin: 14px 0 6px;
+}
+
+.rf-dialog [data-external] {
+    margin-right: 24px;
+}
+
+/* Schéma du bastion : dessiné à l'échelle 1 sur mobile, les textes gardent 13 px au minimum. */
+.rf-diagram {
+    margin-top: 20px;
+}
+
+.rf-diagram svg {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto 18px;
+}
+
+.rf-diagram text {
+    fill: var(--foreground);
+    font-family: var(--font-text);
+    font-size: 15px;
+    text-anchor: middle;
+}
+
+.rf-diagram .rf-node-name {
+    font-weight: 700;
+}
+
+.rf-diagram .rf-link-label {
+    fill: var(--primary);
+    text-anchor: start;
+}
+
+.rf-node {
+    fill: var(--background);
+    stroke: var(--muted-foreground);
+}
+
+.rf-node--key {
+    stroke: var(--primary);
+    stroke-width: 2;
+}
+
+.rf-zone {
+    fill: none;
+    stroke: var(--primary);
+    stroke-dasharray: 6 5;
+}
+
+.rf-link {
+    fill: none;
+    stroke: var(--muted-foreground);
+    stroke-width: 1.5;
+}
+
+.rf-diagram marker path {
+    fill: var(--muted-foreground);
+}
+
+/* 9. Largeurs ------------------------------------------------------------- */
 @media (max-width: 1150px) {
     .rf-header { gap: 16px; padding: 0 3%; }
     .rf-nav { gap: 18px; }
@@ -1303,6 +1646,7 @@ summary:focus-visible {
     .rf-header { grid-template-columns: 1fr auto auto; gap: 0 12px; padding: 10px 24px 0; }
     .rf-nav { height: 47px; grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; gap: 30px; }
     .rf-hero { gap: 30px; }
+    .rf-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .rf-profile { gap: 36px; }
     .rf-path,
     .rf-contact { gap: 36px; }
@@ -1325,7 +1669,13 @@ summary:focus-visible {
     #app-content { padding: 36px 24px 50px; }
     .rf-footer { margin: 0 24px; }
     .rf-hero,
-    .rf-card-grid { grid-template-columns: 1fr; }
+    .rf-featured,
+    .rf-card-grid { grid-template-columns: minmax(0, 1fr); }
+    .rf-featured > li,
+    .rf-projects > li,
+    .rf-dialog-inner { padding: 20px; }
+    .rf-dialog { width: calc(100vw - 20px); max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); }
+    .rf-dialog-close { margin: -6px -6px 8px 12px; }
     :root[data-journey="rh"] #app-content { padding-top: 28px; }
     .rf-profile { display: flex; flex-direction: column; align-items: stretch; gap: 28px; padding-bottom: 45px; }
     .rf-profile-photo { width: 190px; order: -1; margin-left: 12px; }
@@ -1372,7 +1722,7 @@ summary:focus-visible {
 }
 
 /*
- * 9. Pont provisoire : adapte les anciens templates aux deux thèmes.
+ * 10. Pont provisoire : adapte les anciens templates aux deux thèmes.
  *    À réduire aux étapes 3 à 5, à supprimer à l'étape 6.
  */
 #app-content {
@@ -1407,6 +1757,16 @@ summary:focus-visible {
 
 #app-content :is(#name, #email, #message)::placeholder {
     color: var(--muted-foreground);
+}
+
+/* Contact technique à 360 px : l'adresse e-mail passe à la ligne au lieu de déborder. */
+#app-content .contact-text {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+#app-content :is(.eyebrow, .blog-tag) {
+    font-size: 12px;
 }
 
 #app-content .contact-icon {

@@ -1,55 +1,11 @@
 /*
- * Page RH : choix du CV et derniers articles de la veille.
+ * Page RH : derniers articles de la veille.
  * Le routeur appelle window.initRhPage() après chaque chargement de templates/rh.html.
  */
 (() => {
     const WATCH_URL = 'https://hn.algolia.com/api/v1/search_by_date?query=cybersecurity&tags=story&hitsPerPage=12';
     const WATCH_TIMEOUT = 10000;
     let articles = [];
-
-    /* Choix du CV ---------------------------------------------------------- */
-    function initCvMenu(cv) {
-        const button = cv.querySelector('button');
-        const menu = cv.querySelector('.rf-cv-menu');
-
-        const toggle = open => {
-            button.setAttribute('aria-expanded', String(open));
-            menu.hidden = !open;
-            if (open) menu.scrollIntoView({ block: 'nearest', behavior: 'instant' });
-        };
-
-        button.addEventListener('click', () => toggle(menu.hidden));
-        cv.addEventListener('keydown', event => {
-            if (event.key !== 'Escape' || menu.hidden) return;
-            toggle(false);
-            button.focus();
-        });
-        cv.addEventListener('focusout', event => {
-            if (event.relatedTarget && !cv.contains(event.relatedTarget)) toggle(false);
-        });
-        document.addEventListener('click', function closeOutside(event) {
-            if (!cv.isConnected) document.removeEventListener('click', closeOutside);
-            else if (!cv.contains(event.target)) toggle(false);
-        });
-
-        hideMissingFiles(cv);
-    }
-
-    // Un PDF absent (404) n'a pas de lien. Une panne réseau ne masque rien.
-    async function hideMissingFiles(cv) {
-        await Promise.all([...cv.querySelectorAll('a')].map(async link => {
-            try {
-                const response = await fetch(link.href, { method: 'HEAD' });
-                if (response.status === 404) link.closest('li').remove();
-            } catch {
-                // Lien conservé.
-            }
-        }));
-        cv.querySelectorAll('[data-cv-group]').forEach(group => {
-            if (!group.querySelector('a')) group.remove();
-        });
-        if (!cv.querySelector('a')) cv.remove();
-    }
 
     /* Veille --------------------------------------------------------------- */
     function toArticle(hit) {
@@ -121,7 +77,6 @@
     });
 
     window.initRhPage = container => {
-        initCvMenu(container.querySelector('[data-cv]'));
         loadWatch(container.querySelector('[data-watch]'));
     };
 })();
